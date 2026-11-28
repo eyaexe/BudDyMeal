@@ -1,0 +1,67 @@
+using BudDyMeal.Models;
+
+namespace BudDyMeal.Services;
+
+public static class ComboGenerator
+{
+    public static List<MealCombo> Generate(List<FoodItem> menu, decimal budget, ComboMode mode, string[] template)
+    {
+        var available = menu.Where(i => i.IsAvailable).ToList();
+        var results = new List<MealCombo>();
+
+        if (mode == ComboMode.OneStall)
+        {
+            foreach (var group in available.GroupBy(i => i.StallId))
+                results.AddRange(Build(group.ToList(), budget, template));
+        }
+        else
+        {
+            results = Build(available, budget, template);
+            if (mode == ComboMode.Mixed)
+                results = results.Where(c => c.StallIds.Count() >= 2).ToList();
+        }
+
+        return results
+            .OrderBy(c => c.StallIds.Count())
+            .ThenByDescending(c => c.Total)
+            .ToList();
+
+    }
+
+    private static List<MealCombo> Build(
+        List<FoodItem> items, decimal budget, string[] template)
+    {
+        var groups = template
+            .Select(cat => items.Where(i => i.Category == cat).ToList())
+            .ToList();
+
+        var results = new List<MealCombo>();
+        if (groups.Any(g => g.Count == 0)) return results;
+
+        Recurse(groups, 0, new List<FoodItem>(), 0m, budget, results);
+        return results;
+    }
+
+    private static void Recurse(
+        List<List<FoodItem>> groups, int level, List<FoodItem> current,
+        decimal total, decimal budget, List<MealCombo> results)
+    {
+        if (level == groups.Count)
+        {
+            var combo = new MealCombo();
+            combo.Items.AddRange(current);
+            results.Add(combo);
+            return;
+        }
+
+        foreach (var item in groups[level])
+        {
+            if (total + item.Price > budget) continue;
+
+            current.Add(item);
+            Recurse(groups, level + 1, current, total + item.Price, budget, results);
+            current.RemoveAt(current.Count - 1);
+        }
+    }
+    
+}

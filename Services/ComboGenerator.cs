@@ -4,7 +4,9 @@ namespace BudDyMeal.Services;
 
 public static class ComboGenerator
 {
-    public static List<MealCombo> Generate(List<FoodItem> menu, decimal budget, ComboMode mode, string[] template)
+    public static List<MealCombo> Generate(
+        List<FoodItem> menu, decimal budget, ComboMode mode, string[] template,
+        bool largestSizeOnly = true)                       // new parameter
     {
         var available = menu.Where(i => i.IsAvailable).ToList();
         var results = new List<MealCombo>();
@@ -21,11 +23,19 @@ public static class ComboGenerator
                 results = results.Where(c => c.StallIds.Count() >= 2).ToList();
         }
 
+        // new: keep only the largest size of each item combination
+        if (largestSizeOnly)
+        {
+            results = results
+                .GroupBy(c => string.Join("|", c.Items.Select(i => $"{i.StallId}:{i.Name}")))
+                .Select(g => g.OrderByDescending(c => c.Total).First())
+                .ToList();
+        }
+
         return results
             .OrderBy(c => c.StallIds.Count())
             .ThenByDescending(c => c.Total)
             .ToList();
-
     }
 
     private static List<MealCombo> Build(
@@ -63,5 +73,18 @@ public static class ComboGenerator
             current.RemoveAt(current.Count - 1);
         }
     }
+
+    public static List<AddOn> SuggestAddOns(MealCombo combo, decimal budget, List<AddOn> addOns)
+    {
+        decimal remaining = budget - combo.Total;
+
+        return addOns
+            .Where(a => a.IsAvailable && a.Price <= remaining)
+            .Where(a => combo.Items.Any(i =>
+                i.StallId == a.StallId &&
+                (a.AppliesTo == null || a.AppliesTo == i.Name)))
+            .OrderBy(a => a.Price)
+            .ToList();
+    }    
     
 }

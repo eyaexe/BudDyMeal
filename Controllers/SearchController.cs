@@ -16,13 +16,13 @@ public class SearchController : Controller
     };
 
     [HttpGet]
-    public IActionResult Combos(int budget, ComboMode mode = ComboMode.Any, string type = "Full")
+    public IActionResult Combos(int budget, ComboMode mode = ComboMode.Any, string type = "Full", bool largestOnly = true)
     {
         if (budget <= 0)
-            return BadRequest("Dapat mas malaki sa 0 ang budget.");
+            return BadRequest("Budget must be greater than ₱0.");
 
         if (!Templates.TryGetValue(type, out var template))
-            return BadRequest("Hindi kilala ang combo type.");
+            return BadRequest("Oops unknown combo type!");
 
         var combos = ComboGenerator.Generate(SampleData.Items, budget, mode, template);
 

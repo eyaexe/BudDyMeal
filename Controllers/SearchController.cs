@@ -24,7 +24,7 @@ public class SearchController : Controller
         if (!Templates.TryGetValue(type, out var template))
             return BadRequest("Oops unknown combo type!");
 
-        var combos = ComboGenerator.Generate(SampleData.Items, budget, mode, template);
+        var combos = ComboGenerator.Generate(SampleData.Items, budget, mode, template, largestOnly);
 
         return Json(new
         {

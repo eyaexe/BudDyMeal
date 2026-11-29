@@ -23,7 +23,7 @@ public static class ComboGenerator
                 results = results.Where(c => c.StallIds.Count() >= 2).ToList();
         }
 
-        // new: keep only the largest size of each item combination
+        // new: keep lang the largest size of each item combination
         if (largestSizeOnly)
         {
             results = results

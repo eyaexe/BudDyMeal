@@ -1,7 +1,6 @@
-using System.Runtime.CompilerServices;
 using BudDyMeal.Models;
 
-namespace BudDyMeal.Models;
+namespace BudDyMeal.Data;
 
 //for development, since kulang pa prices;
 

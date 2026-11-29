@@ -15,11 +15,9 @@ namespace BudDyMeal.Models
         [Required]
         public string PasswordHash { get; set; } = string.Empty;
 
-        // "Student" or "StallOwner"
         [Required]
         public string Role { get; set; } = "Student";
 
-        // links a StallOwner to their specific stall ID 
         public int? StallId { get; set; }
     }
 }

@@ -5,55 +5,30 @@
 
 <div class="container mt-5" style="max-width: 450px;">
     <div class="card shadow border-0 rounded-4 p-4">
-        <h2 class="text-center fw-bold text-primary mb-1">BudDy Meal</h2>
+        <h3 class="text-center fw-bold text-primary mb-1">BudDy Meal</h3>
         <p class="text-center text-muted mb-4">PUP Lagoon Budget Meal Finder</p>
 
-        <!-- Dual Portal Switcher -->
-        <div class="btn-group w-100 mb-4" role="group">
-            <a asp-action="Login" asp-route-type="Student"
-               class="btn @(Model.LoginType == "Student" ? "btn-primary" : "btn-outline-primary")">
-                Login as Student
-            </a>
-            <a asp-action="Login" asp-route-type="StallOwner"
-               class="btn @(Model.LoginType == "StallOwner" ? "btn-primary" : "btn-outline-primary")">
-                Login as Stall Owner
-            </a>
-        </div>
-
-        @if (TempData["Success"] != null)
+        @if (ViewBag.Error != null)
         {
-            <div class="alert alert-success py-2 small">@TempData["Success"]</div>
-        }
-
-        @if (!ViewData.ModelState.IsValid)
-        {
-            <div class="alert alert-danger py-2 small">
-                @Html.ValidationSummary(false, "", new { @class = "mb-0" })
-            </div>
+            <div class="alert alert-danger py-2 small">@ViewBag.Error</div>
         }
 
         <form asp-action="Login" method="post">
-            <input type="hidden" asp-for="LoginType" />
-
             <div class="mb-3">
-                <label class="form-label fw-semibold">Email</label>
+                <label asp-for="Email" class="form-label fw-semibold">Email</label>
                 <input asp-for="Email" class="form-control" placeholder="Enter your email" required />
             </div>
 
             <div class="mb-3">
-                <label class="form-label fw-semibold">Password</label>
-                <input asp-for="Password" type="password" class="form-control" placeholder="••••••••" required />
+                <label asp-for="Password" class="form-label fw-semibold">Password</label>
+                <input asp-for="Password" type="password" class="form-control" placeholder="Enter your password" required />
             </div>
 
-            <button type="submit" class="btn btn-primary w-100 py-2 fw-semibold">
-                Sign In as @(Model.LoginType == "Student" ? "Student" : "Stall Owner")
-            </button>
+            <button type="submit" class="btn btn-primary w-100 py-2 fw-semibold">Sign In</button>
         </form>
 
         <div class="text-center mt-3">
-            <small class="text-muted">Don't have an account?
-                <a asp-action="Register" asp-route-type="@Model.LoginType">Register as @Model.LoginType</a>
-            </small>
+            <small class="text-muted">Don't have an account? <a asp-action="Register">Register here</a></small>
         </div>
     </div>
 </div>

@@ -20,11 +20,11 @@ namespace BudDyMeal.Controllers
             _context = context;
         }
 
-        // GET: /Account/Login?type=Student OR ?type=StallOwner
+        // GET: /Account/Login
         [HttpGet]
-        public IActionResult Login(string type = "Student")
+        public IActionResult Login()
         {
-            return View(new LoginViewModel { LoginType = type });
+            return View(new LoginViewModel());
         }
 
         // POST: /Account/Login
@@ -43,14 +43,7 @@ namespace BudDyMeal.Controllers
                 return View(model);
             }
 
-            // Enforce matching role portal
-            if (user.Role != model.LoginType)
-            {
-                ModelState.AddModelError("", $"This account is registered as a {user.Role}. Please switch to the {user.Role} login tab.");
-                return View(model);
-            }
-
-            // Store user details & Role inside 
+            // user details 
             var claims = new List<Claim>
             {
                 new Claim(ClaimTypes.NameIdentifier, user.Id.ToString()),
@@ -62,32 +55,30 @@ namespace BudDyMeal.Controllers
             var identity = new ClaimsIdentity(claims, CookieAuthenticationDefaults.AuthenticationScheme);
             await HttpContext.SignInAsync(CookieAuthenticationDefaults.AuthenticationScheme, new ClaimsPrincipal(identity));
 
-            // Role
-            if (user.Role == "StallOwner")
-            {
-                return RedirectToAction("Index", "StallDashboard");
-            }
-
             return RedirectToAction("Index", "Home");
         }
 
         // GET: /Account/Register
         [HttpGet]
-        public IActionResult Register(string type = "Student")
+        public IActionResult Register()
         {
-            ViewBag.RoleType = type;
             return View();
         }
 
         // POST: /Account/Register
         [HttpPost]
         [ValidateAntiForgeryToken]
-        public async Task<IActionResult> Register(string fullName, string email, string password, string role)
+        public async Task<IActionResult> Register(string fullName, string email, string password, string confirmPassword)
         {
+            if (password != confirmPassword)
+            {
+                ViewBag.Error = "Passwords do not match.";
+                return View();
+            }
+
             if (await _context.Users.AnyAsync(u => u.Email == email))
             {
                 ViewBag.Error = "Email is already registered.";
-                ViewBag.RoleType = role;
                 return View();
             }
 
@@ -95,15 +86,15 @@ namespace BudDyMeal.Controllers
             {
                 FullName = fullName,
                 Email = email,
-                Role = role
+                Role = "Student"
             };
             newUser.PasswordHash = _passwordHasher.HashPassword(newUser, password);
 
             _context.Users.Add(newUser);
             await _context.SaveChangesAsync();
 
-            TempData["Success"] = $"{role} account created! Please log in.";
-            return RedirectToAction("Login", new { type = role });
+            TempData["Success"] = "Account created! Please log in.";
+            return RedirectToAction("Login");
         }
 
         // POST: /Account/Logout

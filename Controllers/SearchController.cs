@@ -9,10 +9,11 @@ public class SearchController : Controller
 {
     private static readonly Dictionary<string, string[]> Templates = new()
     {
-        ["Full"]      = new[] { "Rice", "Ulam", "Drink" },
-        ["NoDrink"]   = new[] { "Rice", "Ulam" },
-        ["Snack"]     = new[] { "Snack", "Drink" },
-        ["DrinkOnly"] = new[] { "Drink" }
+        ["Full"]      = new[] { "Categories.RiceMeal", "Categories.Dish", "Categories.Drink" },
+        ["NoDrink"]   = new[] { "Categories.RiceMeal"},
+        ["DishDrink"] = new[] { "Categories.Dish", "Categories.Drink"},
+        ["Snack"]     = new[] { "Categories.Snack", "Categories.Drink" },
+        ["DrinkOnly"] = new[] { "Categories.Drink" }
     };
 
     [HttpGet]

@@ -42,7 +42,8 @@ public static class ComboGenerator
         List<FoodItem> items, decimal budget, string[] template)
     {
         var groups = template
-            .Select(cat => items.Where(i => i.Category == cat).ToList())
+            .Select(cat => items.Where(i =>
+                string.Equals(i.Category, cat, StringComparison.OrdinalIgnoreCase)).ToList())
             .ToList();
 
         var results = new List<MealCombo>();

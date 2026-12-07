@@ -1,0 +1,76 @@
+@model BudDyMeal.Models.FoodItem
+
+<form asp-controller="FoodItem" asp-action="Edit" method="post">
+    <input type="hidden" asp-for="ItemId" />
+
+    <div class="entity-card mt-4">
+        <div class="entity-card-header">
+            <h2 class="mb-1 fw-bold">Edit Food Item</h2>
+            <p class="text-muted mb-0">Update the details for this food item.</p>
+        </div>
+
+        <div class="entity-card-body">
+            <div asp-validation-summary="ModelOnly" class="text-danger mb-3"></div>
+
+            <div class="mb-3">
+                <label class="form-label fw-bold">Item ID</label>
+                <div class="form-control rounded-input bg-light text-muted">
+                    @($"F{(Model?.ItemId ?? 0):D2}")
+                </div>
+            </div>
+
+            <div class="mb-3">
+                <label asp-for="StallId" class="form-label fw-bold">Stall</label>
+                <select asp-for="StallId" asp-items="ViewBag.StallList" class="form-select rounded-input">
+                    <option value="">Select Stall</option>
+                </select>
+                <span asp-validation-for="StallId" class="text-danger"></span>
+            </div>
+
+            <div class="mb-3">
+                <label asp-for="Name" class="form-label fw-bold"></label>
+                <input asp-for="Name" class="form-control rounded-input" placeholder="e.g., Tapsilog" />
+                <span asp-validation-for="Name" class="text-danger"></span>
+            </div>
+
+            <div class="mb-3">
+                <label asp-for="Size" class="form-label fw-bold"></label>
+                <select asp-for="Size" class="form-select rounded-input">
+                    <option value="">Select Size (Optional)</option>
+                    <option value="Small">Small</option>
+                    <option value="Medium">Medium</option>
+                    <option value="Large">Large</option>
+                </select>
+                <span asp-validation-for="Size" class="text-danger"></span>
+            </div>
+
+            <div class="mb-3">
+                <label asp-for="Category" class="form-label fw-bold"></label>
+                <select asp-for="Category" class="form-select rounded-input">
+                    <option value="">Select Category</option>
+                    <option value="Rice Meal">Rice Meal</option>
+                    <option value="Dish">Dish</option>
+                    <option value="Drink">Drink</option>
+                    <option value="Snack">Snack</option>
+                </select>
+                <span asp-validation-for="Category" class="text-danger"></span>
+            </div>
+
+            <div class="mb-3">
+                <label asp-for="Price" class="form-label fw-bold">Price (₱)</label>
+                <input asp-for="Price" class="form-control rounded-input" placeholder="0.00" type="text" inputmode="decimal" />
+                <span asp-validation-for="Price" class="text-danger"></span>
+            </div>
+
+            <div class="form-check mb-3">
+                <input asp-for="IsAvailable" class="form-check-input" />
+                <label asp-for="IsAvailable" class="form-check-label fw-bold">Available</label>
+            </div>
+
+            <div class="action-buttons">
+                <a asp-controller="FoodItem" asp-action="Index" class="btn-cancel-link">Cancel</a>
+                <button type="submit" class="btn-confirm-save">Save</button>
+            </div>
+        </div>
+    </div>
+</form>

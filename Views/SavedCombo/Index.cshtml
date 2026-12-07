@@ -1,0 +1,57 @@
+@model IEnumerable<BudDyMeal.Models.SavedCombo>
+@using BudDyMeal.Models
+
+@{
+    var comboItemsMap = ViewBag.ComboItemsMap as Dictionary<int, List<FoodItem>>
+                        ?? new Dictionary<int, List<FoodItem>>();
+}
+
+<div class="d-flex justify-content-between align-items-center mb-3">
+    <h2 class="mb-0 fw-bold">My Meal Combos</h2>
+    <a asp-controller="SavedCombo" asp-action="Create"
+       class="btn mb-0 btn-action-radius px-3 btn-maroon">+ Add New Combo</a>
+</div>
+
+<table class="table custom-crud-table">
+    <thead>
+        <tr>
+            <th>Combo Name</th>
+            <th>Details</th>
+            <th>Total</th>
+            <th>Actions</th>
+        </tr>
+    </thead>
+    <tbody>
+        @foreach (var obj in Model)
+        {
+            comboItemsMap.TryGetValue(obj.ComboId, out var items);
+            <tr>
+                <td>@obj.ComboName</td>
+                <td>
+                    @if (items != null && items.Any())
+                    {
+                        <ul class="mb-0 ps-3">
+                            @foreach (var foodItem in items)
+                            {
+                                <li>₱@foodItem.Price.ToString("N2") - @foodItem.Name (@foodItem.Category)</li>
+                            }
+                        </ul>
+                    }
+                    else
+                    {
+                        <span class="text-muted">No items</span>
+                    }
+                </td>
+                <td>₱@obj.TotalCost.ToString("N2")</td>
+                <td>
+                    <div class="d-inline-flex gap-2">
+                        <a asp-controller="SavedCombo" asp-action="Edit" asp-route-id="@obj.ComboId"
+                           class="btn btn-sm bg-warning-subtle text-warning-emphasis border border-warning-subtle fw-semibold btn-action-radius px-3">Edit</a>
+                        <a asp-controller="SavedCombo" asp-action="Delete" asp-route-id="@obj.ComboId"
+                           class="btn btn-sm fw-semibold btn-action-radius px-3 btn-delete-soft">Delete</a>
+                    </div>
+                </td>
+            </tr>
+        }
+    </tbody>
+</table>

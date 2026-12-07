@@ -1,0 +1,46 @@
+@model IEnumerable<BudDyMeal.Models.FoodItem>
+
+<div class="d-flex justify-content-between align-items-center mb-3">
+    <h2 class="mb-0 fw-bold">Menu</h2>
+    <a asp-controller="FoodItem" asp-action="Create"
+       class="btn mb-0 btn-action-radius px-3 btn-maroon">+ Add Food Item</a>
+</div>
+
+<table class="table custom-crud-table">
+    <thead>
+        <tr>
+            <th>Stall ID</th>
+            <th>Item ID</th>
+            <th>Item Name</th>
+            <th>Category</th>
+            <th>Size</th>
+            <th>Price</th>
+            <th>Price Status</th>
+            <th>Available</th>
+            <th>Actions</th>
+        </tr>
+    </thead>
+    <tbody>
+        @foreach (var obj in Model)
+        {
+            <tr>
+                <td>@obj.StallId</td>
+                <td>@($"F{obj.ItemId:D2}")</td>
+                <td>@obj.DisplayName</td>
+                <td>@obj.Category</td>
+                <td>@(string.IsNullOrWhiteSpace(obj.Size) ? "N/A" : obj.Size)</td>
+                <td>₱@obj.Price.ToString("N2")</td>
+                <td>@obj.PriceStatus</td>
+                <td>@(obj.IsAvailable ? "Yes" : "No")</td>
+                <td>
+                    <div class="d-inline-flex gap-2">
+                        <a asp-controller="FoodItem" asp-action="Edit" asp-route-id="@obj.ItemId"
+                           class="btn btn-sm bg-warning-subtle text-warning-emphasis border border-warning-subtle fw-semibold btn-action-radius px-3">Edit</a>
+                        <a asp-controller="FoodItem" asp-action="Delete" asp-route-id="@obj.ItemId"
+                           class="btn btn-sm fw-semibold btn-action-radius px-3 btn-delete-soft">Delete</a>
+                    </div>
+                </td>
+            </tr>
+        }
+    </tbody>
+</table>

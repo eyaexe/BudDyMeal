@@ -1,0 +1,67 @@
+@model BudDyMeal.Models.SavedCombo
+@using BudDyMeal.Models
+
+@{
+    var foodItems = ViewBag.FoodItems as IEnumerable<FoodItem> ?? Enumerable.Empty<FoodItem>();
+}
+
+<form asp-controller="SavedCombo" asp-action="Create" method="post">
+    <div class="entity-card mt-4">
+        <div class="entity-card-header">
+            <h2 class="mb-0 fw-bold">Add New Combo</h2>
+            <p class="text-muted mb-0">Fill out the details and check corresponding items below to add a new combo meal.</p>
+        </div>
+
+        <div class="entity-card-body">
+            <div asp-validation-summary="ModelOnly" class="text-danger mb-3"></div>
+
+            <div class="mb-3">
+                <label asp-for="ComboName" class="form-label fw-bold">Combo Name</label>
+                <input asp-for="ComboName" class="form-control rounded-input" placeholder="e.g., Meal Combo A or Go-To-Lunch" />
+                <span asp-validation-for="ComboName" class="text-danger"></span>
+            </div>
+
+            <div class="mb-3">
+                <label class="form-label fw-bold">Select Food Items</label>
+                @if (foodItems.Any())
+                {
+                    <div class="border rounded-input p-3">
+                        @foreach (var stallGroup in foodItems.GroupBy(f => f.StallId).OrderBy(g => g.Key))
+                        {
+                            <div class="mb-3">
+                                <div class="fw-bold text-muted small text-uppercase mb-2">
+                                    Stall @stallGroup.Key
+                                </div>
+
+                                @foreach (var foodItem in stallGroup.OrderBy(f => f.ItemId))
+                                {
+                                    <div class="form-check mb-2">
+                                        <input class="form-check-input"
+                                               type="checkbox"
+                                               name="selectedItemIds"
+                                               value="@foodItem.ItemId"
+                                               id="create_food_@foodItem.ItemId" />
+                                        <label class="form-check-label" for="create_food_@foodItem.ItemId">
+                                            ₱@foodItem.Price.ToString("N2") - @foodItem.Name (@foodItem.Category)
+                                        </label>
+                                    </div>
+                                }
+                            </div>
+                        }
+                    </div>
+                }
+                else
+                {
+                    <p class="text-muted mb-0">No food items available yet.</p>
+                }
+            </div>
+
+            <p class="text-muted small mb-3">Total cost is calculated automatically when you save.</p>
+
+            <div class="action-buttons">
+                <a asp-controller="SavedCombo" asp-action="Index" class="btn-cancel-link">Cancel</a>
+                <button type="submit" class="btn-confirm-add">Add</button>
+            </div>
+        </div>
+    </div>
+</form>

@@ -41,12 +41,12 @@ public static class SampleData
 
     public static List<FoodItem> Items => new()
     {
-        new FoodItem { ItemId = 1, StallId = 1, Name = "Plain rice",    Category = "Rice",  Price = 15 },
-        new FoodItem { ItemId = 2, StallId = 1, Name = "Adobo",         Category = "Ulam",  Price = 65 },
+        new FoodItem { ItemId = 1, StallId = 1, Name = "Plain rice",    Category = "Rice Meal",  Price = 15 },
+        new FoodItem { ItemId = 2, StallId = 1, Name = "Adobo",         Category = "Dish",  Price = 65 },
         new FoodItem { ItemId = 3, StallId = 1, Name = "Water",         Category = "Drink", Price = 25 },
         new FoodItem { ItemId = 4, StallId = 2, Name = "Lemonade",   Category = "Drink",  Price = 15 },
-        new FoodItem { ItemId = 5, StallId = 2, Name = "Tocino",        Category = "Ulam",  Price = 35 },
-        new FoodItem { ItemId = 6, StallId = 3, Name = "Fried chicken", Category = "Ulam",  Price = 45 },
+        new FoodItem { ItemId = 5, StallId = 2, Name = "Tocino",        Category = "Dish",  Price = 35 },
+        new FoodItem { ItemId = 6, StallId = 3, Name = "Fried chicken", Category = "Dish",  Price = 45 },
         new FoodItem { ItemId = 7, StallId = 3, Name = "Fishball",      Category = "Snack", Price = 15 },
         new FoodItem { ItemId = 8, StallId = 4, Name = "Iced tea",      Category = "Drink", Price = 35 },
         new FoodItem { ItemId = 9, StallId = 4, Name = "Buko juice",    Category = "Drink", Price = 35 },

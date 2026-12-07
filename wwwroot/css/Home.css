@@ -42,10 +42,10 @@ header nav {
 main {
     width: min(100% - 2rem, 80rem);
     margin: 2rem auto;
-    height: calc(100dvh);
+        max-height: 87.5rem;
     display: grid;
     grid-template-columns: 4fr 1fr;
-    gap:10px;
+    gap: 10px;
 }
 
 .leftCard {
@@ -63,10 +63,55 @@ main {
     border-radius:12px 12px 0px 0px;
 }
 
-.map {
+.mapContainer {
+    position: relative;
     box-shadow: 0px 6px 10px 0px rgba(0, 0, 0, 0.2);
-    border-radius:0px 0px 12px 12px;
+    border-radius: 0px 0px 12px 12px;
+    overflow: hidden;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    padding: 20px;
 }
+
+.mapCanvas {
+    position: relative;
+    width: 90%;
+    transform: translate(5%, -10%) rotate(-35deg);
+}
+
+ .mapCanvas svg [class^"stall-"]{
+     cursor:pointer;
+     transition: fill 0.15s ease, stroke 0.15s ease;
+ }
+
+    .mapCanvas svg [class^="stall-"]:hover {
+        fill: #800000;
+        stroke: #ffd700;
+        stroke-width: 80px;
+    }
+
+.entranceTag {
+    position:absolute;
+    color:black;
+    bottom:-5%;
+    left:45%;
+}
+.toMainTag {
+    rotate:18deg;
+    scale:0.8;
+    position:absolute;
+    left:-10%;
+    top:30%;
+}
+
+
+[class^="stall-"]:hover {
+    background-color: rgba(128, 0, 0, 0.75);
+    border: 1.5px solid #ffd700;
+    z-index: 10;
+}
+
 
 .filter-field {
     display: flex;
@@ -82,6 +127,11 @@ main {
     border-radius: 12px;
     border-style: none;
     cursor: pointer;
+    background-color: var(--primary-color);
+    color: var(--neutral-light);
+    border-style: solid;
+    border-color: var(--neutral-light);
+    font-weight:700;
     transition: all 0.15s ease;
 }
 
@@ -91,7 +141,10 @@ main {
     margin: 0 auto;
 }
 .filterBtn.active {
-    background-color: black;
+    background-color: var(--neutral-light);
+    color: var(--text-color);
+    border-style:solid;
+    border-color:var(--neutral-light);
 }
 
 .filter-field div p {
@@ -107,7 +160,7 @@ main {
 
 .rightCard {
     display: grid;
-    grid-template-rows: minmax(0, 1fr) minmax(0, 1fr); /* locks yellow top and black bottom at 50/50 */
+    grid-template-rows: minmax(0, 1fr) minmax(0, 1fr);
     gap:10px;
     min-height: 0;
 
@@ -155,17 +208,9 @@ main {
 #result-list {
     flex: 1;
     min-height: 0;
-    overflow-y: auto; /* creates an internal scrollbar inside the yellow box when meals overflow */
+    overflow-y: auto;
     padding: 0 10px 10px;
 }
-
-
-
-
-
-
-
-
 
 
 .rightCard {
@@ -175,47 +220,13 @@ main {
 }
 
 
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
 footer {
-    /*    margin-top:auto;*/
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    margin-top: 10%;
     height: 60px;
-    width: 100%;
+        width: 100%;
     background-color: var(--primary-color);
     display: flex;
-    /*    justify-content: center;*/
 }

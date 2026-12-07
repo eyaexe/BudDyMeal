@@ -15,13 +15,8 @@ body {
     position:relative;
     display: flex;
     flex-direction: column;
-<<<<<<< HEAD
-/*    min-height:;*/s
-    /*    background-color: var(--bg-color);*/
-=======
-    max-height:85.5rem;
+    max-height:87.5rem;
        background-color:var(--neutral-light);
->>>>>>> dev
 }
 
     body::before {
@@ -38,11 +33,6 @@ body {
         background-repeat: no-repeat;
         z-index: -1; 
     }
-
-
-
-
-
 input[type="number"]::-webkit-outer-spin-button,
 input[type="number"]::-webkit-inner-spin-button {
     -webkit-appearance: none;
@@ -52,3 +42,7 @@ input[type="number"]::-webkit-inner-spin-button {
 input[type="number"] {
     -moz-appearance: textfield;
 }
+
+
+
+

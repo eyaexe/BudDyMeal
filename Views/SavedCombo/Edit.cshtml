@@ -1,0 +1,84 @@
+@model BudDyMeal.Models.SavedCombo
+@using BudDyMeal.Models
+
+@{
+    var foodItems = ViewBag.FoodItems as IEnumerable<FoodItem> ?? Enumerable.Empty<FoodItem>();
+    var selectedIds = ViewBag.SelectedIds as List<int>
+                      ?? (string.IsNullOrWhiteSpace(Model.SelectedItemId)
+                          ? new List<int>()
+                          : Model.SelectedItemId
+                              .Split(',', StringSplitOptions.RemoveEmptyEntries | StringSplitOptions.TrimEntries)
+                              .Select(s => int.TryParse(s, out var id) ? id : 0)
+                              .Where(id => id > 0)
+                              .Distinct()
+                              .ToList());
+}
+
+<form asp-controller="SavedCombo" asp-action="Edit" method="post">
+    <input type="hidden" asp-for="ComboId" />
+
+    <div class="entity-card mt-4">
+        <div class="entity-card-header">
+            <h2 class="mb-0 fw-bold">Edit Meal Combo</h2>
+            <p class="text-muted mb-0">Update the combo name or change the selected food items below.</p>
+        </div>
+
+        <div class="entity-card-body">
+            <div asp-validation-summary="ModelOnly" class="text-danger mb-3"></div>
+
+            <div class="mb-3">
+                <label asp-for="ComboName" class="form-label fw-bold">Combo Name</label>
+                <input asp-for="ComboName" class="form-control rounded-input" />
+                <span asp-validation-for="ComboName" class="text-danger"></span>
+            </div>
+
+            <div class="mb-3">
+                <label class="form-label fw-bold">Select Food Items</label>
+                @if (foodItems.Any())
+                {
+                    <div class="border rounded-input p-3">
+                        @foreach (var stallGroup in foodItems.GroupBy(f => f.StallId).OrderBy(g => g.Key))
+                        {
+                            <div class="mb-3">
+                                <div class="fw-bold text-muted small text-uppercase mb-2">
+                                    Stall @stallGroup.Key
+                                </div>
+
+                                @foreach (var foodItem in stallGroup.OrderBy(f => f.ItemId))
+                                {
+                                    var isChecked = selectedIds.Contains(foodItem.ItemId);
+                                    <div class="form-check mb-2">
+                                        <input class="form-check-input"
+                                               type="checkbox"
+                                               name="selectedItemIds"
+                                               value="@foodItem.ItemId"
+                                               id="edit_food_@foodItem.ItemId"
+                                               checked="@isChecked" />
+                                        <label class="form-check-label" for="edit_food_@foodItem.ItemId">
+                                            ₱@foodItem.Price.ToString("N2") - @foodItem.Name (@foodItem.Category)
+                                        </label>
+                                    </div>
+                                }
+                            </div>
+                        }
+                    </div>
+                }
+                else
+                {
+                    <p class="text-muted mb-0">No food items available yet.</p>
+                }
+            </div>
+
+            <div class="mb-3">
+                <span class="fw-bold">Current Saved Total: </span>
+                <span class="fw-bold">₱@Model.TotalCost.ToString("N2")</span>
+                <span class="text-muted small d-block">Recalculates automatically when you save changes.</span>
+            </div>
+
+            <div class="action-buttons">
+                <a asp-controller="SavedCombo" asp-action="Index" class="btn-cancel-link">Cancel</a>
+                <button type="submit" class="btn-confirm-save">Save</button>
+            </div>
+        </div>
+    </div>
+</form>

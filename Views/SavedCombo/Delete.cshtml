@@ -1,0 +1,19 @@
+@model BudDyMeal.Models.SavedCombo
+
+<form asp-controller="SavedCombo" asp-action="Delete" method="post">
+    <input type="hidden" asp-for="ComboId" />
+
+    <div class="entity-card mt-4">
+        <div class="entity-card-header text-center">
+            <h2 class="mb-1 fw-bold">Delete Meal Combo</h2>
+        </div>
+
+        <div class="entity-card-body">
+            <p class="text-center mb-0">Are you sure you want to delete "@Model.ComboName"?</p>
+            <div class="action-buttons justify-content-center">
+                <a asp-controller="SavedCombo" asp-action="Index" class="btn-cancel-link">Cancel</a>
+                <button type="submit" class="btn-confirm-delete">Delete</button>
+            </div>
+        </div>
+    </div>
+</form>

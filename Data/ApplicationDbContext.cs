@@ -11,5 +11,7 @@ namespace BudDyMeal.Data
         }
 
         public DbSet<User> Users { get; set; }
+        public DbSet<FoodItem> FoodItems { get; set; }
+        public DbSet<SavedCombo> SavedCombos { get; set; }
     }
 }

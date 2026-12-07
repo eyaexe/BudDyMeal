@@ -1,0 +1,29 @@
+﻿<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>@ViewData["Title"] - My App</title>
+    <link rel="stylesheet" href="~/css/site.css" asp-append-version="true" />
+    <link />
+</head>
+<body>
+    <header>
+        <nav>
+            <a class="appName" asp-append>BudDy Meal</a>
+        </nav>
+    </header>
+
+    <main>
+        <!-- Every page's unique HTML (like your map) gets injected right here -->
+        @RenderBody()
+    </main>
+
+    <footer>
+        <!-- Your shared footer goes here once -->
+    </footer>
+
+    <script src="~/js/site.js" asp-append-version="true"></script>
+    @await RenderSectionAsync("Scripts", required: false)
+</body>
+</html>

@@ -2,10 +2,15 @@
     ViewData["Title"] = "Register - BudDy Meal";
 }
 
-<div class="container mt-5" style="max-width: 450px;">
-    <div class="card shadow border-0 rounded-4 p-4">
-        <h3 class="text-center fw-bold text-primary mb-1">Create Account</h3>
-        <p class="text-center text-muted mb-4">Sign up for BudDy Meal</p>
+<!-- Main page stays visible behind the overlay -->
+<partial name="~/Views/Home/Index.cshtml" model="null" />
+
+<div class="auth-overlay">
+    <div class="auth-card">
+        <a asp-controller="Home" asp-action="Index" class="auth-close-btn" title="Back to Map">&times;</a>
+
+        <h3>Create Account</h3>
+        <p class="auth-subtitle">Save your favorite PUP Lagoon meals</p>
 
         @if (ViewBag.Error != null)
         {
@@ -13,31 +18,34 @@
         }
 
         <form asp-action="Register" method="post">
+            <input type="hidden" name="saveItemId" value="@ViewBag.SaveItemId" />
+
             <div class="mb-3">
-                <label class="form-label fw-semibold">Full Name</label>
-                <input type="text" name="fullName" class="form-control" placeholder="Enter your full name" required />
+                <label class="form-label">Full Name</label>
+                <input name="fullName" class="form-control" placeholder="Juan Dela Cruz" required />
             </div>
 
             <div class="mb-3">
-                <label class="form-label fw-semibold">Email</label>
-                <input type="email" name="email" class="form-control" placeholder="Enter your email" required />
+                <label class="form-label">Email</label>
+                <input name="email" type="email" class="form-control" placeholder="Enter your email" required />
             </div>
 
             <div class="mb-3">
-                <label class="form-label fw-semibold">Password</label>
-                <input type="password" name="password" class="form-control" placeholder="Create a password" required />
+                <label class="form-label">Password</label>
+                <input name="password" type="password" class="form-control" placeholder="Create a password" required />
             </div>
 
             <div class="mb-3">
-                <label class="form-label fw-semibold">Confirm Password</label>
-                <input type="password" name="confirmPassword" class="form-control" placeholder="Confirm your password" required />
+                <label class="form-label">Confirm Password</label>
+                <input name="confirmPassword" type="password" class="form-control" placeholder="Confirm your password" required />
             </div>
 
-            <button type="submit" class="btn btn-primary w-100 py-2 fw-semibold">Register</button>
+            <button type="submit" class="auth-submit-btn">Register</button>
         </form>
 
-        <div class="text-center mt-3">
-            <small><a asp-action="Login">Back to Login</a></small>
+        <div class="auth-footer-link">
+            Already have an account?
+            <a asp-action="Login" asp-route-saveItemId="@ViewBag.SaveItemId">Sign in here</a>
         </div>
     </div>
 </div>

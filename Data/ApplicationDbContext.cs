@@ -1,17 +1,18 @@
-using Microsoft.EntityFrameworkCore;
 using BudDyMeal.Models;
+using Microsoft.EntityFrameworkCore;
 
-namespace BudDyMeal.Data
+namespace BudDyMeal.Data;
+
+public class ApplicationDbContext : DbContext
 {
-    public class ApplicationDbContext : DbContext
+    public ApplicationDbContext(DbContextOptions<ApplicationDbContext> options)
+        : base(options)
     {
-        public ApplicationDbContext(DbContextOptions<ApplicationDbContext> options)
-            : base(options)
-        {
-        }
-
-        public DbSet<User> Users { get; set; }
-        public DbSet<FoodItem> FoodItems { get; set; }
-        public DbSet<SavedCombo> SavedCombos { get; set; }
     }
+
+    public DbSet<User> Users { get; set; }
+    public DbSet<Stall> Stalls { get; set; }
+    public DbSet<FoodItem> FoodItems { get; set; }
+    public DbSet<AddOn> AddOns { get; set; }
+    public DbSet<SavedCombo> SavedCombos { get; set; }
 }

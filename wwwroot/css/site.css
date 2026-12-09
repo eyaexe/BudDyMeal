@@ -286,3 +286,132 @@ body {
 .btn-confirm-add:hover {
     background-color: var(--maroon-dark);
 }
+
+/* Full-screen transparent backdrop over the main page */
+.auth-overlay {
+    position: fixed;
+    inset: 0;
+    background: rgba(0, 0, 0, 0.55);
+    backdrop-filter: blur(4px);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    padding: 1rem;
+    z-index: 1000;
+}
+
+/* Primary-colored Login / Register Card */
+.auth-card {
+    position: relative;
+    width: min(100%, 420px);
+    background-color: var(--primary-color, #800000);
+    color: var(--neutral-light, #ffffff);
+    border: 2px solid #ffd700;
+    border-radius: 16px;
+    padding: 2rem;
+    box-shadow: 0 12px 32px rgba(0, 0, 0, 0.35);
+}
+
+.auth-close-btn {
+    position: absolute;
+    top: 12px;
+    right: 16px;
+    color: var(--neutral-light, #ffffff);
+    text-decoration: none;
+    font-size: 1.5rem;
+    line-height: 1;
+    opacity: 0.8;
+}
+
+    .auth-close-btn:hover {
+        opacity: 1;
+        color: #ffd700;
+    }
+
+.auth-card h3 {
+    text-align: center;
+    font-weight: 700;
+    margin-bottom: 0.25rem;
+    color: #ffffff;
+}
+
+.auth-card .auth-subtitle {
+    text-align: center;
+    font-size: 0.9rem;
+    color: rgba(255, 255, 255, 0.8);
+    margin-bottom: 1.5rem;
+}
+
+.auth-card .form-label {
+    font-weight: 600;
+    color: #ffffff;
+}
+
+.auth-card .form-control {
+    background-color: #ffffff;
+    color: #212529;
+    border: none;
+    border-radius: 8px;
+    padding: 0.6rem 0.75rem;
+}
+
+    .auth-card .form-control:focus {
+        outline: 2px solid #ffd700;
+        box-shadow: none;
+    }
+
+.auth-submit-btn {
+    width: 100%;
+    padding: 0.65rem;
+    margin-top: 0.5rem;
+    border: none;
+    border-radius: 10px;
+    background-color: #ffd700;
+    color: var(--primary-color, #800000);
+    font-weight: 700;
+    cursor: pointer;
+    transition: transform 0.15s ease, filter 0.15s ease;
+}
+
+    .auth-submit-btn:hover {
+        filter: brightness(1.05);
+        transform: translateY(-1px);
+    }
+
+.auth-footer-link {
+    text-align: center;
+    margin-top: 1.25rem;
+    font-size: 0.875rem;
+    color: rgba(255, 255, 255, 0.85);
+}
+
+    .auth-footer-link a {
+        color: #ffd700;
+        font-weight: 600;
+        text-decoration: underline;
+    }
+
+/* Lock background page scrolling whenever the login/register overlay is open */
+html:has(.auth-overlay),
+body:has(.auth-overlay) {
+    overflow: hidden;
+    height: 100%;
+}
+
+/* Allow scrolling inside the overlay itself only if the screen is very short */
+.auth-overlay {
+    overflow-y: auto;
+    overscroll-behavior: contain;
+}
+
+/* Make Email and Password inputs full-width so they align cleanly */
+.auth-card .form-label {
+    display: block;
+    margin-bottom: 0.35rem;
+}
+
+.auth-card .form-control {
+    display: block;
+    width: 100%;
+    box-sizing: border-box;
+}

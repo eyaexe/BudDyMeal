@@ -42,10 +42,17 @@ header nav {
 main {
     width: min(100% - 2rem, 80rem);
     margin: 2rem auto;
+<<<<<<< Updated upstream
     height: calc(100dvh);
     display: grid;
     grid-template-columns: 4fr 1fr;
     gap:10px;
+=======
+    max-height: 87.5rem;
+    display: grid;
+    grid-template-columns: minmax(0, 4fr) minmax(0, 1fr);
+    gap: 10px;
+>>>>>>> Stashed changes
 }
 
 .leftCard {
@@ -68,6 +75,77 @@ main {
     border-radius:0px 0px 12px 12px;
 }
 
+<<<<<<< Updated upstream
+=======
+.mapCanvas {
+    position: relative;
+    width: 90%;
+    transform: translate(5%, -10%) rotate(-35deg);
+}
+
+ .mapCanvas svg [class^"stall-"]{
+     cursor:pointer;
+     transition: fill 0.15s ease, stroke 0.15s ease;
+ }
+
+    .mapCanvas svg [class^="stall-"]:hover, .mapCanvas svg [class^="stall-"].stall-matched {
+        fill: #800000;
+        stroke: #ffd700;
+        stroke-width: 80px;
+    }
+
+.entranceTag {
+    position:absolute;
+    color:black;
+    bottom:-5%;
+    left:45%;
+}
+.toMainTag {
+    rotate:18deg;
+    scale:0.9;
+    position:absolute;
+    left:-10%;
+    top:30%;
+}
+
+.map-stall-tooltip {
+    position: fixed;
+    pointer-events: none;
+    background-color: var(--primary-color, #800000);
+    color: #ffffff;
+    border: 1.5px solid #ffd700;
+    border-radius: 8px;
+    padding: 6px 10px;
+    font-size: 0.85rem;
+    font-weight: 600;
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.25);
+    z-index: 9999;
+    white-space: nowrap;
+    opacity: 0;
+    transform: translate(12px, 12px);
+    transition: opacity 0.12s ease;
+}
+
+    .map-stall-tooltip.visible {
+        opacity: 1;
+    }
+
+    .map-stall-tooltip span {
+        color: #ffd700;
+        font-weight: 700;
+    }
+
+
+
+
+
+
+
+
+
+
+
+>>>>>>> Stashed changes
 .filter-field {
     display: flex;
     flex-direction: column;
@@ -107,10 +185,15 @@ main {
 
 .rightCard {
     display: grid;
+<<<<<<< Updated upstream
     grid-template-rows: minmax(0, 1fr) minmax(0, 1fr); /* locks yellow top and black bottom at 50/50 */
     gap:10px;
+=======
+    grid-template-rows: minmax(0, 1fr) minmax(0, 1fr);
+    gap: 10px;
+>>>>>>> Stashed changes
     min-height: 0;
-
+    min-width: 0;
 }
 
 .rightUpperCard {
@@ -118,6 +201,7 @@ main {
     display: flex;
     flex-direction: column;
     min-height: 0;
+    min-width:0;
     background-color: #f5f5f7;
     border-radius:12px;
 }
@@ -135,6 +219,11 @@ main {
     }
 
 .rightLowerCard {
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    min-height: 0;
+    min-width: 0; /* Prevents flex children from stretching the card */
     background-color: #f5f5f7;
     border-radius: 12px;
 }
@@ -152,13 +241,14 @@ main {
 }
 
 
-#result-list {
+#result-list,#resultList,#savedMeals {
     flex: 1;
     min-height: 0;
     overflow-y: auto; /* creates an internal scrollbar inside the yellow box when meals overflow */
     padding: 0 10px 10px;
 }
 
+<<<<<<< Updated upstream
 
 
 
@@ -172,6 +262,15 @@ main {
     display: grid;
     flex-direction: column;
     grid-template-rows: 1fr 1fr;
+=======
+#resultList, #savedMeals {
+    flex: 1;
+    min-height: 0;
+    max-height: 420px;
+    overflow-y: auto;
+    overflow-x: hidden; /* Prevents horizontal scrollbars */
+    padding: 0 10px 10px;
+>>>>>>> Stashed changes
 }
 
 
@@ -179,6 +278,7 @@ main {
 
 
 
+<<<<<<< Updated upstream
 
 
 
@@ -211,6 +311,8 @@ main {
 
 
 
+=======
+>>>>>>> Stashed changes
 footer {
     /*    margin-top:auto;*/
     height: 60px;

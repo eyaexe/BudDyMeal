@@ -1,0 +1,51 @@
+@{
+    ViewData["Title"] = "Register - BudDy Meal";
+}
+
+<!-- Main page stays visible behind the overlay -->
+<partial name="~/Views/Home/Index.cshtml" model="null" />
+
+<div class="auth-overlay">
+    <div class="auth-card">
+        <a asp-controller="Home" asp-action="Index" class="auth-close-btn" title="Back to Map">&times;</a>
+
+        <h3>Create Account</h3>
+        <p class="auth-subtitle">Save your favorite PUP Lagoon meals</p>
+
+        @if (ViewBag.Error != null)
+        {
+            <div class="alert alert-danger py-2 small">@ViewBag.Error</div>
+        }
+
+        <form asp-action="Register" method="post">
+            <input type="hidden" name="saveItemId" value="@ViewBag.SaveItemId" />
+
+            <div class="mb-3">
+                <label class="form-label">Full Name</label>
+                <input name="fullName" class="form-control" placeholder="Juan Dela Cruz" required />
+            </div>
+
+            <div class="mb-3">
+                <label class="form-label">Email</label>
+                <input name="email" type="email" class="form-control" placeholder="Enter your email" required />
+            </div>
+
+            <div class="mb-3">
+                <label class="form-label">Password</label>
+                <input name="password" type="password" class="form-control" placeholder="Create a password" required />
+            </div>
+
+            <div class="mb-3">
+                <label class="form-label">Confirm Password</label>
+                <input name="confirmPassword" type="password" class="form-control" placeholder="Confirm your password" required />
+            </div>
+
+            <button type="submit" class="auth-submit-btn">Register</button>
+        </form>
+
+        <div class="auth-footer-link">
+            Already have an account?
+            <a asp-action="Login" asp-route-saveItemId="@ViewBag.SaveItemId">Sign in here</a>
+        </div>
+    </div>
+</div>

@@ -1,0 +1,49 @@
+@model BudDyMeal.Models.ViewModels.LoginViewModel
+@{
+    ViewData["Title"] = "Login - BudDy Meal";
+}
+
+<!-- Main page stays visible behind the overlay -->
+<partial name="~/Views/Home/Index.cshtml" model="null" />
+
+<div class="auth-overlay">
+    <div class="auth-card">
+        <a asp-controller="Home" asp-action="Index" class="auth-close-btn" title="Back to Map">&times;</a>
+
+        <h3>BudDy Meal</h3>
+        <p class="auth-subtitle">PUP Lagoon Budget Meal Finder</p>
+
+        @if (TempData["Success"] != null)
+        {
+            <div class="alert alert-success py-2 small">@TempData["Success"]</div>
+        }
+
+        @if (!ViewData.ModelState.IsValid)
+        {
+            <div class="alert alert-danger py-2 small mb-3">
+                @Html.ValidationSummary(excludePropertyErrors: true, message: "")
+            </div>
+        }
+
+        <form asp-action="Login" method="post">
+            <input type="hidden" name="saveItemId" value="@ViewBag.SaveItemId" />
+
+            <div class="mb-3">
+                <label asp-for="Email" class="form-label">Email</label>
+                <input asp-for="Email" class="form-control" placeholder="Enter your email" required />
+            </div>
+
+            <div class="mb-3">
+                <label asp-for="Password" class="form-label">Password</label>
+                <input asp-for="Password" type="password" class="form-control" placeholder="Enter your password" required />
+            </div>
+
+            <button type="submit" class="auth-submit-btn">Sign In</button>
+        </form>
+
+        <div class="auth-footer-link">
+            Don't have an account?
+            <a asp-action="Register" asp-route-saveItemId="@ViewBag.SaveItemId">Register here</a>
+        </div>
+    </div>
+</div>

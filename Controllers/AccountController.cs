@@ -22,28 +22,33 @@ namespace BudDyMeal.Controllers
 
         // GET: /Account/Login
         [HttpGet]
-        public IActionResult Login()
+        public IActionResult Login(int? saveItemId = null)
         {
+            ViewBag.SaveItemId = saveItemId;
             return View(new LoginViewModel());
         }
 
         // POST: /Account/Login
         [HttpPost]
         [ValidateAntiForgeryToken]
-        public async Task<IActionResult> Login(LoginViewModel model)
+        public async Task<IActionResult> Login(LoginViewModel model, int? saveItemId = null)
         {
-            if (!ModelState.IsValid) return View(model);
+            if (!ModelState.IsValid)
+            {
+                ViewBag.SaveItemId = saveItemId;
+                return View(model);
+            }
 
             var user = await _context.Users.FirstOrDefaultAsync(u => u.Email == model.Email);
 
             if (user == null ||
                 _passwordHasher.VerifyHashedPassword(user, user.PasswordHash, model.Password) == PasswordVerificationResult.Failed)
             {
+                ViewBag.SaveItemId = saveItemId;
                 ModelState.AddModelError("", "Invalid email or password.");
                 return View(model);
             }
 
-            // user details 
             var claims = new List<Claim>
             {
                 new Claim(ClaimTypes.NameIdentifier, user.Id.ToString()),
@@ -55,29 +60,49 @@ namespace BudDyMeal.Controllers
             var identity = new ClaimsIdentity(claims, CookieAuthenticationDefaults.AuthenticationScheme);
             await HttpContext.SignInAsync(CookieAuthenticationDefaults.AuthenticationScheme, new ClaimsPrincipal(identity));
 
+            // If the user clicked Save before logging in, save that meal automatically now
+            if (saveItemId.HasValue && saveItemId.Value > 0)
+            {
+                var foodItem = await _context.FoodItems.FindAsync(saveItemId.Value);
+                if (foodItem != null)
+                {
+                    _context.SavedCombos.Add(new SavedCombo
+                    {
+                        UserId = user.Id,
+                        ComboName = foodItem.DisplayName,
+                        SelectedItemId = foodItem.ItemId.ToString(),
+                        TotalCost = foodItem.Price
+                    });
+                    await _context.SaveChangesAsync();
+                }
+            }
+
             return RedirectToAction("Index", "Home");
         }
 
         // GET: /Account/Register
         [HttpGet]
-        public IActionResult Register()
+        public IActionResult Register(int? saveItemId = null)
         {
+            ViewBag.SaveItemId = saveItemId;
             return View();
         }
 
         // POST: /Account/Register
         [HttpPost]
         [ValidateAntiForgeryToken]
-        public async Task<IActionResult> Register(string fullName, string email, string password, string confirmPassword)
+        public async Task<IActionResult> Register(string fullName, string email, string password, string confirmPassword, int? saveItemId = null)
         {
             if (password != confirmPassword)
             {
+                ViewBag.SaveItemId = saveItemId;
                 ViewBag.Error = "Passwords do not match.";
                 return View();
             }
 
             if (await _context.Users.AnyAsync(u => u.Email == email))
             {
+                ViewBag.SaveItemId = saveItemId;
                 ViewBag.Error = "Email is already registered.";
                 return View();
             }
@@ -94,7 +119,7 @@ namespace BudDyMeal.Controllers
             await _context.SaveChangesAsync();
 
             TempData["Success"] = "Account created! Please log in.";
-            return RedirectToAction("Login");
+            return RedirectToAction("Login", new { saveItemId });
         }
 
         // POST: /Account/Logout
@@ -102,7 +127,7 @@ namespace BudDyMeal.Controllers
         public async Task<IActionResult> Logout()
         {
             await HttpContext.SignOutAsync(CookieAuthenticationDefaults.AuthenticationScheme);
-            return RedirectToAction("Login");
+            return RedirectToAction("Index", "Home");
         }
 
         public IActionResult AccessDenied()

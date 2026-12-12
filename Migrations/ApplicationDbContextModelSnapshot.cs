@@ -3,6 +3,7 @@ using System;
 using BudDyMeal.Data;
 using Microsoft.EntityFrameworkCore;
 using Microsoft.EntityFrameworkCore.Infrastructure;
+using Microsoft.EntityFrameworkCore.Metadata;
 using Microsoft.EntityFrameworkCore.Storage.ValueConversion;
 
 #nullable disable
@@ -15,41 +16,76 @@ partial class ApplicationDbContextModelSnapshot : ModelSnapshot
     // If you encounter a merge conflict in the line below, it means you need to
     // discard one of the migration branches and recreate its migrations on top of
     // the other branch. See https://aka.ms/efcore-docs-migrations-conflicts for more info.
-    public override string LastMigrationId => "20261205164745_UpdateSavedCombo";
+    public override string LastMigrationId => "20261209015334_AddStallsTable";
 
     protected override void BuildModel(ModelBuilder modelBuilder)
     {
 #pragma warning disable 612, 618
-        modelBuilder.HasAnnotation("ProductVersion", "11.0.0");
+        modelBuilder
+            .HasAnnotation("ProductVersion", "11.0.0")
+            .HasAnnotation("Relational:MaxIdentifierLength", 128);
 
-        modelBuilder.Entity("BudDyMeal.Models.FoodItem", b =>
+        SqlServerModelBuilderExtensions.UseIdentityColumns(modelBuilder);
+
+        modelBuilder.Entity("BudDyMeal.Models.AddOn", b =>
             {
-                b.Property<int>("ItemId")
+                var addOnId = b.Property<int>("AddOnId")
                     .ValueGeneratedOnAdd()
-                    .HasColumnType("INTEGER");
+                    .HasColumnType("int");
 
-                b.Property<string>("Category")
-                    .IsRequired()
-                    .HasColumnType("TEXT");
+                SqlServerPropertyBuilderExtensions.UseIdentityColumn(addOnId);
+
+                b.Property<string>("AppliesTo")
+                    .HasColumnType("nvarchar(max)");
 
                 b.Property<bool>("IsAvailable")
-                    .HasColumnType("INTEGER");
-
-                b.Property<DateTime>("LastUpdated")
-                    .HasColumnType("TEXT");
+                    .HasColumnType("bit");
 
                 b.Property<string>("Name")
                     .IsRequired()
-                    .HasColumnType("TEXT");
+                    .HasColumnType("nvarchar(max)");
 
                 b.Property<decimal>("Price")
-                    .HasColumnType("TEXT");
-
-                b.Property<string>("Size")
-                    .HasColumnType("TEXT");
+                    .HasColumnType("decimal(18,2)");
 
                 b.Property<int>("StallId")
-                    .HasColumnType("INTEGER");
+                    .HasColumnType("int");
+
+                b.HasKey("AddOnId");
+
+                b.ToTable("AddOns");
+            });
+
+        modelBuilder.Entity("BudDyMeal.Models.FoodItem", b =>
+            {
+                var itemId = b.Property<int>("ItemId")
+                    .ValueGeneratedOnAdd()
+                    .HasColumnType("int");
+
+                SqlServerPropertyBuilderExtensions.UseIdentityColumn(itemId);
+
+                b.Property<string>("Category")
+                    .IsRequired()
+                    .HasColumnType("nvarchar(max)");
+
+                b.Property<bool>("IsAvailable")
+                    .HasColumnType("bit");
+
+                b.Property<DateTime>("LastUpdated")
+                    .HasColumnType("datetime2");
+
+                b.Property<string>("Name")
+                    .IsRequired()
+                    .HasColumnType("nvarchar(max)");
+
+                b.Property<decimal>("Price")
+                    .HasColumnType("decimal(18,2)");
+
+                b.Property<string>("Size")
+                    .HasColumnType("nvarchar(max)");
+
+                b.Property<int>("StallId")
+                    .HasColumnType("int");
 
                 b.HasKey("ItemId");
 
@@ -58,54 +94,85 @@ partial class ApplicationDbContextModelSnapshot : ModelSnapshot
 
         modelBuilder.Entity("BudDyMeal.Models.SavedCombo", b =>
             {
-                b.Property<int>("ComboId")
+                var comboId = b.Property<int>("ComboId")
                     .ValueGeneratedOnAdd()
-                    .HasColumnType("INTEGER");
+                    .HasColumnType("int");
+
+                SqlServerPropertyBuilderExtensions.UseIdentityColumn(comboId);
 
                 b.Property<string>("ComboName")
                     .IsRequired()
                     .HasMaxLength(100)
-                    .HasColumnType("TEXT");
+                    .HasColumnType("nvarchar(100)");
 
                 b.Property<string>("SelectedItemId")
                     .IsRequired()
-                    .HasColumnType("TEXT");
+                    .HasColumnType("nvarchar(max)");
 
                 b.Property<decimal>("TotalCost")
-                    .HasColumnType("TEXT");
+                    .HasColumnType("decimal(18,2)");
 
                 b.Property<int>("UserId")
-                    .HasColumnType("INTEGER");
+                    .HasColumnType("int");
 
                 b.HasKey("ComboId");
 
                 b.ToTable("SavedCombos");
             });
 
+        modelBuilder.Entity("BudDyMeal.Models.Stall", b =>
+            {
+                var stallId = b.Property<int>("StallId")
+                    .ValueGeneratedOnAdd()
+                    .HasColumnType("int");
+
+                SqlServerPropertyBuilderExtensions.UseIdentityColumn(stallId);
+
+                b.Property<string>("DisplayCode")
+                    .IsRequired()
+                    .HasColumnType("nvarchar(max)");
+
+                b.Property<bool>("IsOpen")
+                    .HasColumnType("bit");
+
+                b.Property<string>("Name")
+                    .IsRequired()
+                    .HasColumnType("nvarchar(max)");
+
+                b.Property<int>("StallNumber")
+                    .HasColumnType("int");
+
+                b.HasKey("StallId");
+
+                b.ToTable("Stalls");
+            });
+
         modelBuilder.Entity("BudDyMeal.Models.User", b =>
             {
-                b.Property<int>("Id")
+                var id = b.Property<int>("Id")
                     .ValueGeneratedOnAdd()
-                    .HasColumnType("INTEGER");
+                    .HasColumnType("int");
+
+                SqlServerPropertyBuilderExtensions.UseIdentityColumn(id);
 
                 b.Property<string>("Email")
                     .IsRequired()
-                    .HasColumnType("TEXT");
+                    .HasColumnType("nvarchar(max)");
 
                 b.Property<string>("FullName")
                     .IsRequired()
-                    .HasColumnType("TEXT");
+                    .HasColumnType("nvarchar(max)");
 
                 b.Property<string>("PasswordHash")
                     .IsRequired()
-                    .HasColumnType("TEXT");
+                    .HasColumnType("nvarchar(max)");
 
                 b.Property<string>("Role")
                     .IsRequired()
-                    .HasColumnType("TEXT");
+                    .HasColumnType("nvarchar(max)");
 
                 b.Property<int?>("StallId")
-                    .HasColumnType("INTEGER");
+                    .HasColumnType("int");
 
                 b.HasKey("Id");
 

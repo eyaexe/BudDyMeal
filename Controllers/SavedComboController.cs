@@ -1,3 +1,4 @@
+using System.Security.Claims;
 using BudDyMeal.Data;
 using BudDyMeal.Models;
 using Microsoft.AspNetCore.Mvc;
@@ -11,6 +12,12 @@ public class SavedComboController : Controller
     public SavedComboController(ApplicationDbContext db)
     {
         _db = db;
+    }
+
+    private int? GetCurrentUserId()
+    {
+        var idStr = User.FindFirstValue(ClaimTypes.NameIdentifier);
+        return int.TryParse(idStr, out var id) ? id : null;
     }
 
     private static List<int> ParseItemIds(string? selectedItemId)
@@ -48,10 +55,69 @@ public class SavedComboController : Controller
                 .ToList();
     }
 
+    // GET: /SavedCombo/MySavedJson (loads the user's saved meals into #savedMeals on Home/Index)
+    [HttpGet]
+    public IActionResult MySavedJson()
+    {
+        var userId = GetCurrentUserId();
+        if (userId == null)
+        {
+            return Json(new { isAuthenticated = false, combos = Array.Empty<object>() });
+        }
+
+        var combos = _db.SavedCombos
+            .Where(c => c.UserId == userId.Value)
+            .OrderByDescending(c => c.ComboId)
+            .Select(c => new
+            {
+                comboId = c.ComboId,
+                comboName = c.ComboName,
+                totalCost = c.TotalCost,
+                selectedItemId = c.SelectedItemId
+            })
+            .ToList();
+
+        return Json(new { isAuthenticated = true, combos });
+    }
+
+    // POST: /SavedCombo/QuickSave?itemId=123
+    [HttpPost]
+    public IActionResult QuickSave(int itemId)
+    {
+        var userId = GetCurrentUserId();
+        if (userId == null)
+        {
+            return Unauthorized(new { redirectUrl = Url.Action("Login", "Account", new { saveItemId = itemId }) });
+        }
+
+        var foodItem = _db.FoodItems.FirstOrDefault(f => f.ItemId == itemId);
+        if (foodItem == null)
+        {
+            return NotFound();
+        }
+
+        var combo = new SavedCombo
+        {
+            UserId = userId.Value,
+            ComboName = foodItem.DisplayName,
+            SelectedItemId = foodItem.ItemId.ToString(),
+            TotalCost = foodItem.Price
+        };
+
+        _db.SavedCombos.Add(combo);
+        _db.SaveChanges();
+
+        return Json(new { success = true, comboId = combo.ComboId, comboName = combo.ComboName, totalCost = combo.TotalCost });
+    }
+
     // GET: READ ALL
     public IActionResult Index()
     {
-        var objSavedComboList = _db.SavedCombos.ToList();
+        var userId = GetCurrentUserId();
+        var objSavedComboList = userId.HasValue
+            ? _db.SavedCombos.Where(c => c.UserId == userId.Value).ToList()
+            : _db.SavedCombos.ToList();
+
         var allFoodItems = GetAvailableFoodItems();
 
         var comboItemsMap = new Dictionary<int, List<FoodItem>>();
@@ -80,6 +146,12 @@ public class SavedComboController : Controller
     [ValidateAntiForgeryToken]
     public IActionResult Create(SavedCombo combo, List<int>? selectedItemIds)
     {
+        var userId = GetCurrentUserId();
+        if (userId.HasValue)
+        {
+            combo.UserId = userId.Value;
+        }
+
         var ids = (selectedItemIds ?? new List<int>())
             .Where(id => id > 0)
             .Distinct()
@@ -151,7 +223,8 @@ public class SavedComboController : Controller
             .ToList();
 
         existingCombo.ComboName = combo.ComboName;
-        existingCombo.UserId = combo.UserId;
+        var userId = GetCurrentUserId();
+        existingCombo.UserId = userId ?? combo.UserId;
         existingCombo.SelectedItemId = string.Join(",", ids);
         existingCombo.TotalCost = matchingItems.Sum(f => f.Price);
 

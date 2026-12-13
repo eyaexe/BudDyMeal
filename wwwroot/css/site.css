@@ -229,21 +229,32 @@ body {
 /* CUD Format */
 
 .entity-card {
-    border: 1px solid #e7e5e4 !important;
+    border: 1px solid var(--blush-border) !important;
     border-radius: 14px !important;
     overflow: hidden !important;
     background-color: #ffffff !important;
+    box-shadow: 0 8px 24px rgba(90, 8, 28, 0.08) !important;
 }
 
 .entity-card-header {
     background-color: var(--table-header-bg) !important;
     color: var(--maroon-dark) !important;
-    padding: 1.35rem 2rem !important;
+    padding: 1.25rem 2rem !important;
     border-bottom: 1px solid #e7e5e4 !important;
 }
 
+    .entity-card-header h2 {
+        margin: 0 0 0.25rem !important;
+        font-weight: 700 !important;
+    }
+
+    .entity-card-header p {
+        margin: 0 !important;
+        font-size: 0.92rem !important;
+    }
+
 .entity-card-body {
-    padding: 1.75rem 2rem !important;
+    padding: 1.5rem 2rem !important;
 }
 
     .entity-card-body .form-label,
@@ -269,15 +280,25 @@ body {
     .entity-card-body h5,
     .entity-card-body h6 {
         font-weight: 700 !important;
-        margin: 0.85rem 0 0.35rem !important;
+        margin: 0.75rem 0 0.35rem !important;
     }
+
+        .entity-card-body .stall-heading:first-child,
+        .entity-card-body h4:first-child,
+        .entity-card-body h5:first-child,
+        .entity-card-body h6:first-child {
+            margin-top: 0 !important;
+        }
 
     .entity-card-body .food-items-scroll,
     .entity-card-body > div:has(input[type="checkbox"]) > div:has(input[type="checkbox"]) {
-        max-height: 280px !important;
+        max-height: 230px !important;
         overflow-y: auto !important;
         overscroll-behavior: contain !important;
-        padding-right: 0.5rem !important;
+        padding: 0.75rem 1rem !important;
+        border: 1px solid #e7e5e4 !important;
+        border-radius: 10px !important;
+        background-color: #ffffff !important;
     }
 
     .entity-card-body .rounded-input,
@@ -298,26 +319,37 @@ body {
             background-color: #ffffff !important;
         }
 
-.action-buttons {
+.entity-card .action-buttons {
     display: flex !important;
+    flex-direction: row !important;
+    justify-content: flex-end !important;
     align-items: center !important;
-    gap: 1.5rem !important;
+    gap: 1.25rem !important;
     margin-top: 1.5rem !important;
 }
+
+    .entity-card .action-buttons.justify-content-center {
+        justify-content: center !important;
+    }
 
 .btn-action-radius {
     border-radius: 999px !important;
 }
 
 .btn-cancel-link {
+    display: inline-flex !important;
+    align-items: center !important;
+    justify-content: center !important;
     color: #4a4a4a !important;
     font-weight: 600 !important;
     text-decoration: none !important;
-    padding: 0.5rem 0.75rem !important;
+    padding: 0.5rem 0.9rem !important;
+    border-radius: 999px !important;
 }
 
     .btn-cancel-link:hover {
-        color: #222222 !important;
+        color: var(--maroon-dark) !important;
+        background-color: var(--blush-soft) !important;
         text-decoration: none !important;
     }
 
@@ -341,12 +373,17 @@ body {
         background-color: var(--maroon-dark) !important;
     }
 
-/* Center alignment for Food Item and Saved Combo */
+/* Page layout & sticky footer for Food Item and Saved Combo CRUD views */
 
+html:has(.custom-crud-table),
+html:has(.entity-card),
 body:has(.custom-crud-table),
 body:has(.entity-card) {
-    max-height: none !important;
-    min-height: 100vh !important;
+    height: auto !important;
+    min-height: 100dvh !important;
+    overflow-x: hidden !important;
+    overflow-y: auto !important;
+    margin-bottom: 0 !important;
 }
 
     body:has(.custom-crud-table) main {
@@ -354,16 +391,28 @@ body:has(.entity-card) {
         width: min(100% - 3rem, 1140px) !important;
         margin: 2rem auto 3rem !important;
         padding: 0 !important;
-        flex: 0 0 auto !important;
+        flex: 1 0 auto !important;
+        overflow: visible !important;
     }
 
     body:has(.entity-card) main {
-        display: block !important;
+        display: flex !important;
+        flex-direction: column !important;
+        justify-content: center !important;
         width: min(100% - 3rem, 860px) !important;
-        margin: 2.5rem auto 3rem !important;
+        margin: 1.5rem auto !important;
         padding: 0 !important;
-        flex: 0 0 auto !important;
+        flex: 1 0 auto !important;
+        overflow: visible !important;
     }
+
+.text-center {
+    text-align: center !important;
+}
+
+.justify-content-center {
+    justify-content: center !important;
+}
 
 .d-flex {
     display: flex !important;
@@ -385,12 +434,20 @@ body:has(.entity-card) {
     gap: 0.5rem !important;
 }
 
+.mb-1 {
+    margin-bottom: 0.25rem !important;
+}
+
 .mb-3 {
     margin-bottom: 1rem !important;
 }
 
 .mb-0 {
     margin-bottom: 0 !important;
+}
+
+.mt-4 {
+    margin-top: 1.25rem !important;
 }
 
 .ps-3 {
@@ -520,20 +577,17 @@ body:has(.custom-crud-table) .btn-maroon {
         text-decoration: underline;
     }
 
-/* Lock background page scrolling whenever the login/register overlay is open */
 html:has(.auth-overlay),
 body:has(.auth-overlay) {
     overflow: hidden;
     height: 100%;
 }
 
-/* Allow scrolling inside the overlay itself only if the screen is very short */
 .auth-overlay {
     overflow-y: auto;
     overscroll-behavior: contain;
 }
 
-/* Make Email and Password inputs full-width so they align cleanly */
 .auth-card .form-label {
     display: block;
     margin-bottom: 0.35rem;

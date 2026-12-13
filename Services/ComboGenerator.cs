@@ -73,18 +73,4 @@ public static class ComboGenerator
             current.RemoveAt(current.Count - 1);
         }
     }
-
-    public static List<AddOn> SuggestAddOns(MealCombo combo, decimal budget, List<AddOn> addOns)
-    {
-        decimal remaining = budget - combo.Total;
-
-        return addOns
-            .Where(a => a.IsAvailable && a.Price <= remaining)
-            .Where(a => combo.Items.Any(i =>
-                i.StallId == a.StallId &&
-                (a.AppliesTo == null || a.AppliesTo == i.Name)))
-            .OrderBy(a => a.Price)
-            .ToList();
-    }    
-    
 }

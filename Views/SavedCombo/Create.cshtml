@@ -21,31 +21,42 @@
                 <span asp-validation-for="ComboName" class="text-danger"></span>
             </div>
 
+
             <div class="mb-3">
-                <label class="form-label fw-bold">Select Food Items</label>
+                <label class="form-label fw-bold mb-3">Select Food Items</label>
+
                 @if (foodItems.Any())
                 {
-                    <div class="border rounded-input p-3">
+                    <div class="stall-selection-list">
                         @foreach (var stallGroup in foodItems.GroupBy(f => f.StallId).OrderBy(g => g.Key))
                         {
-                            <div class="mb-3">
-                                <div class="fw-bold text-muted small text-uppercase mb-2">
-                                    Stall @stallGroup.Key
+                            <div class="stall-selection-card">
+                                <div class="stall-selection-header">
+                                    <h5 class="fw-bold mb-0">
+                                        Stall @stallGroup.Key
+                                    </h5>
+                                    <span class="text-muted small">
+                                        @stallGroup.Count() Food Items
+                                    </span>
                                 </div>
 
-                                @foreach (var foodItem in stallGroup.OrderBy(f => f.ItemId))
-                                {
-                                    <div class="form-check mb-2">
-                                        <input class="form-check-input"
-                                               type="checkbox"
-                                               name="selectedItemIds"
-                                               value="@foodItem.ItemId"
-                                               id="create_food_@foodItem.ItemId" />
-                                        <label class="form-check-label" for="create_food_@foodItem.ItemId">
-                                            ₱@foodItem.Price.ToString("N2") - @foodItem.Name (@foodItem.Category)
-                                        </label>
-                                    </div>
-                                }
+                                <div class="stall-selection-items">
+                                    @foreach (var foodItem in stallGroup.OrderBy(f => f.ItemId))
+                                    {
+                                        <div class="form-check mb-2">
+                                            <input class="form-check-input"
+                                                type="checkbox"
+                                                name="selectedItemIds"
+                                                value="@foodItem.ItemId"
+                                                id="create_food_@foodItem.ItemId" />
+
+                                            <label class="form-check-label"
+                                                for="create_food_@foodItem.ItemId">
+                                                ₱@foodItem.Price.ToString("N2") - @foodItem.Name (@foodItem.Category)
+                                            </label>
+                                        </div>
+                                    }
+                                </div>
                             </div>
                         }
                     </div>

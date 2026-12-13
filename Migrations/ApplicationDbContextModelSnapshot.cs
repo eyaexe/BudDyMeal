@@ -16,7 +16,7 @@ partial class ApplicationDbContextModelSnapshot : ModelSnapshot
     // If you encounter a merge conflict in the line below, it means you need to
     // discard one of the migration branches and recreate its migrations on top of
     // the other branch. See https://aka.ms/efcore-docs-migrations-conflicts for more info.
-    public override string LastMigrationId => "20261212151859_RepairMissingTables";
+    public override string LastMigrationId => "20261213105641_RemoveAddOns";
 
     protected override void BuildModel(ModelBuilder modelBuilder)
     {
@@ -26,35 +26,6 @@ partial class ApplicationDbContextModelSnapshot : ModelSnapshot
             .HasAnnotation("Relational:MaxIdentifierLength", 128);
 
         SqlServerModelBuilderExtensions.UseIdentityColumns(modelBuilder);
-
-        modelBuilder.Entity("BudDyMeal.Models.AddOn", b =>
-            {
-                var addOnId = b.Property<int>("AddOnId")
-                    .ValueGeneratedOnAdd()
-                    .HasColumnType("int");
-
-                SqlServerPropertyBuilderExtensions.UseIdentityColumn(addOnId);
-
-                b.Property<string>("AppliesTo")
-                    .HasColumnType("nvarchar(max)");
-
-                b.Property<bool>("IsAvailable")
-                    .HasColumnType("bit");
-
-                b.Property<string>("Name")
-                    .IsRequired()
-                    .HasColumnType("nvarchar(max)");
-
-                b.Property<decimal>("Price")
-                    .HasColumnType("decimal(18,2)");
-
-                b.Property<int>("StallId")
-                    .HasColumnType("int");
-
-                b.HasKey("AddOnId");
-
-                b.ToTable("AddOns");
-            });
 
         modelBuilder.Entity("BudDyMeal.Models.FoodItem", b =>
             {
@@ -79,6 +50,7 @@ partial class ApplicationDbContextModelSnapshot : ModelSnapshot
                     .HasColumnType("nvarchar(max)");
 
                 b.Property<decimal>("Price")
+                    .HasPrecision(18, 2)
                     .HasColumnType("decimal(18,2)");
 
                 b.Property<string>("Size")
@@ -110,6 +82,7 @@ partial class ApplicationDbContextModelSnapshot : ModelSnapshot
                     .HasColumnType("nvarchar(max)");
 
                 b.Property<decimal>("TotalCost")
+                    .HasPrecision(18, 2)
                     .HasColumnType("decimal(18,2)");
 
                 b.Property<int>("UserId")

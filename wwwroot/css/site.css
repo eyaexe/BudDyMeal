@@ -1,6 +1,5 @@
 html {
     font-size: 14px;
-    position: relative;
     min-height: 100%;
     box-shadow: 0 0 0 0.1rem white, 0 0 0 0.25rem #3c4b9a;
 }
@@ -23,10 +22,21 @@ html {
 }
 
 body {
-    margin-bottom: 60px;
-    background: linear-gradient(135deg, #FDF2F5 0%, #FCE7ED 100%);
+    margin: 0;
     min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+    background: linear-gradient(135deg, #FDF2F5 0%, #FCE7ED 100%);
     color: #3A1D24;
+}
+
+main {
+    flex: 1 0 auto;
+}
+
+footer {
+    flex-shrink: 0;
+    margin-top: auto;
 }
 
 .form-floating > .form-control-plaintext::placeholder, .form-floating > .form-control::placeholder {
@@ -370,7 +380,7 @@ body:has(.custom-crud-table) main {
     width: min(100% - 3rem, 1140px) !important;
     margin: 2rem auto 3rem !important;
     padding: 0 !important;
-    flex: 0 0 auto !important;
+    flex: 1 0 auto !important;
 }
 
 body:has(.entity-card) main {
@@ -378,7 +388,7 @@ body:has(.entity-card) main {
     width: min(100% - 3rem, 860px) !important;
     margin: 2.5rem auto 3rem !important;
     padding: 0 !important;
-    flex: 0 0 auto !important;
+    flex: 1 0 auto !important;
 }
 
 .d-flex {

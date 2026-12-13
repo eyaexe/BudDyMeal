@@ -110,8 +110,20 @@ public class HomeController : Controller
     }
 
     [HttpGet]
-    public async Task<IActionResult> GenerateCombos(decimal budget = 200, string? categories = null)
+    [HttpGet]
+    public async Task<IActionResult> GenerateCombos(
+        decimal budget = 200,
+        string? categories = null,
+        string mode = "any")
     {
+        // Validate Combo Mode
+        mode = mode.ToLowerInvariant();
+
+        if (mode != "same" && mode != "mixed" && mode != "any")
+        {
+            mode = "any";
+        }
+
         // Map frontend filter keys to database categories
         var categoryMap = new Dictionary<string, string>(StringComparer.OrdinalIgnoreCase)
         {
@@ -140,7 +152,6 @@ public class HomeController : Controller
             }
         }
 
-        // No selected filters means no generated combos
         if (selectedCategories.Count == 0)
         {
             return Json(new
@@ -174,7 +185,7 @@ public class HomeController : Controller
 
         var openStallIds = stalls.Select(s => s.StallId).ToList();
 
-        // Get available food items matching selected categories and budget
+        // Get available food items
         var foodItems = await _context.FoodItems
             .Where(f =>
                 f.IsAvailable &&
@@ -187,24 +198,14 @@ public class HomeController : Controller
         var generatedCombos = new List<object>();
         var usedCombos = new HashSet<string>();
 
-        // Try generating combinations from each stall
-        foreach (var stall in stalls)
+        // Generate one valid combo from a given item pool
+        bool TryGenerateCombo(List<FoodItem> availableItems, bool requireMixed)
         {
-            if (generatedCombos.Count >= 5)
-            {
-                break;
-            }
-
-            var stallItems = foodItems
-                .Where(f => f.StallId == stall.StallId)
-                .ToList();
-
-            // Group food items by selected category
             var categoryGroups = selectedCategories
                 .Select(category => new
                 {
                     Category = category,
-                    Items = stallItems
+                    Items = availableItems
                         .Where(f => f.Category == category)
                         .ToList()
                 })
@@ -213,29 +214,23 @@ public class HomeController : Controller
             // Every selected category must have at least one item
             if (categoryGroups.Any(g => g.Items.Count == 0))
             {
-                continue;
+                return false;
             }
 
-            // If only one category is selected, require at least two items
+            // A single selected category needs at least two items
             if (categoryGroups.Count == 1 &&
                 categoryGroups[0].Items.Count < 2)
             {
-                continue;
+                return false;
             }
 
             // Try different combinations
             for (int attempt = 0; attempt < 500; attempt++)
             {
-                if (generatedCombos.Count >= 5)
-                {
-                    break;
-                }
-
                 var selectedItems = new List<FoodItem>();
 
                 if (categoryGroups.Count == 1)
                 {
-                    // One selected category: choose two different items
                     var items = categoryGroups[0].Items;
 
                     int firstIndex = Random.Shared.Next(items.Count);
@@ -251,12 +246,18 @@ public class HomeController : Controller
                 }
                 else
                 {
-                    // Multiple selected categories: choose one item per category
                     foreach (var group in categoryGroups)
                     {
                         int randomIndex = Random.Shared.Next(group.Items.Count);
                         selectedItems.Add(group.Items[randomIndex]);
                     }
+                }
+
+                // Mixed mode requires at least two different stalls
+                if (requireMixed &&
+                    selectedItems.Select(f => f.StallId).Distinct().Count() < 2)
+                {
+                    continue;
                 }
 
                 decimal totalCost = selectedItems.Sum(f => f.Price);
@@ -270,35 +271,135 @@ public class HomeController : Controller
                 string comboKey = string.Join(",",
                     selectedItems.Select(f => f.ItemId).OrderBy(id => id));
 
-                if (!usedCombos.Add(comboKey))
+                if (usedCombos.Contains(comboKey))
                 {
                     continue;
                 }
 
+                usedCombos.Add(comboKey);
+
+                // Get all stalls included in this combo
+                var comboStalls = selectedItems
+                    .Select(f => f.StallId)
+                    .Distinct()
+                    .Select(stallId => stalls.First(s => s.StallId == stallId))
+                    .ToList();
+
                 generatedCombos.Add(new
                 {
                     comboName = $"Combo {generatedCombos.Count + 1}",
-                    stallId = stall.StallId,
-                    stallNumber = stall.StallNumber,
-                    stallName = stall.StallName,
+                    comboType = requireMixed ? "Mixed Stalls" : "Same Stall",
+
+                    stalls = comboStalls.Select(s => new
+                    {
+                        stallId = s.StallId,
+                        stallNumber = s.StallNumber,
+                        stallName = s.StallName
+                    }).ToList(),
+
                     totalCost,
+
                     items = selectedItems.Select(f => new
                     {
                         itemId = f.ItemId,
                         name = f.DisplayName,
                         category = f.Category,
-                        price = f.Price
+                        price = f.Price,
+                        stallId = f.StallId
                     }).ToList()
                 });
+
+                return true;
+            }
+
+            return false;
+        }
+
+        // SAME STALL MODE
+        if (mode == "same")
+        {
+            foreach (var stall in stalls)
+            {
+                var stallItems = foodItems
+                    .Where(f => f.StallId == stall.StallId)
+                    .ToList();
+
+                while (generatedCombos.Count < 5)
+                {
+                    if (!TryGenerateCombo(stallItems, false))
+                    {
+                        break;
+                    }
+                }
+
+                if (generatedCombos.Count >= 5)
+                {
+                    break;
+                }
+            }
+        }
+
+        // MIXED STALLS MODE
+        else if (mode == "mixed")
+        {
+            while (generatedCombos.Count < 5)
+            {
+                if (!TryGenerateCombo(foodItems, true))
+                {
+                    break;
+                }
+            }
+        }
+
+        // ANY MODE: Try to include both types
+        else
+        {
+            int unsuccessfulRounds = 0;
+
+            while (generatedCombos.Count < 5 && unsuccessfulRounds < 5)
+            {
+                int previousCount = generatedCombos.Count;
+
+                // Try one same-stall combo
+                foreach (var stall in stalls)
+                {
+                    var stallItems = foodItems
+                        .Where(f => f.StallId == stall.StallId)
+                        .ToList();
+
+                    if (TryGenerateCombo(stallItems, false))
+                    {
+                        break;
+                    }
+                }
+
+                if (generatedCombos.Count >= 5)
+                {
+                    break;
+                }
+
+                // Try one mixed-stall combo
+                TryGenerateCombo(foodItems, true);
+
+                if (generatedCombos.Count == previousCount)
+                {
+                    unsuccessfulRounds++;
+                }
+                else
+                {
+                    unsuccessfulRounds = 0;
+                }
             }
         }
 
         return Json(new
         {
             totalCombos = generatedCombos.Count,
+
             message = generatedCombos.Count == 0
                 ? "No combinations found within your budget. Try increasing your budget or changing your selected categories."
                 : "Generated combos successfully.",
+
             combos = generatedCombos
         });
     }

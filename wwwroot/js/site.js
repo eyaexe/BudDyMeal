@@ -202,6 +202,8 @@ if (generateCombosBtn && resultList) {
     generateCombosBtn.addEventListener('click', async () => {
 
         const budget = parseFloat(numberInput.value) || 20;
+        const comboMode = document.getElementById('comboMode')?.value || 'any';
+
 
         const activeFilters = Array.from(
             document.querySelectorAll('.filterBtn.active')
@@ -221,8 +223,7 @@ if (generateCombosBtn && resultList) {
         resultList.innerHTML = '<p>Generating your combo meals...</p>';
 
         try {
-            const url = `/Home/GenerateCombos?budget=${encodeURIComponent(budget)}&categories=${encodeURIComponent(activeFilters)}`;
-
+            const url = `/Home/GenerateCombos?budget=${encodeURIComponent(budget)}&categories=${encodeURIComponent(activeFilters)}&mode=${encodeURIComponent(comboMode)}`;
             const res = await fetch(url);
 
             if (!res.ok) {

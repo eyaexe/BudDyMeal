@@ -22,7 +22,7 @@ html {
 }
 
 body {
-    margin-bottom: 60px;
+    margin:0;
     background: linear-gradient(135deg, #FDF2F5 0%, #FCE7ED 100%);
     min-height: 100vh;
     color: #3A1D24;
@@ -612,4 +612,21 @@ body:has(.auth-overlay) {
     display: block;
     width: 100%;
     box-sizing: border-box;
+}
+
+@media (min-width: 961px) {
+    html:not(:has(.custom-crud-table)):not(:has(.entity-card)),
+    body:not(:has(.custom-crud-table)):not(:has(.entity-card)) {
+        height: 100dvh !important;
+        max-height: 100dvh !important;
+        overflow: hidden !important;
+        display: flex !important;
+        flex-direction: column !important;
+    }
+
+        body:not(:has(.custom-crud-table)):not(:has(.entity-card)) main {
+            flex: 1 1 auto !important;
+            min-height: 0 !important;
+            overflow: hidden !important;
+        }
 }

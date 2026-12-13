@@ -592,8 +592,17 @@ body:has(.auth-overlay) {
     justify-content: space-between;
     align-items: center;
     padding: 1rem 1.25rem;
-    background-color: #f8f7f6;
+    background-color: var(--table-header-bg);
     border-bottom: 1px solid #e7e5e4;
+}
+
+.stall-selection-header,
+.stall-selection-header > * {
+    font-size: 0.95rem !important;
+    color: #57534e !important;
+    font-weight: 700 !important;
+    line-height: 1.4 !important;
+    margin: 0 !important;
 }
 
 .stall-selection-items {

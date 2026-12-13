@@ -318,26 +318,34 @@ public class HomeController : Controller
         // SAME STALL MODE
         if (mode == "same")
         {
-            foreach (var stall in stalls)
+            while (generatedCombos.Count < 5)
             {
-                var stallItems = foodItems
-                    .Where(f => f.StallId == stall.StallId)
+                int previousCount = generatedCombos.Count;
+
+                // Randomize stall order every round
+                var shuffledStalls = stalls
+                    .OrderBy(_ => Random.Shared.Next())
                     .ToList();
 
-                while (generatedCombos.Count < 5)
+                foreach (var stall in shuffledStalls)
                 {
-                    if (!TryGenerateCombo(stallItems, false))
-                    {
+                    if (generatedCombos.Count >= 5)
                         break;
-                    }
+
+                    var stallItems = foodItems
+                        .Where(f => f.StallId == stall.StallId)
+                        .ToList();
+
+                    // Generate only one combo from this stall per round
+                    TryGenerateCombo(stallItems, false);
                 }
 
-                if (generatedCombos.Count >= 5)
-                {
+                // Stop if no new valid combos were generated
+                if (generatedCombos.Count == previousCount)
                     break;
-                }
             }
         }
+
 
         // MIXED STALLS MODE
         else if (mode == "mixed")

@@ -115,6 +115,111 @@ public class SavedComboController : Controller
         return Json(new { success = true, comboId = combo.ComboId, comboName = combo.ComboName, totalCost = combo.TotalCost });
     }
 
+    // POST: Save an entire generated combo
+    [HttpPost]
+    [AllowAnonymous]
+    [ValidateAntiForgeryToken]
+    public IActionResult SaveGeneratedCombo(
+        [FromForm] string? comboName,
+        [FromForm] List<int>? itemIds)
+    {
+        var userId = GetCurrentUserId();
+
+        if (userId == null)
+        {
+            return Unauthorized(new
+            {
+                redirectUrl = Url.Action("Login", "Account")
+            });
+        }
+
+        // Validate submitted item IDs
+        var ids = (itemIds ?? new List<int>())
+            .Where(id => id > 0)
+            .Distinct()
+            .ToList();
+
+        if (ids.Count < 2)
+        {
+            return BadRequest(new
+            {
+                success = false,
+                message = "A combo must contain at least two food items."
+            });
+        }
+
+        // Retrieve valid and available food items
+        var matchingItems = _db.FoodItems
+            .Where(f => ids.Contains(f.ItemId) && f.IsAvailable)
+            .ToList();
+
+        if (matchingItems.Count != ids.Count)
+        {
+            return BadRequest(new
+            {
+                success = false,
+                message = "Some food items are invalid or unavailable."
+            });
+        }
+
+        // Make sure all participating stalls are still open
+        var selectedStallIds = matchingItems
+            .Select(f => f.StallId)
+            .Distinct()
+            .ToList();
+
+        var openStallIds = _db.Stalls
+            .Where(s => s.IsOpen)
+            .Select(s => s.StallId)
+            .ToList();
+
+        if (selectedStallIds.Any(id => !openStallIds.Contains(id)))
+        {
+            return BadRequest(new
+            {
+                success = false,
+                message = "One or more stalls in this combo are closed."
+            });
+        }
+
+        // Prepare combo name
+        var finalComboName = string.IsNullOrWhiteSpace(comboName)
+            ? "Generated Combo"
+            : comboName.Trim();
+
+        if (finalComboName.Length > 100)
+        {
+            return BadRequest(new
+            {
+                success = false,
+                message = "Combo name cannot exceed 100 characters."
+            });
+        }
+
+        // Calculate total using database prices
+        var totalCost = matchingItems.Sum(f => f.Price);
+
+        var combo = new SavedCombo
+        {
+            UserId = userId.Value,
+            ComboName = finalComboName,
+            SelectedItemId = string.Join(",",
+                matchingItems.Select(f => f.ItemId)),
+            TotalCost = totalCost
+        };
+
+        _db.SavedCombos.Add(combo);
+        _db.SaveChanges();
+
+        return Json(new
+        {
+            success = true,
+            comboId = combo.ComboId,
+            comboName = combo.ComboName,
+            totalCost = combo.TotalCost
+        });
+    }
+
     // GET: READ ALL
     public IActionResult Index()
     {

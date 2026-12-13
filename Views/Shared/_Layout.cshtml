@@ -15,7 +15,7 @@
 
     <header>
      <nav>
-            <div class="navbarBrand"><p>BudDyMealApp</p></div>
+            <div class="navbarBrand"><a class="brand-link" href="/">BudDyMeal</a></div>
             <div class="user-profile">
                 @if (User.Identity?.IsAuthenticated == true)
                 {
@@ -23,7 +23,7 @@
                     <img src="~/images/defaultAvatar.svg" alt="User Image" />
 
                     <form asp-controller="Account" asp-action="Logout" method="post">
-                        <button type="submit">Logout</button>
+                        <button class="logOutBtn" type="submit">Logout</button>
                     </form>
                 }
                 else

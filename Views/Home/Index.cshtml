@@ -1,59 +1,56 @@
 ﻿@{
-	ViewData["Title"] = "Home Page";
+    ViewData["Title"] = "Home Page";
 }
+<div class="leftColumn">
+    <div class="sideCard">
+        <div class="topDecor"></div>
+        <h2>Result</h2>
+        <div id="resultList">
+            <p class="empty-msg">No results yet!</p>
+        </div>
+    </div>
 
+    @Html.AntiForgeryToken()
 
-<div class="leftCard">
-	<div class="leftUpperCard">
-
-		<div class="range-field">
-			<div class="range-head">
-				<label for="range-input">Budget Selector</label>
-				<input type="number" class="number" id="number-input" min="20" max="200" value="20" style="text-align:center;" />
-				@* <output for="range-input">20</output> *@
-			</div>
-			<input type="range" class="range" id="range-input" min="20" max="200" step="1" value="20">
-			<button type="button" id="confirmBtn">Confirm</button>
-			<button type="button" id="generateCombosBtn">Generate 5 Combos</button>
-
-		</div>
-
-		<div class="filter-field">
-			<div class="filtercont">
-				<button type="button" class="filterBtn" data-filter="riceMeal">Rice Meal</button>
-				<button type="button" class="filterBtn" data-filter="ulam">Dish</button>
-				<button type="button" class="filterBtn" data-filter="snack">Snack</button>
-				<button type="button" class="filterBtn" data-filter="drinks">Drink</button>
-			</div>
-			<div>
-				<p id="matchCountText" >0 found combo meals for P20.00</p>
-			</div>
-		</div>
-	</div>
-
-	<div class="mapContainer" style="background-color:#f5f5f7;">
-		<div class="mapCanvas">
-			<partial name="_LagoonMap" />
-			<div class="entranceTag"> Entrance </div>
-			<div class="toMainTag"> To Main bldg.</div>
-		</div>	
-	</div>
+    <div class="sideCard">
+        <div class="topDecor"></div>
+        <h2>Saved</h2>
+        <div id="savedMeals">
+            <p class="empty-msg">Nothing saved yet!</p>
+        </div>
+    </div>
 </div>
 
-<div class="rightCard">
-	<div class="rightUpperCard">
-		<div class="topDecor"></div>
-		<h2>Result</h2>
-		<div id="resultList">
-			<p>No results yet!</p>
-		</div>
-	</div>
-	@Html.AntiForgeryToken()
-	<div class="rightLowerCard">
-		<div class="topDecor"></div>
-		<h2>Saved</h2>
-		<div id="savedMeals">
-			<p>Nothing saved yet!</p>
-		</div>
-	</div>		
+<div class="mapContainer">
+    <div class="mapCanvas">
+        <partial name="_LagoonMap" />
+        <div class="entranceTag">Entrance</div>
+        <div class="toMainTag">To Main bldg.</div>
+    </div>
+</div>
+
+<div class="rightColumn">
+    <div class="budgetCard">
+        <div class="topDecor"></div>
+        <h2>Budget selector</h2>
+
+        <div class="range-field">
+            <input type="number" class="number" id="number-input" min="20" max="200" value="20" />
+            <input type="range" class="range" id="range-input" min="20" max="200" step="1" value="20" />
+        </div>
+
+        <div class="filtercont">
+            <button type="button" class="filterBtn" data-filter="riceMeal">Rice Meal</button>
+            <button type="button" class="filterBtn" data-filter="ulam">Dish</button>
+            <button type="button" class="filterBtn" data-filter="snack">Snack</button>
+            <button type="button" class="filterBtn" data-filter="drinks">Drink</button>
+        </div>
+
+        <div class="action-buttons">
+            <button type="button" id="confirmBtn">Confirm</button>
+            <button type="button" id="generateCombosBtn">Generate 5 Combos</button>
+        </div>
+
+        <p id="matchCountText">0 found combo meals for ₱20.00</p>
+    </div>
 </div>

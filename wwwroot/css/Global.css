@@ -1,38 +1,38 @@
 ﻿:root {
-    --primary-color: #800000;
-    --secondary-color: #FFD700;
-    --text-color: #333;
-    --neutral-light: #E1E1E1;
+    --primary-dark: #5A081C; /* Deep Crimson */
+    --rich-accent: #630C22; /* Burgundy Wine */
+    --primary-color: #7B112C; /* Garnet Rose (Brand Primary) */
+    --mid-highlight: #D87093; /* Pale Violet Red */
+    --soft-border: #F3C6D3; /* Blush Petal */
+    --accent-fill: #FCE4EC; /* Accent Fill */
+    --subtle-surface: #FDF4F6; /* Warm Silk */
+    --base-canvas: #FFF9FA; /* Petal White */
+
+    --secondary-color: #D87093;
+    --text-color: #5A081C;
+    --neutral-light: #FFF9FA;
 }
-          
+
 * {
     margin: 0;
     padding: 0;
     box-sizing: border-box;
 }
 
-body {
-    position:relative;
-    display: flex;
-    flex-direction: column;
-    max-height:87.5rem;
-       background-color:var(--neutral-light);
+html, body {
+    height: 100%;
+    overflow: hidden;
 }
 
-    body::before {
-        content: "";
-        position: absolute;
-        top: 0;
-        left: 0;
-        width: 100%;
-        height: 250px;
-        background-image: url('/images/pupBg.jpg');
-        filter:saturate(200%) contrast(110%) brightness(90%);
-        background-size: cover;
-        background-position: center top;
-        background-repeat: no-repeat;
-        z-index: -1; 
-    }
+body {
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    height: 100dvh;
+    background-color: var(--base-canvas);
+    color: var(--text-color);
+}
+
 input[type="number"]::-webkit-outer-spin-button,
 input[type="number"]::-webkit-inner-spin-button {
     -webkit-appearance: none;
@@ -43,6 +43,9 @@ input[type="number"] {
     -moz-appearance: textfield;
 }
 
-
-
-
+@media (max-width: 960px) {
+    html, body {
+        height: auto;
+        overflow: auto;
+    }
+}

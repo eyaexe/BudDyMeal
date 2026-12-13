@@ -27,10 +27,12 @@ public class HomeController : Controller
         var categoryMap = new Dictionary<string, string>(StringComparer.OrdinalIgnoreCase)
         {
             ["riceMeal"] = "Rice Meal",
-            ["ulam"] = "Ulam",
+            ["ulam"] = "Dish",
             ["snack"] = "Snack",
             ["drinks"] = "Drink"
         };
+
+        
 
         var selectedCategories = new List<string>();
         if (!string.IsNullOrWhiteSpace(categories))
@@ -44,6 +46,8 @@ public class HomeController : Controller
             }
         }
 
+        var timer = Stopwatch.StartNew();
+
         var itemsQuery = _context.FoodItems
             .Where(f => f.IsAvailable && f.Price <= budget);
 
@@ -55,12 +59,22 @@ public class HomeController : Controller
         var matchedItems = await itemsQuery
             .OrderBy(f => f.Price)
             .ToListAsync();
+        
+        Console.WriteLine($"FoodItems query: {timer.ElapsedMilliseconds} ms");
+        Console.WriteLine($"Matched items: {matchedItems.Count}");
+
+        timer.Restart();
 
         var stalls = await _context.Stalls
             .Where(s => s.IsOpen)
             .OrderBy(s => s.StallNumber)
             .ThenBy(s => s.StallId)
             .ToListAsync();
+
+        Console.WriteLine($"Stalls query: {timer.ElapsedMilliseconds} ms");
+        Console.WriteLine($"Matched stalls: {stalls.Count}");
+
+        timer.Restart();    
 
         var groupedStalls = stalls
             .Select(s => new
@@ -84,12 +98,208 @@ public class HomeController : Controller
             .Where(g => g.items.Count > 0)
             .ToList();
 
+        Console.WriteLine($"Grouping operation: {timer.ElapsedMilliseconds} ms");    
+
         return Json(new
         {
             budget,
             totalItems = matchedItems.Count,
             totalStalls = groupedStalls.Count,
             stalls = groupedStalls
+        });
+    }
+
+    [HttpGet]
+    public async Task<IActionResult> GenerateCombos(decimal budget = 200, string? categories = null)
+    {
+        // Map frontend filter keys to database categories
+        var categoryMap = new Dictionary<string, string>(StringComparer.OrdinalIgnoreCase)
+        {
+            ["riceMeal"] = "Rice Meal",
+            ["ulam"] = "Dish",
+            ["snack"] = "Snack",
+            ["drinks"] = "Drink"
+        };
+
+        // Get selected categories
+        var selectedCategories = new List<string>();
+
+        if (!string.IsNullOrWhiteSpace(categories))
+        {
+            foreach (var raw in categories.Split(
+                ',',
+                StringSplitOptions.RemoveEmptyEntries | StringSplitOptions.TrimEntries))
+            {
+                if (categoryMap.TryGetValue(raw, out var mapped))
+                {
+                    if (!selectedCategories.Contains(mapped))
+                    {
+                        selectedCategories.Add(mapped);
+                    }
+                }
+            }
+        }
+
+        // No selected filters means no generated combos
+        if (selectedCategories.Count == 0)
+        {
+            return Json(new
+            {
+                totalCombos = 0,
+                message = "Please select at least one food category.",
+                combos = new List<object>()
+            });
+        }
+
+        if (budget <= 0)
+        {
+            return Json(new
+            {
+                totalCombos = 0,
+                message = "Please enter a valid budget.",
+                combos = new List<object>()
+            });
+        }
+
+        // Get open stalls
+        var stalls = await _context.Stalls
+            .Where(s => s.IsOpen)
+            .Select(s => new
+            {
+                s.StallId,
+                s.StallNumber,
+                StallName = s.Name
+            })
+            .ToListAsync();
+
+        var openStallIds = stalls.Select(s => s.StallId).ToList();
+
+        // Get available food items matching selected categories and budget
+        var foodItems = await _context.FoodItems
+            .Where(f =>
+                f.IsAvailable &&
+                f.Price > 0 &&
+                f.Price <= budget &&
+                selectedCategories.Contains(f.Category) &&
+                openStallIds.Contains(f.StallId))
+            .ToListAsync();
+
+        var generatedCombos = new List<object>();
+        var usedCombos = new HashSet<string>();
+
+        // Try generating combinations from each stall
+        foreach (var stall in stalls)
+        {
+            if (generatedCombos.Count >= 5)
+            {
+                break;
+            }
+
+            var stallItems = foodItems
+                .Where(f => f.StallId == stall.StallId)
+                .ToList();
+
+            // Group food items by selected category
+            var categoryGroups = selectedCategories
+                .Select(category => new
+                {
+                    Category = category,
+                    Items = stallItems
+                        .Where(f => f.Category == category)
+                        .ToList()
+                })
+                .ToList();
+
+            // Every selected category must have at least one item
+            if (categoryGroups.Any(g => g.Items.Count == 0))
+            {
+                continue;
+            }
+
+            // If only one category is selected, require at least two items
+            if (categoryGroups.Count == 1 &&
+                categoryGroups[0].Items.Count < 2)
+            {
+                continue;
+            }
+
+            // Try different combinations
+            for (int attempt = 0; attempt < 500; attempt++)
+            {
+                if (generatedCombos.Count >= 5)
+                {
+                    break;
+                }
+
+                var selectedItems = new List<FoodItem>();
+
+                if (categoryGroups.Count == 1)
+                {
+                    // One selected category: choose two different items
+                    var items = categoryGroups[0].Items;
+
+                    int firstIndex = Random.Shared.Next(items.Count);
+                    int secondIndex = Random.Shared.Next(items.Count - 1);
+
+                    if (secondIndex >= firstIndex)
+                    {
+                        secondIndex++;
+                    }
+
+                    selectedItems.Add(items[firstIndex]);
+                    selectedItems.Add(items[secondIndex]);
+                }
+                else
+                {
+                    // Multiple selected categories: choose one item per category
+                    foreach (var group in categoryGroups)
+                    {
+                        int randomIndex = Random.Shared.Next(group.Items.Count);
+                        selectedItems.Add(group.Items[randomIndex]);
+                    }
+                }
+
+                decimal totalCost = selectedItems.Sum(f => f.Price);
+
+                if (totalCost > budget)
+                {
+                    continue;
+                }
+
+                // Prevent duplicate combinations
+                string comboKey = string.Join(",",
+                    selectedItems.Select(f => f.ItemId).OrderBy(id => id));
+
+                if (!usedCombos.Add(comboKey))
+                {
+                    continue;
+                }
+
+                generatedCombos.Add(new
+                {
+                    comboName = $"Combo {generatedCombos.Count + 1}",
+                    stallId = stall.StallId,
+                    stallNumber = stall.StallNumber,
+                    stallName = stall.StallName,
+                    totalCost,
+                    items = selectedItems.Select(f => new
+                    {
+                        itemId = f.ItemId,
+                        name = f.DisplayName,
+                        category = f.Category,
+                        price = f.Price
+                    }).ToList()
+                });
+            }
+        }
+
+        return Json(new
+        {
+            totalCombos = generatedCombos.Count,
+            message = generatedCombos.Count == 0
+                ? "No combinations found within your budget. Try increasing your budget or changing your selected categories."
+                : "Generated combos successfully.",
+            combos = generatedCombos
         });
     }
 

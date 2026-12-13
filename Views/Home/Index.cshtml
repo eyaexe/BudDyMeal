@@ -2,6 +2,7 @@
 	ViewData["Title"] = "Home Page";
 }
 
+
 <div class="leftCard">
 	<div class="leftUpperCard">
 
@@ -13,54 +14,46 @@
 			</div>
 			<input type="range" class="range" id="range-input" min="20" max="200" step="1" value="20">
 			<button type="button" id="confirmBtn">Confirm</button>
+			<button type="button" id="generateCombosBtn">Generate 5 Combos</button>
 
 		</div>
 
 		<div class="filter-field">
 			<div class="filtercont">
-				<button type="button" class="filterBtn" data-filter="riceMeal">Rice Meals</button>
-				<button type="button" class="filterBtn" data-filter="ulam">Ulam</button>
+				<button type="button" class="filterBtn" data-filter="riceMeal">Rice Meal</button>
+				<button type="button" class="filterBtn" data-filter="ulam">Dish</button>
 				<button type="button" class="filterBtn" data-filter="snack">Snack</button>
-				<button type="button" class="filterBtn" data-filter="drinks">Drinks</button>
+				<button type="button" class="filterBtn" data-filter="drinks">Drink</button>
 			</div>
 			<div>
 				<p id="matchCountText" >0 found combo meals for P20.00</p>
 			</div>
 		</div>
-
-
-
 	</div>
+
 	<div class="mapContainer" style="background-color:#f5f5f7;">
 		<div class="mapCanvas">
 			<partial name="_LagoonMap" />
 			<div class="entranceTag"> Entrance </div>
 			<div class="toMainTag"> To Main bldg.</div>
-		</div>
-		
+		</div>	
 	</div>
-
 </div>
+
 <div class="rightCard">
 	<div class="rightUpperCard">
 		<div class="topDecor"></div>
-
 		<h2>Result</h2>
 		<div id="resultList">
-			<p>no result yet</p>
-
+			<p>No results yet!</p>
 		</div>
-
 	</div>
+	@Html.AntiForgeryToken()
 	<div class="rightLowerCard">
 		<div class="topDecor"></div>
 		<h2>Saved</h2>
 		<div id="savedMeals">
-			<p>no saved yet</p>
+			<p>Nothing saved yet!</p>
 		</div>
-
-	</div>
-		
-
-	</div>
+	</div>		
 </div>

@@ -38,6 +38,16 @@ if (slider && numberInput) {
 }
 //slider js
 
+function escapeHtml(value) {
+    return String(value ?? '').replace(/[&<>"']/g, char => ({
+        '&': '&amp;',
+        '<': '&lt;',
+        '>': '&gt;',
+        '"': '&quot;',
+        "'": '&#39;'
+    }[char]));
+}
+
 //filter js
 const filterBtn = document.querySelectorAll('.filterBtn');
 
@@ -98,15 +108,13 @@ if (confirmBtn && resultList) {
             resultList.innerHTML = data.stalls.map(stall => `
                 <div class="stall-result-card" data-stall-id="${stall.stallId}" style="border:1px solid #ddd; border-radius:8px; padding:10px; margin-bottom:10px; background:#fff; max-width:100%; box-sizing:border-box;">
                     <div style="display:flex; justify-content:space-between; align-items:flex-start; gap:6px; margin-bottom:6px;">
-                        <strong style="word-break:break-word; min-width:0;">Stall ${stall.stallNumber} — ${stall.stallName}</strong>
-                    </div>
+                        <strong style="word-break:break-word; min-width:0;">Stall ${escapeHtml(stall.stallNumber)} — ${escapeHtml(stall.stallName)}</strong>                    </div>
                     <ul style="list-style:none; padding-left:0; margin:0;">
                         ${stall.items.map(item => `
                             <li style="display:flex; justify-content:space-between; align-items:center; gap:8px; padding:4px 0; border-top:1px solid #f0f0f0;">
                                 <div style="min-width:0; word-break:break-word;">
-                                    <span>${item.name}</span>
-                                    <small style="color:#6c757d; display:block;">[${item.category} • ${item.priceStatus}]</small>
-                                </div>
+                                    <span>${escapeHtml(item.name)}</span>
+                                    <small style="color:#6c757d; display:block;">[${escapeHtml(item.category)} • ${escapeHtml(item.priceStatus)}]</small>                                </div>
                                 <div style="display:flex; align-items:center; gap:6px; flex-shrink:0;">
                                     <strong>₱${Number(item.price).toFixed(2)}</strong>
                                     <button type="button" class="saveMealBtn" data-item-id="${item.itemId}" style="padding:2px 8px; cursor:pointer;">Save</button>
@@ -149,10 +157,23 @@ if (confirmBtn && resultList) {
         btn.disabled = true;
 
         try {
-            const res = await fetch(`/SavedCombo/QuickSave?itemId=${encodeURIComponent(itemId)}`, {
-                method: 'POST'
-            });
+            const token = document.querySelector(
+                'input[name="__RequestVerificationToken"]'
+            )?.value;
 
+            if (!token) {
+                console.error('Anti-forgery token not found.');
+                btn.disabled = false;
+                return;
+            }
+
+            const res = await fetch(`/SavedCombo/QuickSave?itemId=${encodeURIComponent(itemId)}`, {
+                method: 'POST',
+                headers: {
+                    'RequestVerificationToken': token
+                }
+            });
+            
             if (res.status === 401) {
                 btn.disabled = false;
                 const data = await res.json();
@@ -173,6 +194,123 @@ if (confirmBtn && resultList) {
     });
 }
 
+
+// Generate 5 Combo Meals
+const generateCombosBtn = document.getElementById('generateCombosBtn');
+
+if (generateCombosBtn && resultList) {
+    generateCombosBtn.addEventListener('click', async () => {
+
+        const budget = parseFloat(numberInput.value) || 20;
+
+        const activeFilters = Array.from(
+            document.querySelectorAll('.filterBtn.active')
+        )
+            .map(btn => btn.dataset.filter)
+            .join(',');
+
+        if (!activeFilters) {
+            resultList.innerHTML =
+                '<p>Please select at least one food category first.</p>';
+            return;
+        }
+
+        generateCombosBtn.disabled = true;
+        generateCombosBtn.textContent = 'Generating...';
+
+        resultList.innerHTML = '<p>Generating your combo meals...</p>';
+
+        try {
+            const url = `/Home/GenerateCombos?budget=${encodeURIComponent(budget)}&categories=${encodeURIComponent(activeFilters)}`;
+
+            const res = await fetch(url);
+
+            if (!res.ok) {
+                throw new Error(`HTTP ${res.status}`);
+            }
+
+            const data = await res.json();
+
+            clearStallHighlights();
+
+            if (matchCountText) {
+                matchCountText.textContent =
+                    `${data.totalCombos} generated combos for ₱${budget.toFixed(2)}`;
+            }
+
+            if (!data.combos || data.combos.length === 0) {
+                resultList.innerHTML =
+                    `<p>${escapeHtml(data.message)}</p>`;
+                return;
+            }
+
+            // Highlight stalls containing generated combos
+            data.combos.forEach(combo => {
+                document.querySelectorAll(
+                    `.mapCanvas svg [data-stall-id="${combo.stallId}"]`
+                ).forEach(el => {
+                    el.classList.add('stall-matched');
+                });
+            });
+
+            // Display generated combos
+            resultList.innerHTML = data.combos.map((combo, index) => `
+                <div class="stall-result-card"
+                     data-stall-id="${combo.stallId}"
+                     style="border:1px solid #ddd; border-radius:10px; padding:12px; margin-bottom:12px; background:#fff;">
+
+                    <div style="display:flex; justify-content:space-between; gap:8px; margin-bottom:10px;">
+                        <strong>${escapeHtml(combo.comboName)}</strong>
+                        <strong>₱${Number(combo.totalCost).toFixed(2)}</strong>
+                    </div>
+
+                    <small style="color:#6c757d; display:block; margin-bottom:8px;">
+                        Stall ${escapeHtml(combo.stallNumber)} —
+                        ${escapeHtml(combo.stallName)}
+                    </small>
+
+                    <ul style="list-style:none; padding:0; margin:0;">
+                        ${combo.items.map(item => `
+                            <li style="display:flex; justify-content:space-between; gap:8px; padding:7px 0; border-top:1px solid #eee;">
+
+                                <div style="min-width:0; word-break:break-word;">
+                                    <strong>${escapeHtml(item.name)}</strong>
+                                    <small style="display:block; color:#6c757d;">
+                                        ${escapeHtml(item.category)}
+                                    </small>
+                                </div>
+
+                                <strong style="flex-shrink:0;">
+                                    ₱${Number(item.price).toFixed(2)}
+                                </strong>
+
+                            </li>
+                        `).join('')}
+                    </ul>
+
+                    <div style="border-top:1px solid #ddd; padding-top:8px; margin-top:8px; display:flex; justify-content:space-between;">
+                        <strong>Total Cost</strong>
+                        <strong>₱${Number(combo.totalCost).toFixed(2)}</strong>
+                    </div>
+
+                </div>
+            `).join('');
+
+        } catch (err) {
+            console.error('Combo generation error:', err);
+
+            resultList.innerHTML =
+                '<p>Something went wrong generating your combos.</p>';
+
+            clearStallHighlights();
+
+        } finally {
+            generateCombosBtn.disabled = false;
+            generateCombosBtn.textContent = 'Generate 5 Combos';
+        }
+    });
+}
+
 async function loadSavedMeals() {
     if (!savedMealsContainer) return;
 
@@ -186,14 +324,14 @@ async function loadSavedMeals() {
         }
 
         if (!data.combos || data.combos.length === 0) {
-            savedMealsContainer.innerHTML = '<p>no saved yet</p>';
+            savedMealsContainer.innerHTML = '<p>Nothing saved yet!</p>';
             return;
         }
 
         savedMealsContainer.innerHTML = data.combos.map(c => `
             <div style="display:flex; justify-content:space-between; align-items:center; padding:6px 0; border-bottom:1px solid #eee;">
                 <div style="min-width:0; word-break:break-word;">
-                    <strong>${c.comboName}</strong>
+                    <strong>${escapeHtml(c.comboName)}</strong>
                     <div style="font-size:0.85rem; color:#198754;">₱${Number(c.totalCost).toFixed(2)}</div>
                 </div>
                 <div style="display:flex; gap:6px; flex-shrink:0;">
@@ -276,7 +414,7 @@ if (mapSvg) {
 
         if (info) {
             const closedTag = !info.isOpen ? ' <small style="color:#ffb3b3;">(Closed)</small>' : '';
-            mapTooltip.innerHTML = `<span>Stall ${info.stallNumber}</span> — ${info.stallName}${closedTag}`;
+            mapTooltip.innerHTML = `<span>Stall ${escapeHtml(info.stallNumber)}</span> — ${escapeHtml(info.stallName)}${closedTag}`;
         } else {
             const stallClass = Array.from(stallEl.classList).find(c => c.startsWith('stall-') && c !== 'stall-matched');
             const num = stallClass ? stallClass.replace('stall-', '') : '?';

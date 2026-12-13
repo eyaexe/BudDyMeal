@@ -2,9 +2,11 @@ using System.Security.Claims;
 using BudDyMeal.Data;
 using BudDyMeal.Models;
 using Microsoft.AspNetCore.Mvc;
+using Microsoft.AspNetCore.Authorization;
 
 namespace BudDyMeal.Controllers;
 
+[Authorize]
 public class SavedComboController : Controller
 {
     private readonly ApplicationDbContext _db;
@@ -57,6 +59,7 @@ public class SavedComboController : Controller
 
     // GET: /SavedCombo/MySavedJson (loads the user's saved meals into #savedMeals on Home/Index)
     [HttpGet]
+    [AllowAnonymous]
     public IActionResult MySavedJson()
     {
         var userId = GetCurrentUserId();
@@ -80,8 +83,10 @@ public class SavedComboController : Controller
         return Json(new { isAuthenticated = true, combos });
     }
 
-    // POST: /SavedCombo/QuickSave?itemId=123
+    
     [HttpPost]
+    [AllowAnonymous]
+    [ValidateAntiForgeryToken]
     public IActionResult QuickSave(int itemId)
     {
         var userId = GetCurrentUserId();
@@ -114,10 +119,10 @@ public class SavedComboController : Controller
     public IActionResult Index()
     {
         var userId = GetCurrentUserId();
-        var objSavedComboList = userId.HasValue
-            ? _db.SavedCombos.Where(c => c.UserId == userId.Value).ToList()
-            : _db.SavedCombos.ToList();
 
+        var objSavedComboList = _db.SavedCombos
+            .Where(c => c.UserId == userId)
+            .ToList();
         var allFoodItems = GetAvailableFoodItems();
 
         var comboItemsMap = new Dictionary<int, List<FoodItem>>();
@@ -147,10 +152,11 @@ public class SavedComboController : Controller
     public IActionResult Create(SavedCombo combo, List<int>? selectedItemIds)
     {
         var userId = GetCurrentUserId();
-        if (userId.HasValue)
+        if (userId == null)
         {
-            combo.UserId = userId.Value;
+            return Unauthorized();
         }
+        combo.UserId = userId.Value;
 
         var ids = (selectedItemIds ?? new List<int>())
             .Where(id => id > 0)
@@ -159,10 +165,18 @@ public class SavedComboController : Controller
 
         var availableItems = GetAvailableFoodItems();
         var matchingItems = availableItems
-            .Where(f => ids.Contains(f.ItemId))
+            .Where(f => ids.Contains(f.ItemId) && f.IsAvailable)
             .ToList();
 
-        combo.SelectedItemId = string.Join(",", ids);
+        if (matchingItems.Count != ids.Count)
+        {
+            ModelState.AddModelError(
+                nameof(combo.SelectedItemId),
+                "One or more selected food items are invalid or unavailable."
+            );
+        }
+
+        combo.SelectedItemId = string.Join(",", matchingItems.Select(f => f.ItemId));
         combo.TotalCost = matchingItems.Sum(f => f.Price);
 
         if (ModelState.IsValid)
@@ -185,7 +199,11 @@ public class SavedComboController : Controller
             return NotFound();
         }
 
-        var combo = _db.SavedCombos.Find(id);
+        var userId = GetCurrentUserId();
+
+        var combo = _db.SavedCombos.FirstOrDefault(c =>
+            c.ComboId == id && c.UserId == userId);
+
         if (combo == null)
         {
             return NotFound();
@@ -206,7 +224,11 @@ public class SavedComboController : Controller
             return NotFound();
         }
 
-        var existingCombo = _db.SavedCombos.Find(id);
+        var userId = GetCurrentUserId();
+
+        var existingCombo = _db.SavedCombos.FirstOrDefault(c =>
+            c.ComboId == id && c.UserId == userId);
+
         if (existingCombo == null)
         {
             return NotFound();
@@ -219,13 +241,19 @@ public class SavedComboController : Controller
 
         var availableItems = GetAvailableFoodItems();
         var matchingItems = availableItems
-            .Where(f => ids.Contains(f.ItemId))
+            .Where(f => ids.Contains(f.ItemId) && f.IsAvailable)
             .ToList();
 
+        if (matchingItems.Count != ids.Count)
+        {
+            ModelState.AddModelError(
+                nameof(combo.SelectedItemId),
+                "One or more selected food items are invalid or unavailable."
+            );
+        }
+
         existingCombo.ComboName = combo.ComboName;
-        var userId = GetCurrentUserId();
-        existingCombo.UserId = userId ?? combo.UserId;
-        existingCombo.SelectedItemId = string.Join(",", ids);
+        existingCombo.SelectedItemId = string.Join(",", matchingItems.Select(f => f.ItemId));
         existingCombo.TotalCost = matchingItems.Sum(f => f.Price);
 
         if (ModelState.IsValid)
@@ -235,7 +263,7 @@ public class SavedComboController : Controller
         }
 
         ViewBag.FoodItems = availableItems;
-        ViewBag.SelectedIds = ids;
+        ViewBag.SelectedIds = matchingItems.Select(f => f.ItemId).ToList();
         return View(existingCombo);
     }
 
@@ -248,7 +276,11 @@ public class SavedComboController : Controller
             return NotFound();
         }
 
-        var combo = _db.SavedCombos.FirstOrDefault(m => m.ComboId == id);
+        var userId = GetCurrentUserId();
+
+        var combo = _db.SavedCombos.FirstOrDefault(c =>
+            c.ComboId == id && c.UserId == userId);
+
         if (combo == null)
         {
             return NotFound();
@@ -262,7 +294,11 @@ public class SavedComboController : Controller
     [ValidateAntiForgeryToken]
     public IActionResult DeleteConfirmed(int id)
     {
-        var combo = _db.SavedCombos.Find(id);
+        var userId = GetCurrentUserId();
+
+        var combo = _db.SavedCombos.FirstOrDefault(c =>
+            c.ComboId == id && c.UserId == userId);
+
         if (combo != null)
         {
             _db.SavedCombos.Remove(combo);

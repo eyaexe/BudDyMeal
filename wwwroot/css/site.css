@@ -2,6 +2,7 @@ html {
     font-size: 14px;
     position: relative;
     min-height: 100%;
+    box-shadow: 0 0 0 0.1rem white, 0 0 0 0.25rem #3c4b9a;
 }
 
 @media (min-width: 768px) {
@@ -11,7 +12,7 @@ html {
 }
 
 .btn:focus, .btn:active:focus, .btn-link.nav-link:focus, .form-control:focus, .form-check-input:focus {
-    box-shadow: 0 0 0 0.1rem white, 0 0 0 0.25rem rgba(216, 112, 147, 0.35);
+    box-shadow: 0 0 0 0.1rem white, 0 0 0 0.25rem #258cfb;
 }
 
 .navbar-light .navbar-brand:focus-visible, .navbar-light .navbar-nav .nav-link:focus-visible {
@@ -19,6 +20,13 @@ html {
     outline-offset: 2px;
     border-radius: 2px;
     box-shadow: none;
+}
+
+body {
+    margin-bottom: 60px;
+    background: linear-gradient(135deg, #FDF2F5 0%, #FCE7ED 100%);
+    min-height: 100vh;
+    color: #3A1D24;
 }
 
 .form-floating > .form-control-plaintext::placeholder, .form-floating > .form-control::placeholder {
@@ -43,16 +51,13 @@ html {
     --delete-bg: #FCE8E6;
     --delete-border: #F6C8C4;
     --delete-text: #B92B27;
+    --edit-bg: #FEF9C3;
+    --edit-border: #E6CC00;
+    --edit-text: #854D0E;
     --bs-primary: #7B112C;
     --bs-primary-rgb: 123, 17, 44;
     --bs-link-color: #7B112C;
     --bs-link-hover-color: #5A081C;
-}
-
-body {
-    background: linear-gradient(135deg, #FDF2F5 0%, #FCE7ED 100%);
-    min-height: 100vh;
-    color: #3A1D24;
 }
 
 .card {
@@ -112,98 +117,192 @@ body {
         }
 
 /* SHARED ACTION BUTTONS */
+
 .btn-maroon {
-    background-color: var(--maroon-main);
-    border-color: var(--maroon-main);
-    color: #FFFFFF;
+    display: inline-flex !important;
+    align-items: center !important;
+    justify-content: center !important;
+    background-color: var(--maroon-main) !important;
+    border-color: var(--maroon-main) !important;
+    color: #FFFFFF !important;
+    border-radius: 999px !important;
+    padding: 0.55rem 1.35rem !important;
+    font-weight: 600 !important;
+    text-decoration: none !important;
 }
 
     .btn-maroon:hover,
     .btn-maroon:focus {
-        background-color: var(--maroon-hover);
-        border-color: var(--maroon-hover);
-        color: #FFFFFF;
+        background-color: var(--maroon-hover) !important;
+        border-color: var(--maroon-hover) !important;
+        color: #FFFFFF !important;
+        text-decoration: none !important;
+    }
+
+.btn-edit-soft {
+    display: inline-flex !important;
+    align-items: center !important;
+    justify-content: center !important;
+    background-color: var(--edit-bg) !important;
+    border: 1px solid var(--edit-border) !important;
+    color: var(--edit-text) !important;
+    border-radius: 999px !important;
+    padding: 0.25rem 0.75rem !important;
+    font-size: 0.85rem !important;
+    font-weight: 600 !important;
+    line-height: 1.25 !important;
+    text-decoration: none !important;
+}
+
+    .btn-edit-soft:hover,
+    .btn-edit-soft:focus {
+        background-color: var(--edit-border) !important;
+        border-color: var(--edit-border) !important;
+        color: #FFFFFF !important;
+        text-decoration: none !important;
     }
 
 .btn-delete-soft {
-    color: var(--delete-text);
-    background-color: var(--delete-bg);
-    border-color: var(--delete-border);
+    display: inline-flex !important;
+    align-items: center !important;
+    justify-content: center !important;
+    background-color: var(--delete-bg) !important;
+    border: 1px solid var(--delete-border) !important;
+    color: var(--delete-text) !important;
+    border-radius: 999px !important;
+    padding: 0.25rem 0.75rem !important;
+    font-size: 0.85rem !important;
+    font-weight: 600 !important;
+    line-height: 1.25 !important;
+    text-decoration: none !important;
 }
 
     .btn-delete-soft:hover,
     .btn-delete-soft:focus {
-        color: #FFFFFF;
-        background-color: var(--delete-text);
-        border-color: var(--delete-text);
+        background-color: var(--delete-text) !important;
+        border-color: var(--delete-text) !important;
+        color: #FFFFFF !important;
+        text-decoration: none !important;
     }
 
-/* READ */
+/* READ Format */
+
 .custom-crud-table {
-    border-collapse: separate;
-    border-spacing: 0;
-    border: 1px solid #e7e5e4;
-    border-radius: 16px;
-    overflow: hidden;
-    background-color: #ffffff;
+    display: table !important;
+    width: 100% !important;
+    max-width: 100% !important;
+    border-collapse: separate !important;
+    border-spacing: 0 !important;
+    border: 1px solid #e7e5e4 !important;
+    border-radius: 16px !important;
+    overflow: hidden !important;
+    background-color: #ffffff !important;
 }
 
     .custom-crud-table thead th {
         --bs-table-bg: var(--table-header-bg);
         background-color: var(--table-header-bg) !important;
-        color: #57534e;
-        font-weight: 700;
-        padding: 14px 20px;
-        border-bottom: 1px solid #e7e5e4;
-        border-right: none;
+        color: #57534e !important;
+        font-weight: 700 !important;
+        text-align: left !important;
+        vertical-align: middle !important;
+        padding: 14px 20px !important;
+        border-bottom: 1px solid #e7e5e4 !important;
+        border-right: none !important;
     }
 
     .custom-crud-table tbody td {
         --bs-table-bg: #ffffff;
         background-color: #ffffff !important;
-        color: #1c1917;
-        padding: 14px 20px;
-        border-bottom: 1px solid #f5f5f4;
-        border-right: none;
+        color: #1c1917 !important;
+        text-align: left !important;
+        vertical-align: middle !important;
+        padding: 14px 20px !important;
+        border-bottom: 1px solid #f5f5f4 !important;
+        border-right: none !important;
     }
 
     .custom-crud-table tbody tr:last-child td {
-        border-bottom: none;
+        border-bottom: none !important;
     }
 
-/* CUD FORMAT */
+/* CUD Format */
+
 .entity-card {
-    border: 1px solid #e7e5e4;
-    border-radius: 16px;
-    overflow: hidden;
-    background-color: #ffffff;
+    border: 1px solid #e7e5e4 !important;
+    border-radius: 14px !important;
+    overflow: hidden !important;
+    background-color: #ffffff !important;
 }
 
 .entity-card-header {
-    background-color: var(--table-header-bg);
-    color: var(--maroon-dark);
-    padding: 1.25rem 1.5rem;
-    border-bottom: 1px solid #e7e5e4;
+    background-color: var(--table-header-bg) !important;
+    color: var(--maroon-dark) !important;
+    padding: 1.35rem 2rem !important;
+    border-bottom: 1px solid #e7e5e4 !important;
 }
 
 .entity-card-body {
-    padding: 1.5rem;
+    padding: 1.75rem 2rem !important;
 }
 
-.rounded-input {
-    border-radius: 10px;
-    background-color: #ffffff;
-}
-
-    .rounded-input[readonly] {
-        background-color: #ffffff;
+    .entity-card-body .form-label,
+    .entity-card-body > div > label:first-child {
+        display: block !important;
+        font-weight: 600 !important;
+        margin-bottom: 0.45rem !important;
     }
 
+    .entity-card-body input[type="checkbox"],
+    .entity-card-body .form-check-label {
+        display: inline-block !important;
+        vertical-align: middle !important;
+        float: none !important;
+        width: auto !important;
+        margin: 0 0.4rem 0 0 !important;
+        font-weight: 400 !important;
+        cursor: pointer !important;
+    }
+
+    .entity-card-body .stall-heading,
+    .entity-card-body h4,
+    .entity-card-body h5,
+    .entity-card-body h6 {
+        font-weight: 700 !important;
+        margin: 0.85rem 0 0.35rem !important;
+    }
+
+    .entity-card-body .food-items-scroll,
+    .entity-card-body > div:has(input[type="checkbox"]) > div:has(input[type="checkbox"]) {
+        max-height: 280px !important;
+        overflow-y: auto !important;
+        overscroll-behavior: contain !important;
+        padding-right: 0.5rem !important;
+    }
+
+    .entity-card-body .rounded-input,
+    .entity-card-body input[type="text"],
+    .entity-card-body input[type="number"],
+    .entity-card-body select {
+        display: block !important;
+        width: 100% !important;
+        box-sizing: border-box !important;
+        border: 1px solid #e7e5e4 !important;
+        border-radius: 10px !important;
+        padding: 0.65rem 0.9rem !important;
+        background-color: #ffffff !important;
+        box-shadow: none !important;
+    }
+
+        .entity-card-body .rounded-input[readonly] {
+            background-color: #ffffff !important;
+        }
+
 .action-buttons {
-    display: flex;
-    align-items: center;
-    gap: 1.5rem;
-    margin-top: 1.5rem;
+    display: flex !important;
+    align-items: center !important;
+    gap: 1.5rem !important;
+    margin-top: 1.5rem !important;
 }
 
 .btn-action-radius {
@@ -211,139 +310,182 @@ body {
 }
 
 .btn-cancel-link {
-    color: #4a4a4a;
-    font-weight: 600;
-    text-decoration: none;
-    padding: 0.5rem 0.75rem;
+    color: #4a4a4a !important;
+    font-weight: 600 !important;
+    text-decoration: none !important;
+    padding: 0.5rem 0.75rem !important;
 }
 
     .btn-cancel-link:hover {
-        color: #222222;
-        text-decoration: none;
+        color: #222222 !important;
+        text-decoration: none !important;
     }
 
-/* DELETE */
-.btn-confirm-delete {
-    background-color: var(--maroon-main);
-    color: #ffffff;
-    font-weight: 600;
-    border: none;
-    border-radius: 999px;
-    padding: 0.55rem 1.6rem;
-    cursor: pointer;
-}
+/* Confirm Buttons for Create, Edit, and Delete */
 
-    .btn-confirm-delete:hover {
-        background-color: var(--maroon-dark);
-    }
-
-/* EDIT */
-.btn-confirm-save {
-    background-color: var(--maroon-main);
-    color: #ffffff;
-    font-weight: 600;
-    border: none;
-    border-radius: 999px;
-    padding: 0.55rem 1.6rem;
-    cursor: pointer;
-}
-
-    .btn-confirm-save:hover {
-        background-color: var(--maroon-dark);
-    }
-
-/* CREATE */
+.btn-confirm-delete,
+.btn-confirm-save,
 .btn-confirm-add {
-    background-color: var(--maroon-main);
-    color: #ffffff;
-    font-weight: 600;
-    border: none;
-    border-radius: 999px;
-    padding: 0.55rem 1.6rem;
-    cursor: pointer;
+    background-color: var(--maroon-main) !important;
+    color: #ffffff !important;
+    font-weight: 600 !important;
+    border: none !important;
+    border-radius: 999px !important;
+    padding: 0.55rem 1.6rem !important;
+    cursor: pointer !important;
 }
 
+    .btn-confirm-delete:hover,
+    .btn-confirm-save:hover,
     .btn-confirm-add:hover {
-        background-color: var(--maroon-dark);
+        background-color: var(--maroon-dark) !important;
     }
+
+/* Center alignment for Food Item and Saved Combo */
+
+body:has(.custom-crud-table),
+body:has(.entity-card) {
+    max-height: none !important;
+    min-height: 100vh !important;
+}
+
+    body:has(.custom-crud-table) main {
+        display: block !important;
+        width: min(100% - 3rem, 1140px) !important;
+        margin: 2rem auto 3rem !important;
+        padding: 0 !important;
+        flex: 0 0 auto !important;
+    }
+
+    body:has(.entity-card) main {
+        display: block !important;
+        width: min(100% - 3rem, 860px) !important;
+        margin: 2.5rem auto 3rem !important;
+        padding: 0 !important;
+        flex: 0 0 auto !important;
+    }
+
+.d-flex {
+    display: flex !important;
+}
+
+.d-inline-flex {
+    display: inline-flex !important;
+}
+
+.justify-content-between {
+    justify-content: space-between !important;
+}
+
+.align-items-center {
+    align-items: center !important;
+}
+
+.gap-2 {
+    gap: 0.5rem !important;
+}
+
+.mb-3 {
+    margin-bottom: 1rem !important;
+}
+
+.mb-0 {
+    margin-bottom: 0 !important;
+}
+
+.ps-3 {
+    padding-left: 1rem !important;
+}
+
+body:has(.custom-crud-table) main > div {
+    width: 100% !important;
+    max-width: 100% !important;
+    padding: 0 !important;
+}
+
+    body:has(.custom-crud-table) main > div > div:first-child {
+        display: flex !important;
+        justify-content: space-between !important;
+        align-items: center !important;
+        gap: 1rem !important;
+        margin-bottom: 1rem !important;
+    }
+
+body:has(.custom-crud-table) .btn-maroon {
+    margin-left: auto !important;
+    float: none !important;
+}
 
 /* Full-screen transparent backdrop over the main page */
 .auth-overlay {
     position: fixed;
     inset: 0;
-    background: transparent;
+    background: rgba(0, 0, 0, 0.55);
     backdrop-filter: blur(4px);
     display: flex;
     justify-content: center;
     align-items: center;
     padding: 1rem;
     z-index: 1000;
-    overflow-y: auto;
-    overscroll-behavior: contain;
 }
 
 /* Primary-colored Login / Register Card */
 .auth-card {
     position: relative;
     width: min(100%, 420px);
-    background-color: var(--primary-color, #7B112C);
-    color: var(--base-canvas, #FFF9FA);
-    border: 2px solid var(--mid-highlight, #D87093);
+    background-color: var(--primary-color, #800000);
+    color: var(--neutral-light, #ffffff);
+    border: 2px solid #ffd700;
     border-radius: 16px;
     padding: 2rem;
-    box-shadow: 0 12px 32px rgba(90, 8, 28, 0.45);
+    box-shadow: 0 12px 32px rgba(0, 0, 0, 0.35);
 }
 
 .auth-close-btn {
     position: absolute;
     top: 12px;
     right: 16px;
-    color: var(--soft-border, #F3C6D3);
+    color: var(--neutral-light, #ffffff);
     text-decoration: none;
     font-size: 1.5rem;
     line-height: 1;
-    opacity: 0.85;
+    opacity: 0.8;
 }
 
     .auth-close-btn:hover {
         opacity: 1;
-        color: var(--base-canvas, #FFF9FA);
+        color: #ffd700;
     }
 
 .auth-card h3 {
     text-align: center;
     font-weight: 700;
     margin-bottom: 0.25rem;
-    color: var(--base-canvas, #FFF9FA);
+    color: #ffffff;
 }
 
 .auth-card .auth-subtitle {
     text-align: center;
     font-size: 0.9rem;
-    color: var(--soft-border, #F3C6D3);
+    color: rgba(255, 255, 255, 0.8);
     margin-bottom: 1.5rem;
 }
 
 .auth-card .form-label {
-    display: block;
-    margin-bottom: 0.35rem;
     font-weight: 600;
-    color: var(--base-canvas, #FFF9FA);
+    color: #ffffff;
 }
 
 .auth-card .form-control {
-    display: block;
-    width: 100%;
-    box-sizing: border-box;
-    background-color: var(--base-canvas, #FFF9FA);
-    color: var(--primary-dark, #5A081C);
-    border: 1.5px solid var(--soft-border, #F3C6D3);
+    background-color: #ffffff;
+    color: #212529;
+    border: none;
     border-radius: 8px;
     padding: 0.6rem 0.75rem;
 }
 
     .auth-card .form-control:focus {
-        outline: 2px solid var(--mid-highlight, #D87093);
+        outline: 2px solid #ffd700;
         box-shadow: none;
     }
 
@@ -353,15 +495,15 @@ body {
     margin-top: 0.5rem;
     border: none;
     border-radius: 10px;
-    background-color: var(--accent-fill, #FCE4EC);
-    color: var(--primary-dark, #5A081C);
+    background-color: #ffd700;
+    color: var(--primary-color, #800000);
     font-weight: 700;
     cursor: pointer;
-    transition: transform 0.15s ease, background-color 0.15s ease;
+    transition: transform 0.15s ease, filter 0.15s ease;
 }
 
     .auth-submit-btn:hover {
-        background-color: var(--soft-border, #F3C6D3);
+        filter: brightness(1.05);
         transform: translateY(-1px);
     }
 
@@ -369,22 +511,36 @@ body {
     text-align: center;
     margin-top: 1.25rem;
     font-size: 0.875rem;
-    color: var(--base-canvas, #FFF9FA);
+    color: rgba(255, 255, 255, 0.85);
 }
 
     .auth-footer-link a {
-        color: var(--soft-border, #F3C6D3);
+        color: #ffd700;
         font-weight: 600;
         text-decoration: underline;
     }
-
-        .auth-footer-link a:hover {
-            color: var(--mid-highlight, #D87093);
-        }
 
 /* Lock background page scrolling whenever the login/register overlay is open */
 html:has(.auth-overlay),
 body:has(.auth-overlay) {
     overflow: hidden;
     height: 100%;
+}
+
+/* Allow scrolling inside the overlay itself only if the screen is very short */
+.auth-overlay {
+    overflow-y: auto;
+    overscroll-behavior: contain;
+}
+
+/* Make Email and Password inputs full-width so they align cleanly */
+.auth-card .form-label {
+    display: block;
+    margin-bottom: 0.35rem;
+}
+
+.auth-card .form-control {
+    display: block;
+    width: 100%;
+    box-sizing: border-box;
 }

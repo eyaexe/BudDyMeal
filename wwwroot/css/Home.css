@@ -327,6 +327,67 @@ main {
     gap: 8px;
 }
 
+.combo-mode-container {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+    background-color: var(--rich-accent, #630C22);
+    border: 1.5px solid var(--soft-border, #F3C6D3);
+    border-radius: 8px;
+    padding: 6px 10px;
+}
+
+    .combo-mode-container label {
+        font-size: 0.85rem;
+        font-weight: 700;
+        color: var(--base-canvas, #FFF9FA);
+        white-space: nowrap;
+        margin: 0;
+    }
+
+#comboMode {
+    flex: 1;
+    min-width: 0;
+    appearance: none;
+    -webkit-appearance: none;
+    -moz-appearance: none;
+    background-color: var(--base-canvas, #FFF9FA);
+    color: var(--primary-dark, #5A081C);
+    border: 1.5px solid var(--soft-border, #F3C6D3);
+    border-radius: 6px;
+    padding: 5px 28px 5px 10px;
+    font-size: 0.85rem;
+    font-weight: 700;
+    cursor: pointer;
+    /* Custom Deep Crimson dropdown chevron */
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='12' viewBox='0 0 24 24' fill='none' stroke='%235A081C' stroke-width='3' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpolyline points='6 9 12 15 18 9'%3E%3C/polyline%3E%3C/svg%3E");
+    background-repeat: no-repeat;
+    background-position: right 9px center;
+    background-size: 12px;
+    transition: background-color 0.15s ease, border-color 0.15s ease;
+}
+
+    #comboMode:hover {
+        background-color: var(--accent-fill, #FCE4EC);
+    }
+
+    #comboMode:focus {
+        outline: none;
+        border-color: var(--mid-highlight, #D87093);
+        box-shadow: 0 0 0 2px rgba(216, 112, 147, 0.4);
+    }
+
+
+
+
+
+
+
+
+
+
+
 #confirmBtn,
 #generateCombosBtn {
     width: 100%;

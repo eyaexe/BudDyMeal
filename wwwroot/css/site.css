@@ -223,7 +223,6 @@
     margin: 0 0.4rem 0 0 !important;
     font-weight: 400 !important;
     cursor: pointer !important;
-    color: #000000 !important;
 }
 
 .entity-card-body .stall-heading,
@@ -232,7 +231,6 @@
 .entity-card-body h6 {
     font-weight: 700 !important;
     margin: 0.85rem 0 0.35rem !important;
-    color: #000000 !important;
 }
 
 .entity-card-body .food-items-scroll,
@@ -241,7 +239,6 @@
     overflow-y: auto !important;
     overscroll-behavior: contain !important;
     padding-right: 0.5rem !important;
-    color: #000000 !important;
 }
 
 .entity-card-body .rounded-input,
@@ -256,7 +253,6 @@
     padding: 0.65rem 0.9rem !important;
     background-color: #ffffff !important;
     box-shadow: none !important;
-    color: #000000 !important;
 }
 
 .entity-card-body .rounded-input[readonly] {

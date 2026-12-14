@@ -613,38 +613,6 @@ body:has(.auth-overlay) {
     scrollbar-color: var(--rose-accent) var(--blush-soft);
 }
 
-/* Keep the pink table header fixed while scrolling rows */
-.saved-combos-scroll thead th {
-    position: sticky;
-    top: 0;
-    z-index: 2;
-    background-color: var(--blush-soft);
-}
-
-/* Shared blush/rose scrollbar for both My Meal Combos & Edit/Create checklists */
-.saved-combos-scroll::-webkit-scrollbar,
-.combo-items-scroll::-webkit-scrollbar {
-    width: 8px;
-    height: 8px;
-}
-
-.saved-combos-scroll::-webkit-scrollbar-track,
-.combo-items-scroll::-webkit-scrollbar-track {
-    background: var(--blush-soft);
-    border-radius: 999px;
-}
-
-.saved-combos-scroll::-webkit-scrollbar-thumb,
-.combo-items-scroll::-webkit-scrollbar-thumb {
-    background: var(--rose-accent);
-    border-radius: 999px;
-}
-
-.saved-combos-scroll::-webkit-scrollbar-thumb:hover,
-.combo-items-scroll::-webkit-scrollbar-thumb:hover {
-    background: var(--maroon-main);
-}
-
 /* ABOUT BUTTON, MODAL & PAGE */
 
 /* Keep About button aligned nicely beside Login / Logout */

@@ -36,29 +36,31 @@
                 <label class="form-label fw-bold">Select Food Items</label>
                 @if (foodItems.Any())
                 {
-                    <div class="border rounded-input p-3 combo-items-scroll">
+                    <div class="stall-selection-list">
                         @foreach (var stallGroup in foodItems.GroupBy(f => f.StallId).OrderBy(g => g.Key))
                         {
-                            <div class="mb-3">
-                                <div class="fw-bold text-muted small text-uppercase mb-2">
-                                    Stall @stallGroup.Key
+                            <div class="stall-selection-card">
+                                <div class="stall-selection-header">
+                                    <span>Stall @stallGroup.Key</span>
                                 </div>
 
-                                @foreach (var foodItem in stallGroup.OrderBy(f => f.ItemId))
-                                {
-                                    var isChecked = selectedIds.Contains(foodItem.ItemId);
-                                    <div class="form-check mb-2">
-                                        <input class="form-check-input"
-                                               type="checkbox"
-                                               name="selectedItemIds"
-                                               value="@foodItem.ItemId"
-                                               id="edit_food_@foodItem.ItemId"
-                                               checked="@isChecked" />
-                                        <label class="form-check-label" for="edit_food_@foodItem.ItemId">
-                                            ₱@foodItem.Price.ToString("N2") - @foodItem.Name (@foodItem.Category)
-                                        </label>
-                                    </div>
-                                }
+                                <div class="stall-selection-items">
+                                    @foreach (var foodItem in stallGroup.OrderBy(f => f.ItemId))
+                                    {
+                                        var isChecked = selectedIds.Contains(foodItem.ItemId);
+                                        <div class="form-check mb-2">
+                                            <input class="form-check-input"
+                                                   type="checkbox"
+                                                   name="selectedItemIds"
+                                                   value="@foodItem.ItemId"
+                                                   id="edit_food_@foodItem.ItemId"
+                                                   checked="@isChecked" />
+                                            <label class="form-check-label" for="edit_food_@foodItem.ItemId">
+                                                ₱@foodItem.Price.ToString("N2") - @foodItem.Name (@foodItem.Category)
+                                            </label>
+                                        </div>
+                                    }
+                                </div>
                             </div>
                         }
                     </div>
@@ -72,7 +74,7 @@
             <div class="mb-3">
                 <span class="fw-bold">Current Saved Total: </span>
                 <span class="fw-bold">₱@Model.TotalCost.ToString("N2")</span>
-                <p style="color: #6c757d; font-weight:normal">Recalculates automatically when you save changes.</p>
+                <p style="color: #6c757d; font-weight: normal;">Recalculates automatically when you save changes.</p>
             </div>
 
             <div class="action-buttons">

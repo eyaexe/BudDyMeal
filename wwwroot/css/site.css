@@ -9,66 +9,379 @@
     --rose-accent: #D87093;
     --table-header-bg: #FDF4F6;
     --delete-bg: #FCE4EC;
-    --delete-border: #F3C6D3;
     --delete-text: #5A081C;
     --edit-bg: #FFF9FA;
     --edit-border: #D87093;
     --edit-text: #7B112C;
+    --bs-primary: #7B112C;
+    --bs-primary-rgb: 123, 17, 44;
+    --bs-link-color: #7B112C;
+    --bs-link-hover-color: #5A081C;
 }
 
 .card {
     background-color: var(--blush-card);
-    border: 1px solid var(--blush-border);
+    border: 1px solid var(--blush-border) !important;
     border-radius: 18px;
-    box-shadow: 0 8px 24px rgba(90, 8, 28, 0.08);
+    box-shadow: 0 8px 24px rgba(90, 8, 28, 0.08) !important;
 }
 
+/* SHARED ACTION BUTTONS */
+
 .btn-maroon {
-    display: inline-flex;
-    align-items: center;
-    justify-content: center;
-    background-color: var(--maroon-main);
-    border: 1px solid var(--maroon-main);
-    color: var(--blush-card);
-    border-radius: 999px;
-    padding: 0.5rem 1.3rem;
-    font-weight: 600;
-    text-decoration: none;
+    display: inline-flex !important;
+    align-items: center !important;
+    justify-content: center !important;
+    background-color: var(--maroon-main) !important;
+    border: 1px solid var(--maroon-main) !important;
+    color: var(--blush-card) !important;
+    border-radius: 999px !important;
+    padding: 0.5rem 1.3rem !important;
+    font-weight: 600 !important;
+    text-decoration: none !important;
     cursor: pointer;
 }
 
 .btn-maroon:hover,
 .btn-maroon:focus {
-    background-color: var(--maroon-hover);
-    border-color: var(--maroon-hover);
+    background-color: var(--maroon-hover) !important;
+    border-color: var(--maroon-hover) !important;
+    color: #FFFFFF !important;
+    text-decoration: none !important;
 }
 
-.custom-crud-table {
+.saveMealBtn.btn-maroon {
+    padding: 0.2rem 0.65rem !important;
+    font-size: 0.78rem !important;
+    line-height: 1.2 !important;
+    min-width: unset !important;
+    width: auto !important;
+    height: auto !important;
+}
+
+.btn-edit-soft {
+    display: inline-flex !important;
+    align-items: center !important;
+    justify-content: center !important;
+    background-color: var(--edit-bg) !important;
+    border: 1px solid var(--edit-border) !important;
+    color: var(--edit-text) !important;
+    border-radius: 999px !important;
+    padding: 0.25rem 0.75rem !important;
+    font-size: 0.85rem !important;
+    font-weight: 600 !important;
+    line-height: 1.25 !important;
+    text-decoration: none !important;
+}
+
+.btn-edit-soft:hover,
+.btn-edit-soft:focus {
+    background-color: var(--maroon-main) !important;
+    border-color: var(--edit-border) !important;
+    color: #FFFFFF !important;
+    text-decoration: none !important;
+}
+
+.btn-delete-soft {
+    display: inline-flex !important;
+    align-items: center !important;
+    justify-content: center !important;
+    background-color: var(--delete-bg) !important;
+    border: 1px solid var(--edit-border) !important;
+    color: var(--delete-text) !important;
+    border-radius: 999px !important;
+    padding: 0.25rem 0.75rem !important;
+    font-size: 0.85rem !important;
+    font-weight: 600 !important;
+    line-height: 1.25 !important;
+    text-decoration: none !important;
+}
+
+.btn-delete-soft:hover,
+.btn-delete-soft:focus {
+    background-color: var(--maroon-main) !important;
+    border-color: var(--edit-border) !important;
+    color: #FFFFFF !important;
+    text-decoration: none !important;
+}
+
+/* READ Format */
+
+.crud-table-box {
     width: 100%;
-    border-collapse: separate;
-    border-spacing: 0;
+    max-width: 100%;
+    box-sizing: border-box;
     border: 1px solid var(--blush-border);
     border-radius: 16px;
     overflow: hidden;
     background-color: var(--blush-card);
 }
 
+.custom-crud-table {
+    display: table !important;
+    width: 100% !important;
+    max-width: 100% !important;
+    table-layout: auto !important;
+    border-collapse: collapse !important;
+    border: none !important;
+    border-radius: 0 !important;
+    overflow: visible !important;
+    background-color: transparent !important;
+    margin-bottom: 0 !important;
+}
+
 .custom-crud-table thead th {
-    background-color: var(--blush-soft);
-    color: var(--maroon-dark);
-    font-weight: 700;
-    text-align: left;
-    padding: 12px 18px;
-    border-bottom: 1px solid var(--blush-border);
+    --bs-table-bg: var(--blush-soft);
+    background-color: var(--blush-soft) !important;
+    color: var(--maroon-dark) !important;
+    font-weight: 700 !important;
+    text-align: left !important;
+    vertical-align: middle !important;
+    padding: 10px 8px !important;
+    font-size: 0.85rem !important;
+    border-bottom: 1px solid var(--blush-border) !important;
+    border-top: none !important;
+    border-left: none !important;
+    border-right: none !important;
 }
 
 .custom-crud-table tbody td {
-    background-color: var(--blush-card);
-    color: var(--maroon-dark);
-    padding: 12px 18px;
-    border-bottom: 1px solid var(--blush-soft);
+    --bs-table-bg: var(--blush-card);
+    background-color: var(--blush-card) !important;
+    color: var(--maroon-dark) !important;
+    text-align: left !important;
+    vertical-align: middle !important;
+    padding: 10px 8px !important;
+    font-size: 0.85rem !important;
+    border-bottom: 1px solid var(--blush-soft) !important;
+    border-top: none !important;
+    border-left: none !important;
+    border-right: none !important;
 }
 
+.custom-crud-table tbody td:last-child,
+.custom-crud-table thead th:last-child {
+    white-space: nowrap !important;
+    width: 1%;
+}
+
+.custom-crud-table tbody td:last-child .btn-action-radius {
+    padding: 0.2rem 0.55rem !important;
+    font-size: 0.78rem !important;
+}
+
+.custom-crud-table tbody tr:last-child td {
+    border-bottom: none !important;
+}
+
+.food-item-crud {
+    width: 100%;
+    min-width: 0;
+}
+
+.food-item-toolbar {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    width: 100%;
+    margin-bottom: 1rem;
+}
+
+/* CUD Format */
+
+.entity-card {
+    border: 1px solid var(--blush-border) !important;
+    border-radius: 14px !important;
+    overflow: hidden !important;
+    background-color: var(--blush-card) !important;
+}
+
+.entity-card-header {
+    background-color: var(--blush-soft) !important;
+    color: var(--maroon-dark) !important;
+    padding: 1.35rem 2rem !important;
+    border-bottom: 1px solid var(--blush-border) !important;
+}
+
+.entity-card-body {
+    padding: 1.75rem 2rem !important;
+}
+
+.entity-card-body .form-label,
+.entity-card-body > div > label:first-child {
+    display: block !important;
+    font-weight: 600 !important;
+    margin-bottom: 0.45rem !important;
+}
+
+.entity-card-body input[type="checkbox"],
+.entity-card-body .form-check-label {
+    display: inline-block !important;
+    vertical-align: middle !important;
+    float: none !important;
+    width: auto !important;
+    margin: 0 0.4rem 0 0 !important;
+    font-weight: 400 !important;
+    cursor: pointer !important;
+    color: #000000 !important;
+}
+
+.entity-card-body .stall-heading,
+.entity-card-body h4,
+.entity-card-body h5,
+.entity-card-body h6 {
+    font-weight: 700 !important;
+    margin: 0.85rem 0 0.35rem !important;
+    color: #000000 !important;
+}
+
+.entity-card-body .food-items-scroll,
+.entity-card-body > div:has(input[type="checkbox"]) > div:has(input[type="checkbox"]) {
+    max-height: 280px !important;
+    overflow-y: auto !important;
+    overscroll-behavior: contain !important;
+    padding-right: 0.5rem !important;
+    color: #000000 !important;
+}
+
+.entity-card-body .rounded-input,
+.entity-card-body input[type="text"],
+.entity-card-body input[type="number"],
+.entity-card-body select {
+    display: block !important;
+    width: 100% !important;
+    box-sizing: border-box !important;
+    border: 1px solid var(--blush-border) !important;
+    border-radius: 10px !important;
+    padding: 0.65rem 0.9rem !important;
+    background-color: #ffffff !important;
+    box-shadow: none !important;
+    color: #000000 !important;
+}
+
+.entity-card-body .rounded-input[readonly] {
+    background-color: #ffffff !important;
+}
+
+.action-buttons {
+    display: flex !important;
+    align-items: center !important;
+    gap: 1.5rem !important;
+    margin-top: 1.5rem !important;
+}
+
+.btn-action-radius {
+    border-radius: 999px !important;
+}
+
+.btn-cancel-link {
+    color: #4a4a4a !important;
+    font-weight: 600 !important;
+    text-decoration: none !important;
+    padding: 0.5rem 0.75rem !important;
+}
+
+.btn-cancel-link:hover {
+    color: #222222 !important;
+    text-decoration: none !important;
+}
+
+/* Confirm Buttons for Create, Edit, and Delete */
+
+.btn-confirm-delete,
+.btn-confirm-save,
+.btn-confirm-add {
+    background-color: var(--maroon-main) !important;
+    color: #ffffff !important;
+    font-weight: 600 !important;
+    border: none !important;
+    border-radius: 999px !important;
+    padding: 0.55rem 1.6rem !important;
+    cursor: pointer !important;
+}
+
+.btn-confirm-delete:hover,
+.btn-confirm-save:hover,
+.btn-confirm-add:hover {
+    background-color: var(--maroon-dark) !important;
+}
+
+/* Center alignment for Food Item and Saved Combo */
+
+body:has(.custom-crud-table),
+body:has(.entity-card) {
+    max-height: none !important;
+    min-height: 100vh !important;
+}
+
+body:has(.custom-crud-table) main {
+    display: block !important;
+    width: min(100% - 3rem, 1140px) !important;
+    margin: 2rem auto 3rem !important;
+    padding: 0 !important;
+    flex: 1 0 auto !important;
+}
+
+body:has(.entity-card) main {
+    display: block !important;
+    width: min(100% - 3rem, 860px) !important;
+    margin: 2.5rem auto 3rem !important;
+    padding: 0 !important;
+    flex: 1 0 auto !important;
+}
+
+.d-flex {
+    display: flex !important;
+}
+
+.d-inline-flex {
+    display: inline-flex !important;
+}
+
+.justify-content-between {
+    justify-content: space-between !important;
+}
+
+.align-items-center {
+    align-items: center !important;
+}
+
+.gap-2 {
+    gap: 0.5rem !important;
+}
+
+.mb-3 {
+    margin-bottom: 1rem !important;
+}
+
+.mb-0 {
+    margin-bottom: 0 !important;
+}
+
+.ps-3 {
+    padding-left: 1rem !important;
+}
+
+body:has(.custom-crud-table) main > div {
+    width: 100% !important;
+    max-width: 100% !important;
+    padding: 0 !important;
+}
+
+body:has(.custom-crud-table) main > div > div:first-child {
+    display: flex !important;
+    justify-content: space-between !important;
+    align-items: center !important;
+    gap: 1rem !important;
+    margin-bottom: 1rem !important;
+}
+
+body:has(.custom-crud-table) .btn-maroon {
+    margin-left: auto !important;
+    float: none !important;
+}
+
+/* Full-screen transparent backdrop over the main page */
 .auth-overlay {
     position: fixed;
     inset: 0;
@@ -83,6 +396,7 @@
     z-index: 1000;
 }
 
+/* Blush-themed Login / Register Card */
 .auth-card {
     position: relative;
     width: min(100%, 440px);
@@ -216,58 +530,91 @@
     color: var(--maroon-hover);
 }
 
+/* Lock background page scrolling whenever the login/register overlay is open */
 html:has(.auth-overlay),
 body:has(.auth-overlay) {
     overflow: hidden;
     height: 100%;
 }
 
+/* Allow scrolling inside the overlay itself only if the screen is very short */
+.auth-overlay {
+    overflow-y: auto;
+    overscroll-behavior: contain;
+}
 
+/* Make Email and Password inputs full-width so they align cleanly */
+.auth-card .form-label {
+    display: block;
+    margin-bottom: 0.35rem;
+}
 
+.auth-card .form-control {
+    display: block;
+    width: 100%;
+    box-sizing: border-box;
+}
 
+/* SAVED COMBO - STALL SELECTION CARDS */
 
+.stall-selection-list {
+    display: flex;
+    flex-direction: column;
+    gap: 1rem;
+}
+
+.stall-selection-card {
+    width: 100%;
+    flex: 0 0 auto;
+    border: 1px solid var(--blush-border);
+    border-radius: 16px;
+    background-color: #fff;
+    overflow: hidden;
+}
+
+.stall-selection-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 1rem 1.25rem;
+    background-color: var(--blush-soft);
+    border-bottom: 1px solid var(--blush-border);
+}
+
+.stall-selection-header,
+.stall-selection-header > * {
+    font-size: 0.95rem !important;
+    color: var(--maroon-dark) !important;
+    font-weight: 700 !important;
+    line-height: 1.4 !important;
+    margin: 0 !important;
+}
+
+.stall-selection-items {
+    padding: 1rem 1.25rem;
+}
+
+/* SAVED COMBO SCROLL CONTAINERS & CUSTOM ROSE SCROLLBARS */
 
 .combo-items-scroll {
     max-height: 280px;
     overflow-y: auto;
     overflow-x: hidden;
-    background-color: #FFF9FA;
-    border-color: #F3C6D3 !important;
+    background-color: var(--blush-card);
+    border-color: var(--blush-border) !important;
     scrollbar-width: thin;
-    scrollbar-color: #D87093 #FCE4EC;
+    scrollbar-color: var(--rose-accent) var(--blush-soft);
 }
-
-.combo-items-scroll::-webkit-scrollbar {
-    width: 8px;
-}
-
-.combo-items-scroll::-webkit-scrollbar-track {
-    background: #FCE4EC;
-    border-radius: 999px;
-}
-
-.combo-items-scroll::-webkit-scrollbar-thumb {
-    background: #D87093;
-    border-radius: 999px;
-}
-
-.combo-items-scroll::-webkit-scrollbar-thumb:hover {
-    background: #7B112C;
-}
-
-
-
-
 
 .saved-combos-scroll {
     max-height: calc(100vh - 280px);
     overflow-y: auto;
     overflow-x: auto;
     border-radius: 16px;
-    border: 1.5px solid #F3C6D3;
-    background-color: #FFF9FA;
+    border: 1.5px solid var(--blush-border);
+    background-color: var(--blush-card);
     scrollbar-width: thin;
-    scrollbar-color: #D87093 #FCE4EC;
+    scrollbar-color: var(--rose-accent) var(--blush-soft);
 }
 
 /* Keep the pink table header fixed while scrolling rows */
@@ -275,7 +622,7 @@ body:has(.auth-overlay) {
     position: sticky;
     top: 0;
     z-index: 2;
-    background-color: #FCE4EC;
+    background-color: var(--blush-soft);
 }
 
 /* Shared blush/rose scrollbar for both My Meal Combos & Edit/Create checklists */
@@ -287,24 +634,22 @@ body:has(.auth-overlay) {
 
 .saved-combos-scroll::-webkit-scrollbar-track,
 .combo-items-scroll::-webkit-scrollbar-track {
-    background: #FCE4EC;
+    background: var(--blush-soft);
     border-radius: 999px;
 }
 
 .saved-combos-scroll::-webkit-scrollbar-thumb,
 .combo-items-scroll::-webkit-scrollbar-thumb {
-    background: #D87093;
+    background: var(--rose-accent);
     border-radius: 999px;
 }
 
 .saved-combos-scroll::-webkit-scrollbar-thumb:hover,
 .combo-items-scroll::-webkit-scrollbar-thumb:hover {
-    background: #7B112C;
+    background: var(--maroon-main);
 }
 
-
-
-
+/* ABOUT BUTTON, MODAL & PAGE */
 
 /* Keep About button aligned nicely beside Login / Logout */
 .user-profile {
@@ -314,21 +659,22 @@ body:has(.auth-overlay) {
 }
 
 .btn-about-pill {
-    background-color: #FFF9FA;
-    color: #5A081C;
-    border: 1.5px solid #F3C6D3;
+    background-color: var(--blush-card);
+    color: var(--maroon-dark);
+    border: 1.5px solid var(--blush-border);
     border-radius: 999px;
     padding: 0.35rem 1.05rem;
     font-size: 0.9rem;
     font-weight: 600;
+    text-decoration: none;
     cursor: pointer;
     transition: background-color 0.18s ease, border-color 0.18s ease, color 0.18s ease;
 }
 
 .btn-about-pill:hover {
-    background-color: #FCE4EC;
-    border-color: #D87093;
-    color: #7B112C;
+    background-color: var(--blush-soft);
+    border-color: var(--rose-accent);
+    color: var(--maroon-main);
 }
 
 /* Custom About Popup Overlay */
@@ -349,13 +695,13 @@ body:has(.auth-overlay) {
 }
 
 .about-modal-card {
-    background-color: #FFF9FA;
-    border: 1.5px solid #F3C6D3;
+    background-color: var(--blush-card);
+    border: 1.5px solid var(--blush-border);
     border-radius: 22px;
     max-width: 460px;
     width: 100%;
     padding: 1.35rem 1.5rem;
-    color: #5A081C;
+    color: var(--maroon-dark);
     box-shadow: 0 14px 32px rgba(90, 8, 28, 0.16);
 }
 
@@ -370,7 +716,7 @@ body:has(.auth-overlay) {
     margin: 0;
     font-size: 1.2rem;
     font-weight: 700;
-    color: #5A081C;
+    color: var(--maroon-dark);
 }
 
 .about-modal-x {
@@ -378,7 +724,7 @@ body:has(.auth-overlay) {
     border: none;
     font-size: 1.5rem;
     line-height: 1;
-    color: #7B112C;
+    color: var(--maroon-main);
     cursor: pointer;
 }
 
@@ -386,12 +732,12 @@ body:has(.auth-overlay) {
     margin: 0 0 0.75rem;
     font-size: 0.94rem;
     line-height: 1.55;
-    color: #5A081C;
+    color: var(--maroon-dark);
 }
 
 .about-modal-body p:last-child {
     margin-bottom: 0;
-    color: #630C22;
+    color: var(--maroon-hover);
 }
 
 .about-modal-footer {
@@ -401,7 +747,7 @@ body:has(.auth-overlay) {
 }
 
 .btn-about-close {
-    background-color: #7B112C;
+    background-color: var(--maroon-main);
     color: #FFFFFF;
     border: none;
     border-radius: 999px;
@@ -413,17 +759,7 @@ body:has(.auth-overlay) {
 }
 
 .btn-about-close:hover {
-    background-color: #5A081C;
-}
-
-
-
-
-
-
-
-.btn-about-pill {
-    text-decoration: none;
+    background-color: var(--maroon-dark);
 }
 
 .about-page-wrapper {
@@ -435,13 +771,13 @@ body:has(.auth-overlay) {
 }
 
 .about-page-card {
-    background-color: #FFF9FA;
-    border: 1.5px solid #F3C6D3;
+    background-color: var(--blush-card);
+    border: 1.5px solid var(--blush-border);
     border-radius: 22px;
     max-width: 620px;
     width: 100%;
     padding: 2rem 2.25rem;
-    color: #5A081C;
+    color: var(--maroon-dark);
     box-shadow: 0 10px 28px rgba(90, 8, 28, 0.08);
 }
 
@@ -450,14 +786,14 @@ body:has(.auth-overlay) {
     margin-bottom: 1rem;
     font-size: 1.55rem;
     font-weight: 700;
-    color: #5A081C;
+    color: var(--maroon-dark);
 }
 
 .about-page-card p {
     font-size: 1rem;
     line-height: 1.65;
     margin-bottom: 1rem;
-    color: #5A081C;
+    color: var(--maroon-dark);
 }
 
 .about-page-actions {
@@ -466,7 +802,7 @@ body:has(.auth-overlay) {
 
 .btn-about-back {
     display: inline-block;
-    background-color: #7B112C;
+    background-color: var(--maroon-main);
     color: #FFFFFF;
     text-decoration: none;
     border-radius: 999px;
@@ -477,6 +813,6 @@ body:has(.auth-overlay) {
 }
 
 .btn-about-back:hover {
-    background-color: #5A081C;
+    background-color: var(--maroon-dark);
     color: #FFFFFF;
 }

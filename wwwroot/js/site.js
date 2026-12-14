@@ -117,8 +117,7 @@ if (confirmBtn && resultList) {
                                     <small style="color:#6c757d; display:block;">[${escapeHtml(item.category)} • ${escapeHtml(item.priceStatus)}]</small>                                </div>
                                 <div style="display:flex; align-items:center; gap:6px; flex-shrink:0;">
                                     <strong>₱${Number(item.price).toFixed(2)}</strong>
-                                    <button type="button" class="saveMealBtn" data-item-id="${item.itemId}" style="padding:2px 8px; cursor:pointer;">Save</button>
-                                </div>
+                                    <button type="button" class="saveMealBtn btn-maroon" data-item-id="${item.itemId}" style="cursor:pointer;">Save</button>
                             </li>
                         `).join('')}
                     </ul>
@@ -440,11 +439,11 @@ async function loadSavedMeals() {
                     <div style="font-size:0.85rem; color:#198754;">₱${Number(c.totalCost).toFixed(2)}</div>
                 </div>
                 <div style="display:flex; gap:6px; flex-shrink:0;">
-                    <a href="/SavedCombo/Edit/${c.comboId}" style="font-size:0.8rem;">Edit</a>
-                    <a href="/SavedCombo/Delete/${c.comboId}" style="font-size:0.8rem; color:#dc3545;">Delete</a>
+                    <a href="/SavedCombo/Edit/${c.comboId}" class="btn-edit-soft">Edit</a>
+                    <a href="/SavedCombo/Delete/${c.comboId}" class="btn-delete-soft">Delete</a>
                 </div>
             </div>
-        `).join('') + '<div style="margin-top:8px;"><a href="/SavedCombo/Index">Manage All Saved Combos →</a></div>';
+        `).join('') + '<div style="margin-top:8px;"><a href="/SavedCombo/Index" class="btn-maroon" style="display:inline-block; text-decoration:none;">Manage All Saved Combos →</a></div>';
     } catch (err) {
         console.error(err);
     }

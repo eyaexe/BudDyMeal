@@ -315,7 +315,7 @@ if (generateCombosBtn && resultList) {
 
                         <div style="margin-top:12px; text-align:right;">
                             <button type="button"
-                                    class="saveGeneratedComboBtn"
+                                    class="saveGeneratedComboBtn btn-maroon"
                                     data-combo-name="${escapeHtml(combo.comboName)}"
                                     data-item-ids="${combo.items.map(item => item.itemId).join(',')}"
                                     style="padding:7px 14px; cursor:pointer;">

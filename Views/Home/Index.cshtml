@@ -1,71 +1,80 @@
 ﻿@{
-	ViewData["Title"] = "Home Page";
+    ViewData["Title"] = "Home Page";
 }
 
+<div class="buddy-dashboard">
+    
+    <div class="leftCard">
+        <div class="leftUpperCard">
+            <div class="selector-title">
+                <h2>Budget Selector</h2>
+                <p>Find meal combos within your price</p>
+            </div>
 
-<div class="leftCard">
-	<div class="leftUpperCard">
+            <div class="range-field">
+                <div class="range-head">
+                    <label for="range-input">Budget (₱)</label>
+                    <input type="number" class="number" id="number-input" min="20" max="200" value="20" style="text-align:center;" />
+                </div>
 
-		<div class="range-field">
-			<div class="range-head">
-				<label for="range-input">Budget Selector</label>
-				<input type="number" class="number" id="number-input" min="20" max="200" value="20" style="text-align:center;" />
-				@* <output for="range-input">20</output> *@
-			</div>
-			<input type="range" class="range" id="range-input" min="20" max="200" step="1" value="20">
-			<button type="button" id="confirmBtn">Confirm</button>
-			<div class="combo-mode-container">
-				<label for="comboMode">Combo Mode:</label>
+                <input type="range" class="range" id="range-input" min="20" max="200" step="1" value="20">
 
-				<select id="comboMode">
-					<option value="same">Same Stall</option>
-					<option value="mixed">Mixed Stalls</option>
-					<option value="any" selected>Any</option>
-				</select>
-			</div>
+                <button type="button" id="confirmBtn" class="btn-secondary-pill">Confirm</button>
+            </div>
 
-			<button type="button" id="generateCombosBtn">
-				Generate 5 Combos
-			</button>
+            <div class="filter-field">
+                <span class="field-label">Category</span>
+                <div class="filtercont">
+                    <button type="button" class="filterBtn" data-filter="riceMeal">Rice Meal</button>
+                    <button type="button" class="filterBtn" data-filter="ulam">Dish</button>
+                    <button type="button" class="filterBtn" data-filter="snack">Snack</button>
+                    <button type="button" class="filterBtn" data-filter="drinks">Drink</button>
+                </div>
+            </div>
 
-		</div>
+            <div class="combo-mode-container">
+                <label for="comboMode">Combo Mode</label>
+                <select id="comboMode">
+                    <option value="same">Same Stall</option>
+                    <option value="mixed">Mixed Stalls</option>
+                    <option value="any" selected>Any</option>
+                </select>
+            </div>
 
-		<div class="filter-field">
-			<div class="filtercont">
-				<button type="button" class="filterBtn" data-filter="riceMeal">Rice Meal</button>
-				<button type="button" class="filterBtn" data-filter="ulam">Dish</button>
-				<button type="button" class="filterBtn" data-filter="snack">Snack</button>
-				<button type="button" class="filterBtn" data-filter="drinks">Drink</button>
-			</div>
-			<div>
-				<p id="matchCountText" >0 found combo meals for P20.00</p>
-			</div>
-		</div>
-	</div>
+            <button type="button" id="generateCombosBtn" class="btn-primary-pill">
+                Generate 5 Combos &rarr;
+            </button>
 
-	<div class="mapContainer" style="background-color:#f5f5f7;">
-		<div class="mapCanvas">
-			<partial name="_LagoonMap" />
-			<div class="entranceTag"> Entrance </div>
-			<div class="toMainTag"> To Main bldg.</div>
-		</div>	
-	</div>
-</div>
+            <p id="matchCountText">0 found combo meals for P20.00</p>
+        </div>
+    </div>
 
-<div class="rightCard">
-	<div class="rightUpperCard">
-		<div class="topDecor"></div>
-		<h2>Result</h2>
-		<div id="resultList">
-			<p>No results yet!</p>
-		</div>
-	</div>
-	@Html.AntiForgeryToken()
-	<div class="rightLowerCard">
-		<div class="topDecor"></div>
-		<h2>Saved</h2>
-		<div id="savedMeals">
-			<p>Nothing saved yet!</p>
-		</div>
-	</div>		
+    <div class="middleCard">
+        <div class="mapContainer">
+            <div class="mapHeader">
+                <h3>PUP Lagoon Food Stalls Map</h3>
+            </div>
+            <div class="mapCanvas">
+                <img src="~/images/lagoonmap.png" alt="PUP Lagoon Food Stalls Map" class="lagoon-map-img" />
+            </div>
+        </div>
+    </div>
+
+    <div class="rightCard">
+        <div class="rightUpperCard">
+            <h2>Result</h2>
+            <div id="resultList">
+                <p>No results yet!</p>
+            </div>
+        </div>
+
+        @Html.AntiForgeryToken()
+
+        <div class="rightLowerCard">
+            <h2>Saved</h2>
+            <div id="savedMeals">
+                <p>Nothing saved yet!</p>
+            </div>
+        </div>
+    </div>
 </div>

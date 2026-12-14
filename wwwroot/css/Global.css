@@ -1,10 +1,18 @@
 ﻿:root {
-    --primary-color: #800000;
-    --secondary-color: #FFD700;
-    --text-color: #333;
-    --neutral-light: #E1E1E1;
+    --maroon-dark: #5A081C;
+    --maroon-main: #7B112C;
+    --maroon-hover: #630C22;
+    --blush-bg: #FDF4F6;
+    --blush-card: #FFF9FA;
+    --blush-soft: #FCE4EC;
+    --blush-border: #F3C6D3;
+    --rose-accent: #D87093;
+    --primary-color: #7B112C;
+    --secondary-color: #D87093;
+    --text-color: #5A081C;
+    --neutral-light: #FFF9FA;
 }
-          
+
 * {
     margin: 0;
     padding: 0;
@@ -12,27 +20,15 @@
 }
 
 body {
-    position:relative;
+    position: relative;
     display: flex;
     flex-direction: column;
-    max-height:87.5rem;
-       background-color:var(--neutral-light);
+    min-height: 100vh;
+    background: linear-gradient(180deg, var(--blush-bg) 0%, var(--blush-soft) 100%);
+    color: var(--maroon-dark);
+    font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
 }
 
-    body::before {
-        content: "";
-        position: absolute;
-        top: 0;
-        left: 0;
-        width: 100%;
-        height: 250px;
-        background-image: url('/images/pupBg.jpg');
-        filter:saturate(200%) contrast(110%) brightness(90%);
-        background-size: cover;
-        background-position: center top;
-        background-repeat: no-repeat;
-        z-index: -1; 
-    }
 input[type="number"]::-webkit-outer-spin-button,
 input[type="number"]::-webkit-inner-spin-button {
     -webkit-appearance: none;
@@ -40,9 +36,8 @@ input[type="number"]::-webkit-inner-spin-button {
 }
 
 input[type="number"] {
+    appearance: textfield;
     -moz-appearance: textfield;
 }
-
-
 
 

@@ -6,48 +6,51 @@
     <title>@ViewData["Title"] - BudDyMealApp</title>
     <link rel="stylesheet" href="~/css/slider.css" asp-append-version="true" />
     <link rel="stylesheet" href="~/css/Global.css" asp-append-version="true" />
-	<link rel="stylesheet" href="~/css/Home.css" asp-append-version="true" />
-    @* <link rel="stylesheet" href="~/lib/bootstrap/dist/css/bootstrap.min.css" /> *@
+    <link rel="stylesheet" href="~/css/Home.css" asp-append-version="true" />
     <link rel="stylesheet" href="~/css/site.css" asp-append-version="true" />
 </head>
 <body>
-
-
-    <header>
-     <nav>
+    <header class="site-header">
+        <nav class="floating-nav">
             <div class="navbarBrand"><p>BudDyMealApp</p></div>
             <div class="user-profile">
+                <a asp-controller="Home"
+                   asp-action="About"
+                   class="btn-about-pill">
+                    About
+                </a>
+
                 @if (User.Identity?.IsAuthenticated == true)
                 {
                     <p>@User.Identity.Name</p>
                     <img src="~/images/defaultAvatar.svg" alt="User Image" />
 
                     <form asp-controller="Account" asp-action="Logout" method="post">
-                        <button type="submit">Logout</button>
+                        <button type="submit" class="nav-logout-btn">Logout</button>
                     </form>
                 }
                 else
                 {
                     <a asp-controller="Account"
-                    asp-action="Login"
-                    class="login-link">
+                       asp-action="Login"
+                       class="login-link">
                         Login
                     </a>
                 }
             </div>
-     </nav>    
+        </nav>
     </header>
 
-        <main role="main" class="pb-3">
-            @RenderBody()
-        </main>
-    
+    <main role="main" class="buddy-main">
+        @RenderBody()
+    </main>
 
-    <footer>
+    <footer class="buddy-footer">
         <div class="container">
             &copy; 2026 - BudDyMealApp - <a asp-area="" asp-controller="Home" asp-action="Privacy">Privacy</a>
         </div>
     </footer>
+
     <script src="~/lib/jquery/dist/jquery.min.js"></script>
     <script src="~/lib/bootstrap/dist/js/bootstrap.bundle.min.js"></script>
     <script src="~/js/site.js" asp-append-version="true"></script>

@@ -12,46 +12,48 @@
        class="btn mb-0 btn-action-radius px-3 btn-maroon">+ Add New Combo</a>
 </div>
 
-<table class="table custom-crud-table">
-    <thead>
-        <tr>
-            <th>Combo Name</th>
-            <th>Details</th>
-            <th>Total</th>
-            <th>Actions</th>
-        </tr>
-    </thead>
-    <tbody>
-        @foreach (var obj in Model)
-        {
-            comboItemsMap.TryGetValue(obj.ComboId, out var items);
+<div class="table-responsive saved-combos-scroll">
+    <table class="table custom-crud-table mb-0">
+        <thead>
             <tr>
-                <td>@obj.ComboName</td>
-                <td>
-                    @if (items != null && items.Any())
-                    {
-                        <ul class="mb-0 ps-3">
-                            @foreach (var foodItem in items)
-                            {
-                                <li>₱@foodItem.Price.ToString("N2") - @foodItem.Name (@foodItem.Category)</li>
-                            }
-                        </ul>
-                    }
-                    else
-                    {
-                        <span class="text-muted">No items</span>
-                    }
-                </td>
-                <td>₱@obj.TotalCost.ToString("N2")</td>
-                <td>
-                    <div class="d-inline-flex gap-2">
-                        <a asp-controller="SavedCombo" asp-action="Edit" asp-route-id="@obj.ComboId"
-                           class="btn-action-radius btn-edit-soft">Edit</a>
-                        <a asp-controller="SavedCombo" asp-action="Delete" asp-route-id="@obj.ComboId"
-                           class="btn-action-radius btn-delete-soft">Delete</a>
-                    </div>
-                </td>
+                <th>Combo Name</th>
+                <th>Details</th>
+                <th>Total</th>
+                <th>Actions</th>
             </tr>
-        }
-    </tbody>
-</table>
+        </thead>
+        <tbody>
+            @foreach (var obj in Model)
+            {
+                comboItemsMap.TryGetValue(obj.ComboId, out var items);
+                <tr>
+                    <td>@obj.ComboName</td>
+                    <td>
+                        @if (items != null && items.Any())
+                        {
+                            <ul class="mb-0 ps-3">
+                                @foreach (var foodItem in items)
+                                {
+                                    <li>₱@foodItem.Price.ToString("N2") - @foodItem.Name (@foodItem.Category)</li>
+                                }
+                            </ul>
+                        }
+                        else
+                        {
+                            <span class="text-muted">No items</span>
+                        }
+                    </td>
+                    <td>₱@obj.TotalCost.ToString("N2")</td>
+                    <td>
+                        <div class="d-inline-flex gap-2">
+                            <a asp-controller="SavedCombo" asp-action="Edit" asp-route-id="@obj.ComboId"
+                               class="btn-action-radius btn-edit-soft">Edit</a>
+                            <a asp-controller="SavedCombo" asp-action="Delete" asp-route-id="@obj.ComboId"
+                               class="btn-action-radius btn-delete-soft">Delete</a>
+                        </div>
+                    </td>
+                </tr>
+            }
+        </tbody>
+    </table>
+</div>

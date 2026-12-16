@@ -1,4 +1,21 @@
-﻿:root {
+﻿html, body {
+    min-height: 100%;
+    height: auto;
+    overflow-y: auto;
+}
+
+.food-item-crud {
+    height: auto;
+    min-height: 100vh;
+    overflow: visible;
+}
+
+.crud-table-box {
+    height: auto;
+    overflow: visible;
+}
+
+:root {
     --maroon-dark: #5A081C;
     --maroon-main: #7B112C;
     --maroon-hover: #630C22;
@@ -40,4 +57,22 @@ input[type="number"] {
     -moz-appearance: textfield;
 }
 
+body:has(.food-item-crud) {
+    overflow-y: auto !important;
+}
 
+body:has(.food-item-crud) main {
+    height: auto !important;
+    overflow: visible !important;
+}
+
+.food-item-crud {
+    height: auto !important;
+    min-height: 0 !important;
+    overflow: visible !important;
+}
+
+.food-item-crud .crud-table-box {
+    overflow-x: auto;
+    overflow-y: visible;
+}

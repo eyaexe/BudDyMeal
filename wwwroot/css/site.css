@@ -781,3 +781,14 @@ body:has(.auth-overlay) {
     background-color: var(--maroon-dark);
     color: #FFFFFF;
 }
+
+.navbarBrand {
+    text-decoration: none;
+    cursor: pointer;
+}
+
+.navbarBrand:hover {
+    text-decoration: none;
+    opacity: 0.90
+}
+

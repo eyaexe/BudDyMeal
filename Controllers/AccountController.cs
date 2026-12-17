@@ -60,6 +60,9 @@ namespace BudDyMeal.Controllers
             var identity = new ClaimsIdentity(claims, CookieAuthenticationDefaults.AuthenticationScheme);
             await HttpContext.SignInAsync(CookieAuthenticationDefaults.AuthenticationScheme, new ClaimsPrincipal(identity));
 
+            Console.WriteLine("LOGIN EMAIL: " + user.Email);
+            Console.WriteLine("LOGIN ROLE: " + user.Role);
+
             // If the user clicked Save before logging in, save that meal automatically now
             if (saveItemId.HasValue && saveItemId.Value > 0)
             {

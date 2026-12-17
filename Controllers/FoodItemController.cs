@@ -3,9 +3,11 @@ using BudDyMeal.Models;
 using Microsoft.AspNetCore.Mvc;
 using Microsoft.AspNetCore.Mvc.Rendering;
 using Microsoft.EntityFrameworkCore;
+using Microsoft.AspNetCore.Authorization;
 
 namespace BudDyMeal.Controllers
 {
+    [Authorize(Roles = "Admin")]
     public class FoodItemController : Controller
     {
         private readonly ApplicationDbContext _context;

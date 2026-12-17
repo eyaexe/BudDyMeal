@@ -793,8 +793,8 @@ body:has(.auth-overlay) {
 }
 
 /* Lock Home view to single viewport so Result & Saved scroll internally */
-html:not(:has(.custom-crud-table)):not(:has(.entity-card)):not(:has(.about-page-wrapper)),
-body:not(:has(.custom-crud-table)):not(:has(.entity-card)):not(:has(.about-page-wrapper)) {
+html:not(:has(.custom-crud-table)):not(:has(.entity-card)):not(:has(.about-page-wrapper)):not(:has(.privacy-page)),
+body:not(:has(.custom-crud-table)):not(:has(.entity-card)):not(:has(.about-page-wrapper)):not(:has(.privacy-page)) {
     height: 100dvh !important;
     max-height: 100dvh !important;
     overflow: hidden !important;
@@ -808,6 +808,26 @@ body:not(:has(.custom-crud-table)):not(:has(.entity-card)):not(:has(.about-page-
     overflow: hidden !important;
     display: flex !important;
     flex-direction: column !important;
+}
+
+body:has(.privacy-page) {
+    height: auto !important;
+    max-height: none !important;
+    overflow-y: auto !important;
+}
+
+body:has(.privacy-page) .buddy-main {
+    flex: 1 0 auto !important;
+    min-height: auto !important;
+    height: auto !important;
+    overflow: visible !important;
+    display: block !important;
+}
+
+.privacy-page {
+    height: auto !important;
+    min-height: 0 !important;
+    overflow: visible !important;
 }
 
 footer {

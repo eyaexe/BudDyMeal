@@ -1,3 +1,4 @@
+
 using System.ComponentModel.DataAnnotations;
 
 namespace BudDyMeal.Models;
@@ -9,11 +10,12 @@ public class SavedCombo
 
     public int UserId { get; set; }
 
-    [Required]
-    [StringLength(100)]
-    public string ComboName { get; set; } = string.Empty; 
+    [Required(ErrorMessage = "Combo name is required.")]
+    [StringLength(100, ErrorMessage = "Combo name cannot exceed 100 characters.")]
+    public string ComboName { get; set; } = string.Empty;
 
-    [Range(0, 100000)]
+    [Range(typeof(decimal), "0.01", "100000",
+        ErrorMessage = "Total cost must be greater than ₱0 and cannot exceed ₱15,000.")]
     public decimal TotalCost { get; set; }
 
     public string SelectedItemId { get; set; } = string.Empty;

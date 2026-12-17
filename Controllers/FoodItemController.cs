@@ -50,13 +50,18 @@ namespace BudDyMeal.Controllers
         // POST: Create
         [HttpPost]
         [ValidateAntiForgeryToken]
-        public IActionResult Create(FoodItem foodItem)
+        public async Task<IActionResult> Create(FoodItem foodItem)
         {
+            if (!await _context.Stalls.AnyAsync(s => s.StallId == foodItem.StallId))
+            {
+                ModelState.AddModelError("StallId", "Please select an existing stall.");
+            }
             if (ModelState.IsValid)
             {
+                
                 foodItem.LastUpdated = DateTime.Now;
                 _context.Add(foodItem);
-                _context.SaveChanges();
+                await _context.SaveChangesAsync();
                 return RedirectToAction(nameof(Index));
             }
 
@@ -76,21 +81,30 @@ namespace BudDyMeal.Controllers
             return View(foodItem);
         }
 
+        
         // POST: Edit
         [HttpPost]
         [ValidateAntiForgeryToken]
-        public IActionResult Edit(int id, FoodItem foodItem)
+        public async Task<IActionResult> Edit(int id, FoodItem foodItem)
         {
-            if (id != foodItem.ItemId) return NotFound();
+            if (id != foodItem.ItemId)
+                return NotFound();
 
             SeedSampleItem();
+
+            if (!await _context.Stalls.AnyAsync(s => s.StallId == foodItem.StallId))
+            {
+                ModelState.AddModelError("StallId", "Please select an existing stall.");
+            }
 
             if (ModelState.IsValid)
             {
                 try
                 {
-                    var existingItem = _context.FoodItems.Find(id);
-                    if (existingItem == null) return NotFound();
+                    var existingItem = await _context.FoodItems.FindAsync(id);
+
+                    if (existingItem == null)
+                        return NotFound();
 
                     existingItem.StallId = foodItem.StallId;
                     existingItem.Name = foodItem.Name;
@@ -100,14 +114,16 @@ namespace BudDyMeal.Controllers
                     existingItem.IsAvailable = foodItem.IsAvailable;
                     existingItem.LastUpdated = DateTime.Now;
 
-                    _context.SaveChanges();
+                    await _context.SaveChangesAsync();
                 }
                 catch (DbUpdateConcurrencyException)
                 {
-                    if (!_context.FoodItems.Any(e => e.ItemId == foodItem.ItemId))
+                    if (!await _context.FoodItems.AnyAsync(e => e.ItemId == foodItem.ItemId))
                         return NotFound();
+
                     throw;
                 }
+
                 return RedirectToAction(nameof(Index));
             }
 
@@ -115,13 +131,19 @@ namespace BudDyMeal.Controllers
             return View(foodItem);
         }
 
+
+
         // GET: Delete
         public IActionResult Delete(int? id)
         {
-            if (id == null) return NotFound();
+            if (id == null)
+                return NotFound();
 
-            var foodItem = GetCurrentItems().FirstOrDefault(m => m.ItemId == id);
-            if (foodItem == null) return NotFound();
+            var foodItem = GetCurrentItems()
+                .FirstOrDefault(m => m.ItemId == id);
+
+            if (foodItem == null)
+                return NotFound();
 
             return View(foodItem);
         }
@@ -129,16 +151,18 @@ namespace BudDyMeal.Controllers
         // POST: Delete
         [HttpPost, ActionName("Delete")]
         [ValidateAntiForgeryToken]
-        public IActionResult DeleteConfirmed(int id)
+        public async Task<IActionResult> DeleteConfirmed(int id)
         {
             SeedSampleItem();
 
-            var foodItem = _context.FoodItems.Find(id);
-            if (foodItem != null)
-            {
-                _context.FoodItems.Remove(foodItem);
-                _context.SaveChanges();
-            }
+            var foodItem = await _context.FoodItems.FindAsync(id);
+
+            if (foodItem == null)
+                return NotFound();
+
+            _context.FoodItems.Remove(foodItem);
+            await _context.SaveChangesAsync();
+
             return RedirectToAction(nameof(Index));
         }
 

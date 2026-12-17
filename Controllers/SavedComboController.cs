@@ -268,6 +268,14 @@ public class SavedComboController : Controller
             .Distinct()
             .ToList();
 
+        if (ids.Count < 2)
+        {
+            ModelState.AddModelError(
+                nameof(combo.SelectedItemId),
+                "A combo must contain at least two food items."
+            );
+        }
+
         var availableItems = GetAvailableFoodItems();
         var matchingItems = availableItems
             .Where(f => ids.Contains(f.ItemId) && f.IsAvailable)
@@ -344,6 +352,14 @@ public class SavedComboController : Controller
             .Distinct()
             .ToList();
 
+        if (ids.Count < 2)
+        {
+            ModelState.AddModelError(
+                nameof(combo.SelectedItemId),
+                "A combo must contain at least two food items."
+            );
+        }
+
         var availableItems = GetAvailableFoodItems();
         var matchingItems = availableItems
             .Where(f => ids.Contains(f.ItemId) && f.IsAvailable)
@@ -357,13 +373,14 @@ public class SavedComboController : Controller
             );
         }
 
-        existingCombo.ComboName = combo.ComboName;
-        existingCombo.SelectedItemId = string.Join(",", matchingItems.Select(f => f.ItemId));
-        existingCombo.TotalCost = matchingItems.Sum(f => f.Price);
-
         if (ModelState.IsValid)
         {
+            existingCombo.ComboName = combo.ComboName;
+            existingCombo.SelectedItemId = string.Join(",", matchingItems.Select(f => f.ItemId));
+            existingCombo.TotalCost = matchingItems.Sum(f => f.Price);
+
             _db.SaveChanges();
+
             return RedirectToAction(nameof(Index));
         }
 

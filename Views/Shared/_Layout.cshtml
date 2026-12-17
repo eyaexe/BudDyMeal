@@ -19,10 +19,19 @@
             </a>
             <div class="user-profile">
                 <a asp-controller="Home"
-                   asp-action="About"
-                   class="btn-about-pill">
+                asp-action="About"
+                class="btn-about-pill">
                     About
                 </a>
+
+                @if (User.IsInRole("Admin"))
+                {
+                    <a asp-controller="FoodItem"
+                    asp-action="Index"
+                    class="btn-about-pill">
+                        Manage Food Items
+                    </a>
+                }
 
                 @if (User.Identity?.IsAuthenticated == true)
                 {

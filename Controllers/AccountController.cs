@@ -102,6 +102,17 @@ namespace BudDyMeal.Controllers
         [ValidateAntiForgeryToken]
         public async Task<IActionResult> Register(string fullName, string email, string password, string confirmPassword, int? saveItemId = null)
         {
+            if (string.IsNullOrWhiteSpace(password) ||
+                password.Length < 8 ||
+                !password.Any(char.IsLower) ||
+                !password.Any(char.IsDigit) ||
+                !password.Any(c => !char.IsLetterOrDigit(c)))
+            {
+                ViewBag.SaveItemId = saveItemId;
+                ViewBag.Error = "Password must be at least 8 characters, containing an alphanumeric character (a-z, 0-9) and a non-alphanumeric character.";
+                return View();
+            }
+
             if (password != confirmPassword)
             {
                 ViewBag.SaveItemId = saveItemId;

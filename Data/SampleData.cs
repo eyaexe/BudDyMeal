@@ -1,3 +1,4 @@
+using Microsoft.AspNetCore.Identity;
 using BudDyMeal.Models;
 
 namespace BudDyMeal.Data;
@@ -487,6 +488,27 @@ public static class SampleData
                 item.Category = "Rice Meal";
             }
 
+            context.SaveChanges();
+        }
+    
+        //premade acc
+        if (!context.Users.Any(u => u.Email == "admin@gmail.com"))
+        {
+            var admin = new User
+            {
+                FullName = "BudDyMeal Administrator",
+                Email = "admin@gmail.com",
+                Role = "Admin"
+            };
+
+            var passwordHasher = new PasswordHasher<User>();
+
+            admin.PasswordHash = passwordHasher.HashPassword(
+                admin,
+                "@dmin123"
+            );
+
+            context.Users.Add(admin);
             context.SaveChanges();
         }
     }

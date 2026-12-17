@@ -77,7 +77,13 @@ namespace BudDyMeal.Controllers
                 }
             }
 
+            if(user.Role == "Admin")
+            {
+                return RedirectToAction("Index", "FoodItem");
+            }
+            
             return RedirectToAction("Index", "Home");
+
         }
 
         // GET: /Account/Register

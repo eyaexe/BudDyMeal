@@ -36,14 +36,12 @@
     font-size: 0.92rem;
 }
 
-
-.user-profile img {
-    width: 28px;
-    height: 28px;
-    border-radius: 50%;
-    border: 1.5px solid var(--blush-border);
-    object-fit: cover;
-}
+    .user-profile img {
+        width: 32px;
+        height: 32px;
+        border-radius: 50%;
+        object-fit: cover;
+    }
 
 
 .login-link,
@@ -84,6 +82,116 @@
     align-items: stretch;
 }
 
+.mapContainer {
+    position: relative;
+    flex: 1 1 auto;
+    height: 100%;
+    min-height: 0;
+    min-width: 0;
+    overflow: hidden;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+}
+
+.mapHeader {
+    width: 100%;
+    text-align: center;
+    flex-shrink: 0;
+    margin-bottom: 0.5rem;
+}
+
+    .mapHeader h3 {
+        margin: 0;
+        color: var(--maroon-dark);
+        font-size: 1.1rem;
+        font-weight: 800;
+    }
+
+.mapCanvas {
+    position: relative;
+    width: min(92%, 720px);
+    max-width: 820px;
+    aspect-ratio: 31336 / 27492;
+    min-height: 0;
+    display: flex;
+    margin:auto;
+    justify-content: center;
+    align-items: center;
+    transform: rotate(-35deg) translateX(50px);
+
+}
+
+    .mapCanvas svg {
+        display: block;
+        width: 100%;
+        height: 100%;
+        overflow: visible;
+    }
+
+        .mapCanvas svg [class^="stall-"] {
+            cursor: pointer;
+            pointer-events: all;
+            transition: fill 0.15s ease, stroke 0.15s ease;
+        }
+
+            .mapCanvas svg [class^="stall-"]:hover,
+            .mapCanvas svg [class^="stall-"].stall-matched {
+                fill: var(--primary-color, #7B112C);
+                stroke: var(--mid-highlight, #D87093);
+                stroke-width: 80px;
+            }
+
+.map-stall-tooltip {
+    position: fixed;
+    pointer-events: none;
+    background-color: var(--primary-dark, #5A081C);
+    color: var(--base-canvas, #FFF9FA);
+    border: 1.5px solid var(--mid-highlight, #D87093);
+    border-radius: 8px;
+    padding: 6px 10px;
+    font-size: 0.85rem;
+    font-weight: 600;
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.25);
+    z-index: 9999;
+    white-space: nowrap;
+    opacity: 0;
+    transform: translate(12px, 12px);
+    transition: opacity 0.12s ease;
+}
+
+    .map-stall-tooltip.visible {
+        opacity: 1;
+    }
+
+    .map-stall-tooltip span {
+        color: var(--soft-border, #F3C6D3);
+        font-weight: 700;
+    }
+
+
+.entranceTag {
+    position: absolute;
+    color: var(--maroon-dark);
+    font-weight: 600;
+    bottom: -5%;
+    left: 45%;
+}
+
+.toMainTag {
+    rotate: 18deg;
+    scale: 0.9;
+    position: absolute;
+    color: var(--maroon-dark);
+    font-weight: 600;
+    left: -14%;
+    top: 27%;
+}
+
+
+
+
+
 
 .leftCard,
 .middleCard {
@@ -113,11 +221,19 @@
 
 .rightUpperCard {
     flex: 1.45;
+    min-height: 0;
+    display: flex;
+    flex-direction: column;
+    overflow: hidden;
 }
 
 
 .rightLowerCard {
     flex: 0.8;
+    min-height: 0;
+    display: flex;
+    flex-direction: column;
+    overflow: hidden;
 }
 
 
@@ -146,23 +262,31 @@
     background: var(--rose-accent);
 }
 
-
-.selector-title {
-    margin-bottom: 0.65rem;
-    flex-shrink: 0;
+.budgetCard {
+    width: 100%;
+    height: auto;
+    max-height: 100%;
+    overflow: hidden;
+    background-color: var(--primary-color);
+    color: var(--base-canvas);
+    border: 1px solid var(--rich-accent);
+    border-radius: 12px;
+    box-shadow: 0 4px 12px rgba(90, 8, 28, 0.14);
+    padding: 0 14px 12px;
+    display: flex;
+    flex-direction: column;
+    justify-content: flex-start;
+    gap: clamp(8px, 1.4vh, 14px);
+    box-sizing: border-box;
 }
 
-
-.selector-title h2,
-.mapHeader h3,
-.rightUpperCard h2,
-.rightLowerCard h2 {
-    color: var(--maroon-dark);
-    font-size: 1.1rem;
-    font-weight: 800;
-    margin-bottom: 0.15rem;
-    flex-shrink: 0;
-}
+    .budgetCard .topDecor {
+        background-color: var(--primary-dark);
+        margin: 0 -14px;
+        width: calc(100% + 28px);
+        border-radius: 12px 12px 0 0;
+        flex-shrink: 0;
+    }
 
 
 .selector-title p {
@@ -263,87 +387,29 @@
     flex-shrink: 0;
 }
 
-.mapHeader {
-    margin-bottom: 0.5rem;
-    flex-shrink: 0;
+
+#confirmBtn,
+#generateCombosBtn {
+    width: 100%;
+    padding: 8px 10px;
+    border-radius: 8px;
+    border: none;
+    font-weight: 700;
+    cursor: pointer;
+    transition: all 0.15s ease;
 }
 
-.mapCanvas {
-    position: relative;
+
+.buddy-dashboard {
+    display: grid;
+    grid-template-columns: 275px minmax(0, 1fr) 330px;
+    gap: 1.15rem;
+    align-items: stretch;
     flex: 1 1 auto;
     min-height: 0;
-    min-width: 0;
-    width: 100%;
     height: 100%;
     overflow: hidden;
-    background-color: transparent;
-    border: none;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    padding: 0.25rem;
 }
-
-.mapCanvas > img,
-.lagoon-map-img {
-    display: block !important;
-    width: 100% !important;
-    height: 100% !important;
-    max-width: 100% !important;
-    max-height: 100% !important;
-    object-fit: contain !important;
-    object-position: center !important;
-    transform: none !important;
-    border-radius: 14px;
-}
-
-#resultList,
-#savedMeals {
-    margin-top: 0.55rem;
-    color: var(--maroon-dark);
-    font-size: 0.88rem;
-}
-
-.buddy-footer {
-    text-align: center;
-    padding: 0.45rem 1.5rem 0.85rem;
-    color: var(--maroon-hover);
-    font-size: 0.82rem;
-    flex-shrink: 0;
-}
-
-.buddy-footer a {
-    color: var(--maroon-main);
-    font-weight: 600;
-}
-
-@media (min-width: 1025px) {
-    html,
-    body {
-        height: 100vh;
-        overflow: hidden;
-    }
-
-    body {
-        display: flex;
-        flex-direction: column;
-    }
-
-
-    .buddy-main {
-        flex: 1 1 auto;
-        min-height: 0;
-        display: flex;
-        flex-direction: column;
-        margin: 0.8rem auto 0;
-    }
-
-
-    .buddy-dashboard {
-        flex: 1 1 auto;
-        min-height: 0;
-        height: 100%;
-    }
 
 
     .leftCard,
@@ -354,13 +420,15 @@
     }
 
 
-    .leftUpperCard,
-    .mapContainer {
-        flex: 1 1 auto;
-        min-height: 0;
-        display: flex;
-        flex-direction: column;
-    }
+.leftUpperCard,
+.mapContainer {
+    display: flex;
+    flex-direction: column;
+    min-height: 0;
+    min-width: 0;
+    height: 100%;
+    overflow: hidden;
+}
 
 
     .rightUpperCard,
@@ -372,15 +440,16 @@
     }
 
 
-    #resultList,
-    #savedMeals {
-        flex: 1 1 auto;
-        min-height: 0;
-        overflow-y: auto;
-        overscroll-behavior: contain;
-        padding-right: 0.35rem;
-    }
+#resultList,
+#savedMeals {
+    flex: 1 1 auto;
+    min-height: 0;
+    overflow-y: auto;
+    overflow-x: hidden;
+    overscroll-behavior: contain;
+    padding-right: 0.35rem;
 }
+
 
 
 @media (max-width: 1024px) {

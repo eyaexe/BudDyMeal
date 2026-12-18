@@ -1,6 +1,264 @@
-﻿@{
+﻿
+@{
     ViewData["Title"] = "Privacy Policy";
 }
-<h1>@ViewData["Title"]</h1>
 
-<p>Use this page to detail your site's privacy policy.</p>
+<div class="privacy-page">
+    <div class="privacy-container">
+
+        <div class="privacy-header">
+            <span class="privacy-label">BUDDY MEAL</span>
+            <h1>Privacy Policy</h1>
+            <p>
+                Your privacy matters to us. Learn how BudDy Meal
+                handles the information you provide while using
+                our application.
+            </p>
+            <span class="privacy-updated">December 2026</span>
+        </div>
+
+        <div class="privacy-content">
+
+            <section class="privacy-section">
+                <h2>01. Introduction</h2>
+                <p>
+                    BudDy Meal is a budget-based meal finder and
+                    matching system designed by 2nd Year BS Computer Science Students 
+                    at PUP-Main Sta. Mesa to help students
+                    discover affordable food options around the
+                    PUP Lagoon. This Privacy Policy explains what
+                    information is collected and how it is used
+                    when accessing our application.
+                </p>
+            </section>
+
+            <section class="privacy-section">
+                <h2>02. Information We Collect</h2>
+                <p>
+                    When creating an account and using BudDy Meal,
+                    the application may collect the following
+                    information:
+                </p>
+                <ul>
+                    <li>Your full name provided during registration.</li>
+                    <li>Your email address used for account identification.</li>
+                    <li>Account credentials used for authentication.</li>
+                    <li>Saved meal combinations and related selections.</li>
+                </ul>
+            </section>
+
+            <section class="privacy-section">
+                <h2>03. How We Use Your Information</h2>
+                <p>
+                    The collected information is used to support
+                    the application's functionality, including:
+                </p>
+                <ul>
+                    <li>Creating and managing user accounts.</li>
+                    <li>Authenticating users during login.</li>
+                    <li>Saving and managing preferred meal combinations.</li>
+                    <li>Providing appropriate access based on user roles.</li>
+                    <li>Maintaining the application's records and features.</li>
+                </ul>
+            </section>
+
+            <section class="privacy-section">
+                <h2>04. Data Storage and Security</h2>
+                <p>
+                    BudDy Meal uses a database to store application
+                    records, including user account information,
+                    food items, and saved meal combinations.
+                    Passwords are stored as hashed values rather
+                    than plain text.
+                </p>
+                <p>
+                    We apply authentication and role-based
+                    authorization to help prevent unauthorized
+                    access to restricted application features.
+                </p>
+            </section>
+
+            <section class="privacy-section">
+                <h2>05. User Accounts and Access</h2>
+                <p>
+                    Users are responsible for providing accurate
+                    information when registering and keeping their
+                    account credentials private.
+                </p>
+                <p>
+                    BudDy Meal distinguishes between student and
+                    administrator accounts. Certain management
+                    features are restricted to authorized
+                    administrators.
+                </p>
+            </section>
+
+            <section class="privacy-section">
+                <h2>06. Data Sharing</h2>
+                <p>
+                    Information provided to BudDy Meal is used
+                    for the application's intended functions.
+                    Users should avoid submitting sensitive
+                    personal information that is not required
+                    by the application.
+                </p>
+            </section>
+
+            <div class="privacy-footer-note">
+                <strong>BudDy Meal</strong>
+                <p>
+                    Making affordable meal discovery easier
+                    for PUP students :)
+                </p>
+            </div>
+
+        </div>
+    </div>
+</div>
+
+<style>
+    .privacy-page {
+        padding: 55px 20px 75px;
+        min-height: 100vh;
+        background: #fff8f8;
+    }
+
+    .privacy-container {
+        max-width: 900px;
+        margin: 0 auto;
+        background: white;
+        border-radius: 18px;
+        overflow: hidden;
+        box-shadow: 0 8px 30px rgba(90, 8, 28, 0.08);
+    }
+
+    .privacy-header {
+        background: #5A081C;
+        color: white;
+        padding: 55px 60px;
+    }
+
+    .privacy-label {
+        display: inline-block;
+        font-size: 12px;
+        letter-spacing: 2px;
+        font-weight: 700;
+        color: #f3c6d0;
+        margin-bottom: 15px;
+    }
+
+    .privacy-header h1 {
+        font-size: 38px;
+        font-weight: 800;
+        margin-bottom: 15px;
+    }
+
+    .privacy-header p {
+        max-width: 600px;
+        line-height: 1.7;
+        color: #f8e9ed;
+        margin-bottom: 20px;
+    }
+
+    .privacy-updated {
+        font-size: 12px;
+        color: #e8c2cc;
+    }
+
+    .privacy-content {
+        padding: 40px 60px;
+    }
+
+    .privacy-section {
+        padding: 25px 0;
+        border-bottom: 1px solid #f0e3e7;
+    }
+
+    .privacy-section h2 {
+        color: #5A081C;
+        font-size: 19px;
+        font-weight: 750;
+        margin-bottom: 15px;
+    }
+
+    .privacy-section p,
+    .privacy-section li {
+        color: #555;
+        font-size: 14px;
+        line-height: 1.9;
+    }
+
+    .privacy-section ul {
+        padding-left: 22px;
+        margin-top: 10px;
+    }
+
+    .privacy-section li {
+        padding-left: 5px;
+        margin-bottom: 5px;
+    }
+
+    .privacy-footer-note {
+        text-align: center;
+        padding: 35px 10px 10px;
+    }
+
+    .privacy-footer-note strong {
+        color: #5A081C;
+        font-size: 17px;
+    }
+
+    .privacy-footer-note p {
+        color: #888;
+        font-size: 13px;
+        margin-top: 8px;
+    }
+
+    @@media (max-width: 600px) {
+        .privacy-header {
+            padding: 35px 25px;
+        }
+
+        .privacy-header h1 {
+            font-size: 30px;
+        }
+
+        .privacy-content {
+            padding: 20px 25px;
+        }
+    }
+
+    html, body {
+        height: auto;
+        min-height: 100%;
+        overflow-y: auto;
+    }
+
+    .buddy-main {
+        height: auto;
+        min-height: 100vh;
+        overflow: visible;
+    }
+
+    .privacy-page {
+        height: auto;
+        min-height: 100vh;
+        overflow: visible;
+    }
+    
+    body:has(.privacy-page) {
+    overflow-y: auto !important;
+    }
+
+    body:has(.privacy-page) .buddy-main {
+        height: auto !important;
+        min-height: 0 !important;
+        overflow: visible !important;
+    }
+
+    .privacy-page {
+        height: auto !important;
+        min-height: 100vh;
+        overflow: visible !important;
+    }
+</style>

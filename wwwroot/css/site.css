@@ -789,8 +789,19 @@ body:has(.auth-overlay) {
 
 .navbarBrand:hover {
     text-decoration: none;
-    opacity: 0.90
+    opacity: 0.90;
 }
+
+.nav-brand-group {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+}
+
+.nav-brand-group .navbarBrand p {
+    margin: 0;
+}
+
 
 /* Lock Home view to single viewport so Result & Saved scroll internally */
 html:not(:has(.custom-crud-table)):not(:has(.entity-card)):not(:has(.about-page-wrapper)),

@@ -1,3 +1,4 @@
+using Microsoft.EntityFrameworkCore;
 using System.Security.Claims;
 using BudDyMeal.Data;
 using BudDyMeal.Models;
@@ -37,10 +38,12 @@ public class SavedComboController : Controller
             .ToList();
     }
 
-    private List<FoodItem> GetAvailableFoodItems()
+    private async Task<List<FoodItem>> GetAvailableFoodItems()
     {
-        return _db.FoodItems.Any()
-            ? _db.FoodItems.OrderBy(f => f.ItemId).ToList()
+        return await _db.FoodItems.AnyAsync()
+            ? await _db.FoodItems
+                .OrderBy(f => f.ItemId)
+                .ToListAsync()
             : SampleData.Items
                 .OrderBy(f => f.ItemId)
                 .Select(item => new FoodItem
@@ -52,23 +55,26 @@ public class SavedComboController : Controller
                     Size = item.Size,
                     Price = item.Price,
                     IsAvailable = item.IsAvailable,
-                    LastUpdated = item.LastUpdated == default ? DateTime.Now : item.LastUpdated
+                    LastUpdated = item.LastUpdated == default
+                        ? DateTime.Now
+                        : item.LastUpdated
                 })
                 .ToList();
     }
 
-    // GET: /SavedCombo/MySavedJson (loads the user's saved meals into #savedMeals on Home/Index)
+    // GET: /SavedCombo/MySavedJson
     [HttpGet]
     [AllowAnonymous]
-    public IActionResult MySavedJson()
+    public async Task<IActionResult> MySavedJson()
     {
         var userId = GetCurrentUserId();
+
         if (userId == null)
         {
             return Json(new { isAuthenticated = false, combos = Array.Empty<object>() });
         }
 
-        var combos = _db.SavedCombos
+        var combos = await _db.SavedCombos
             .Where(c => c.UserId == userId.Value)
             .OrderByDescending(c => c.ComboId)
             .Select(c => new
@@ -78,24 +84,29 @@ public class SavedComboController : Controller
                 totalCost = c.TotalCost,
                 selectedItemId = c.SelectedItemId
             })
-            .ToList();
+            .ToListAsync();
 
         return Json(new { isAuthenticated = true, combos });
     }
-
     
     [HttpPost]
     [AllowAnonymous]
     [ValidateAntiForgeryToken]
-    public IActionResult QuickSave(int itemId)
+    public async Task<IActionResult> QuickSave(int itemId)
     {
         var userId = GetCurrentUserId();
+
         if (userId == null)
         {
-            return Unauthorized(new { redirectUrl = Url.Action("Login", "Account", new { saveItemId = itemId }) });
+            return Unauthorized(new
+            {
+                redirectUrl = Url.Action("Login", "Account", new { saveItemId = itemId })
+            });
         }
 
-        var foodItem = _db.FoodItems.FirstOrDefault(f => f.ItemId == itemId);
+        var foodItem = await _db.FoodItems
+            .FirstOrDefaultAsync(f => f.ItemId == itemId);
+
         if (foodItem == null)
         {
             return NotFound();
@@ -110,16 +121,21 @@ public class SavedComboController : Controller
         };
 
         _db.SavedCombos.Add(combo);
-        _db.SaveChanges();
+        await _db.SaveChangesAsync();
 
-        return Json(new { success = true, comboId = combo.ComboId, comboName = combo.ComboName, totalCost = combo.TotalCost });
+        return Json(new
+        {
+            success = true,
+            comboId = combo.ComboId,
+            comboName = combo.ComboName,
+            totalCost = combo.TotalCost
+        });
     }
-
     // POST: Save an entire generated combo
     [HttpPost]
     [AllowAnonymous]
     [ValidateAntiForgeryToken]
-    public IActionResult SaveGeneratedCombo(
+    public async Task<IActionResult> SaveGeneratedCombo(
         [FromForm] string? comboName,
         [FromForm] List<int>? itemIds)
     {
@@ -149,9 +165,9 @@ public class SavedComboController : Controller
         }
 
         // Retrieve valid and available food items
-        var matchingItems = _db.FoodItems
+        var matchingItems = await _db.FoodItems
             .Where(f => ids.Contains(f.ItemId) && f.IsAvailable)
-            .ToList();
+            .ToListAsync();
 
         if (matchingItems.Count != ids.Count)
         {
@@ -168,10 +184,10 @@ public class SavedComboController : Controller
             .Distinct()
             .ToList();
 
-        var openStallIds = _db.Stalls
+        var openStallIds = await _db.Stalls
             .Where(s => s.IsOpen)
             .Select(s => s.StallId)
-            .ToList();
+            .ToListAsync();
 
         if (selectedStallIds.Any(id => !openStallIds.Contains(id)))
         {
@@ -209,7 +225,7 @@ public class SavedComboController : Controller
         };
 
         _db.SavedCombos.Add(combo);
-        _db.SaveChanges();
+        await _db.SaveChangesAsync();
 
         return Json(new
         {
@@ -219,16 +235,15 @@ public class SavedComboController : Controller
             totalCost = combo.TotalCost
         });
     }
-
     // GET: READ ALL
-    public IActionResult Index()
+    public async Task<IActionResult> Index()
     {
         var userId = GetCurrentUserId();
 
-        var objSavedComboList = _db.SavedCombos
+        var objSavedComboList = await _db.SavedCombos
             .Where(c => c.UserId == userId)
-            .ToList();
-        var allFoodItems = GetAvailableFoodItems();
+            .ToListAsync();
+        var allFoodItems = await GetAvailableFoodItems();
 
         var comboItemsMap = new Dictionary<int, List<FoodItem>>();
         foreach (var combo in objSavedComboList)
@@ -245,16 +260,16 @@ public class SavedComboController : Controller
 
     // GET: Create
     [HttpGet]
-    public IActionResult Create()
+    public async Task<IActionResult> Create()
     {
-        ViewBag.FoodItems = GetAvailableFoodItems();
+        ViewBag.FoodItems = await GetAvailableFoodItems();
         return View(new SavedCombo());
     }
 
     // POST: Create
     [HttpPost]
     [ValidateAntiForgeryToken]
-    public IActionResult Create(SavedCombo combo, List<int>? selectedItemIds)
+    public async Task<IActionResult> Create(SavedCombo combo, List<int>? selectedItemIds)
     {
         var userId = GetCurrentUserId();
         if (userId == null)
@@ -276,7 +291,7 @@ public class SavedComboController : Controller
             );
         }
 
-        var availableItems = GetAvailableFoodItems();
+        var availableItems = await GetAvailableFoodItems();
         var matchingItems = availableItems
             .Where(f => ids.Contains(f.ItemId) && f.IsAvailable)
             .ToList();
@@ -295,7 +310,7 @@ public class SavedComboController : Controller
         if (ModelState.IsValid)
         {
             _db.SavedCombos.Add(combo);
-            _db.SaveChanges();
+            await _db.SaveChangesAsync();
             return RedirectToAction(nameof(Index));
         }
 
@@ -305,7 +320,7 @@ public class SavedComboController : Controller
 
     // GET: Edit
     [HttpGet]
-    public IActionResult Edit(int? id)
+    public async Task<IActionResult> Edit(int? id)
     {
         if (id == null)
         {
@@ -314,15 +329,15 @@ public class SavedComboController : Controller
 
         var userId = GetCurrentUserId();
 
-        var combo = _db.SavedCombos.FirstOrDefault(c =>
-            c.ComboId == id && c.UserId == userId);
+        var combo = await _db.SavedCombos.FirstOrDefaultAsync(c =>
+        c.ComboId == id && c.UserId == userId);
 
         if (combo == null)
         {
             return NotFound();
         }
 
-        ViewBag.FoodItems = GetAvailableFoodItems();
+        ViewBag.FoodItems = await GetAvailableFoodItems();
         ViewBag.SelectedIds = ParseItemIds(combo.SelectedItemId);
         return View(combo);
     }
@@ -330,7 +345,7 @@ public class SavedComboController : Controller
     // POST: Edit
     [HttpPost]
     [ValidateAntiForgeryToken]
-    public IActionResult Edit(int id, SavedCombo combo, List<int>? selectedItemIds)
+    public async Task<IActionResult> Edit(int id, SavedCombo combo, List<int>? selectedItemIds)
     {
         if (id != combo.ComboId)
         {
@@ -339,8 +354,8 @@ public class SavedComboController : Controller
 
         var userId = GetCurrentUserId();
 
-        var existingCombo = _db.SavedCombos.FirstOrDefault(c =>
-            c.ComboId == id && c.UserId == userId);
+        var existingCombo = await _db.SavedCombos.FirstOrDefaultAsync(c =>
+        c.ComboId == id && c.UserId == userId);
 
         if (existingCombo == null)
         {
@@ -360,7 +375,7 @@ public class SavedComboController : Controller
             );
         }
 
-        var availableItems = GetAvailableFoodItems();
+        var availableItems = await GetAvailableFoodItems();
         var matchingItems = availableItems
             .Where(f => ids.Contains(f.ItemId) && f.IsAvailable)
             .ToList();
@@ -379,7 +394,7 @@ public class SavedComboController : Controller
             existingCombo.SelectedItemId = string.Join(",", matchingItems.Select(f => f.ItemId));
             existingCombo.TotalCost = matchingItems.Sum(f => f.Price);
 
-            _db.SaveChanges();
+            await _db.SaveChangesAsync();
 
             return RedirectToAction(nameof(Index));
         }
@@ -391,7 +406,7 @@ public class SavedComboController : Controller
 
     // GET: Delete
     [HttpGet]
-    public IActionResult Delete(int? id)
+    public async Task<IActionResult> Delete(int? id)
     {
         if (id == null)
         {
@@ -400,7 +415,7 @@ public class SavedComboController : Controller
 
         var userId = GetCurrentUserId();
 
-        var combo = _db.SavedCombos.FirstOrDefault(c =>
+        var combo = await _db.SavedCombos.FirstOrDefaultAsync(c =>
             c.ComboId == id && c.UserId == userId);
 
         if (combo == null)
@@ -414,17 +429,17 @@ public class SavedComboController : Controller
     // POST: Delete
     [HttpPost, ActionName("Delete")]
     [ValidateAntiForgeryToken]
-    public IActionResult DeleteConfirmed(int id)
+    public async Task<IActionResult> DeleteConfirmed(int id)
     {
         var userId = GetCurrentUserId();
 
-        var combo = _db.SavedCombos.FirstOrDefault(c =>
+        var combo = await _db.SavedCombos.FirstOrDefaultAsync(c =>
             c.ComboId == id && c.UserId == userId);
 
         if (combo != null)
         {
             _db.SavedCombos.Remove(combo);
-            _db.SaveChanges();
+            await _db.SaveChangesAsync();
         }
 
         return RedirectToAction(nameof(Index));

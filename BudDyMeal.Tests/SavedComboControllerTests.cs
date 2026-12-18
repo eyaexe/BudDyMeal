@@ -71,7 +71,7 @@ public class SavedComboControllerTests
         var controller = CreateController(context, 1);
 
         // Act
-        var result = controller.Index();
+        var result = await controller.Index();
 
         // Assert
         Assert.That(result, Is.InstanceOf<ViewResult>());
@@ -98,7 +98,7 @@ public class SavedComboControllerTests
         var controller = CreateController(context, 1);
 
         // Act
-        var result = controller.Edit(combo.ComboId);
+        var result = await controller.Edit(combo.ComboId);
 
         // Assert
         Assert.That(result, Is.InstanceOf<ViewResult>());
@@ -117,7 +117,7 @@ public class SavedComboControllerTests
         var controller = CreateController(context, 1);
 
         // Act
-        var result = controller.Edit(combo.ComboId);
+        var result = await controller.Edit(combo.ComboId);
 
         // Assert
         Assert.That(result, Is.InstanceOf<NotFoundResult>());
@@ -136,7 +136,7 @@ public class SavedComboControllerTests
         var controller = CreateController(context, 1);
 
         // Act
-        var result = controller.Delete(combo.ComboId);
+        var result = await controller.Delete(combo.ComboId);
 
         // Assert
         Assert.That(result, Is.InstanceOf<NotFoundResult>());
@@ -175,7 +175,7 @@ public class SavedComboControllerTests
             ComboName = "Lunch Combo"
         };
 
-        var result = controller.Create(combo, new List<int>
+        var result = await controller.Create(combo, new List<int>
         {
             item1.ItemId,
             item2.ItemId
@@ -215,7 +215,7 @@ public class SavedComboControllerTests
             ComboName = "Incomplete Combo"
         };
 
-        var result = controller.Create(combo, new List<int>
+        var result = await controller.Create(combo, new List<int>
         {
             item.ItemId
         });
@@ -258,7 +258,7 @@ public class SavedComboControllerTests
             ComboName = "Test Combo"
         };
 
-        var result = controller.Create(combo, new List<int>
+        var result = await controller.Create(combo, new List<int>
         {
             item1.ItemId,
             item2.ItemId
@@ -300,7 +300,7 @@ public class SavedComboControllerTests
             ComboName = "Updated Lunch"
         };
 
-        var result = controller.Edit(
+        var result = await controller.Edit(
             combo.ComboId,
             updatedCombo,
             new List<int> { item1.ItemId, item2.ItemId }
@@ -339,7 +339,7 @@ public class SavedComboControllerTests
             ComboName = "Updated Combo"
         };
 
-        var result = controller.Edit(
+        var result = await controller.Edit(
             combo.ComboId,
             updatedCombo,
             new List<int> { item.ItemId }
@@ -381,7 +381,7 @@ public class SavedComboControllerTests
             ComboName = "Updated Combo"
         };
 
-        var result = controller.Edit(
+        var result = await controller.Edit(
             combo.ComboId,
             updatedCombo,
             new List<int> { item1.ItemId, item2.ItemId }
@@ -409,7 +409,7 @@ public class SavedComboControllerTests
             ComboName = "Changed Name"
         };
 
-        var result = controller.Edit(
+        var result = await controller.Edit(
             combo.ComboId,
             updatedCombo,
             new List<int> { 1, 2 }
@@ -430,7 +430,7 @@ public class SavedComboControllerTests
 
         var controller = CreateController(context, 1);
 
-        var result = controller.DeleteConfirmed(combo.ComboId);
+        var result = await controller.DeleteConfirmed(combo.ComboId);
 
         Assert.That(result, Is.InstanceOf<RedirectToActionResult>());
         Assert.That(context.SavedCombos.Count(), Is.EqualTo(0));
@@ -447,7 +447,7 @@ public class SavedComboControllerTests
 
         var controller = CreateController(context, 1);
 
-        var result = controller.DeleteConfirmed(999);
+        var result = await controller.DeleteConfirmed(999);
 
         Assert.That(result, Is.InstanceOf<RedirectToActionResult>());
         Assert.That(context.SavedCombos.Count(), Is.EqualTo(1));
@@ -464,7 +464,7 @@ public class SavedComboControllerTests
 
         var controller = CreateController(context, 1);
 
-        var result = controller.DeleteConfirmed(combo.ComboId);
+        var result = await controller.DeleteConfirmed(combo.ComboId);
 
         Assert.That(result, Is.InstanceOf<RedirectToActionResult>());
         Assert.That(context.SavedCombos.Count(), Is.EqualTo(1));
@@ -490,7 +490,7 @@ public class SavedComboControllerTests
 
         var controller = CreateController(context, 1);
 
-        var result = controller.QuickSave(item.ItemId);
+        var result = await controller.QuickSave(item.ItemId);
 
         Assert.That(result, Is.InstanceOf<JsonResult>());
         Assert.That(context.SavedCombos.Count(), Is.EqualTo(1));
@@ -504,13 +504,13 @@ public class SavedComboControllerTests
     }
 
     [Test]
-    public void QuickSave_WithInvalidItemId_ShouldReturnNotFound()
+    public async Task QuickSave_WithInvalidItemId_ShouldReturnNotFound()
     {
         using var context = CreateDatabase();
 
         var controller = CreateController(context, 1);
 
-        var result = controller.QuickSave(999);
+        var result = await controller.QuickSave(999);
 
         Assert.That(result, Is.InstanceOf<NotFoundResult>());
         Assert.That(context.SavedCombos.Count(), Is.EqualTo(0));
@@ -546,7 +546,7 @@ public class SavedComboControllerTests
 
         var controller = CreateController(context, 1);
 
-        var result = controller.SaveGeneratedCombo(
+        var result = await controller.SaveGeneratedCombo(
             "Lunch Combo",
             new List<int> { item1.ItemId, item2.ItemId }
         );
@@ -580,7 +580,7 @@ public class SavedComboControllerTests
 
         var controller = CreateController(context, 1);
 
-        var result = controller.SaveGeneratedCombo(
+        var result = await controller.SaveGeneratedCombo(
             "Incomplete Combo",
             new List<int> { item.ItemId }
         );
@@ -619,7 +619,7 @@ public class SavedComboControllerTests
 
         var controller = CreateController(context, 1);
 
-        var result = controller.SaveGeneratedCombo(
+        var result = await controller.SaveGeneratedCombo(
             "Test Combo",
             new List<int> { item1.ItemId, item2.ItemId }
         );
@@ -658,7 +658,7 @@ public class SavedComboControllerTests
 
         var controller = CreateController(context, 1);
 
-        var result = controller.SaveGeneratedCombo(
+        var result = await controller.SaveGeneratedCombo(
             "Test Combo",
             new List<int> { item1.ItemId, item2.ItemId }
         );
@@ -699,7 +699,7 @@ public class SavedComboControllerTests
 
         var longName = new string('A', 101);
 
-        var result = controller.SaveGeneratedCombo(
+        var result = await controller.SaveGeneratedCombo(
             longName,
             new List<int> { item1.ItemId, item2.ItemId }
         );
@@ -722,11 +722,11 @@ public class SavedComboControllerTests
 
         var controller = CreateController(context, 1);
 
-        var result = controller.MySavedJson();
+        var result = await controller.MySavedJson();
 
         Assert.That(result, Is.InstanceOf<JsonResult>());
 
-        var jsonResult = (JsonResult)result;
+        var jsonResult = (JsonResult)await controller.MySavedJson();
         var json = System.Text.Json.JsonSerializer.Serialize(jsonResult.Value);
 
         Assert.That(json, Does.Contain("My Combo"));
@@ -758,17 +758,17 @@ public class SavedComboControllerTests
 
 
     [Test]
-    public void MySavedJson_WhenUnauthenticated_ShouldReturnEmptyCombos()
+    public async Task MySavedJson_WhenUnauthenticated_ShouldReturnEmptyCombos()
     {
         using var context = CreateDatabase();
 
         var controller = CreateUnauthenticatedController(context);
 
-        var result = controller.MySavedJson();
+        var result = await controller.MySavedJson();
 
         Assert.That(result, Is.InstanceOf<JsonResult>());
 
-        var jsonResult = (JsonResult)result;
+        var jsonResult = (JsonResult)await controller.MySavedJson();
         var json = System.Text.Json.JsonSerializer.Serialize(jsonResult.Value);
 
         Assert.That(json, Does.Contain("\"isAuthenticated\":false"));
@@ -776,13 +776,13 @@ public class SavedComboControllerTests
     }
 
     [Test]
-    public void SaveGeneratedCombo_WhenUnauthenticated_ShouldReturnUnauthorized()
+    public async Task SaveGeneratedCombo_WhenUnauthenticated_ShouldReturnUnauthorized()
     {
         using var context = CreateDatabase();
 
         var controller = CreateUnauthenticatedController(context);
 
-        var result = controller.SaveGeneratedCombo(
+        var result = await controller.SaveGeneratedCombo(
             "Test Combo",
             new List<int> { 1, 2 }
         );
@@ -792,7 +792,7 @@ public class SavedComboControllerTests
     }
 
     [Test]
-    public void Create_WhenUnauthenticated_ShouldReturnUnauthorized()
+    public async Task Create_WhenUnauthenticated_ShouldReturnUnauthorized()
     {
         using var context = CreateDatabase();
 
@@ -803,7 +803,7 @@ public class SavedComboControllerTests
             ComboName = "Test Combo"
         };
 
-        var result = controller.Create(combo, new List<int> { 1, 2 });
+        var result = await controller.Create(combo, new List<int> { 1, 2 });
 
         Assert.That(result, Is.InstanceOf<UnauthorizedResult>());
         Assert.That(context.SavedCombos.Count(), Is.EqualTo(0));
@@ -826,7 +826,7 @@ public class SavedComboControllerTests
             ComboName = "Changed Combo"
         };
 
-        var result = controller.Edit(
+        var result = await controller.Edit(
             combo.ComboId,
             updatedCombo,
             new List<int> { 1, 2 }
@@ -838,17 +838,17 @@ public class SavedComboControllerTests
 
 
     [Test]
-    public void QuickSave_WhenUnauthenticated_ShouldReturnUnauthorized()
+    public async Task QuickSave_WhenUnauthenticated_ShouldReturnUnauthorized()
     {
         using var context = CreateDatabase();
 
         var controller = CreateUnauthenticatedController(context);
 
-        var result = controller.QuickSave(1);
+        var result = await controller.QuickSave(1);
 
         Assert.That(result, Is.InstanceOf<UnauthorizedObjectResult>());
 
-        var unauthorized = (UnauthorizedObjectResult)result;
+        var unauthorized = (UnauthorizedObjectResult)await controller.QuickSave(1);
         var json = System.Text.Json.JsonSerializer.Serialize(unauthorized.Value);
 
         Assert.That(json, Does.Contain("redirectUrl"));
@@ -892,7 +892,7 @@ public class SavedComboControllerTests
             nameof(SavedCombo.ComboName),
             "Combo name is required."
         );
-        var result = controller.Create(
+        var result = await controller.Create(
             combo,
             new List<int> { item1.ItemId, item2.ItemId }
         );

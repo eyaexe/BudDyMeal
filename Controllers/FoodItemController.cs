@@ -1,3 +1,4 @@
+
 using BudDyMeal.Data;
 using BudDyMeal.Models;
 using Microsoft.AspNetCore.Mvc;
@@ -18,9 +19,9 @@ namespace BudDyMeal.Controllers
         }
 
         // GET: READ ALL
-        public IActionResult Index()
+        public async Task<IActionResult> Index()
         {
-            var items = GetCurrentItems()
+            var items = (await GetCurrentItems())
                 .OrderBy(f => f.StallId)
                 .ThenBy(f => f.ItemId)
                 .ThenBy(f => f.Category)
@@ -30,11 +31,13 @@ namespace BudDyMeal.Controllers
         }
 
         // GET: Details
-        public IActionResult Details(int? id)
+        public async Task<IActionResult> Details(int? id)
         {
             if (id == null) return NotFound();
 
-            var foodItem = GetCurrentItems().FirstOrDefault(m => m.ItemId == id);
+            var foodItem = (await GetCurrentItems())
+                .FirstOrDefault(m => m.ItemId == id);
+
             if (foodItem == null) return NotFound();
 
             return View(foodItem);
@@ -56,12 +59,14 @@ namespace BudDyMeal.Controllers
             {
                 ModelState.AddModelError("StallId", "Please select an existing stall.");
             }
+
             if (ModelState.IsValid)
             {
-                
                 foodItem.LastUpdated = DateTime.Now;
+
                 _context.Add(foodItem);
                 await _context.SaveChangesAsync();
+
                 return RedirectToAction(nameof(Index));
             }
 
@@ -70,18 +75,19 @@ namespace BudDyMeal.Controllers
         }
 
         // GET: Edit
-        public IActionResult Edit(int? id)
+        public async Task<IActionResult> Edit(int? id)
         {
             if (id == null) return NotFound();
 
-            var foodItem = GetCurrentItems().FirstOrDefault(f => f.ItemId == id);
+            var foodItem = (await GetCurrentItems())
+                .FirstOrDefault(f => f.ItemId == id);
+
             if (foodItem == null) return NotFound();
 
             PopulateStalls(foodItem.StallId);
             return View(foodItem);
         }
 
-        
         // POST: Edit
         [HttpPost]
         [ValidateAntiForgeryToken]
@@ -90,7 +96,7 @@ namespace BudDyMeal.Controllers
             if (id != foodItem.ItemId)
                 return NotFound();
 
-            SeedSampleItem();
+            await SeedSampleItemAsync();
 
             if (!await _context.Stalls.AnyAsync(s => s.StallId == foodItem.StallId))
             {
@@ -131,15 +137,13 @@ namespace BudDyMeal.Controllers
             return View(foodItem);
         }
 
-
-
         // GET: Delete
-        public IActionResult Delete(int? id)
+        public async Task<IActionResult> Delete(int? id)
         {
             if (id == null)
                 return NotFound();
 
-            var foodItem = GetCurrentItems()
+            var foodItem = (await GetCurrentItems())
                 .FirstOrDefault(m => m.ItemId == id);
 
             if (foodItem == null)
@@ -153,7 +157,7 @@ namespace BudDyMeal.Controllers
         [ValidateAntiForgeryToken]
         public async Task<IActionResult> DeleteConfirmed(int id)
         {
-            SeedSampleItem();
+            await SeedSampleItemAsync();
 
             var foodItem = await _context.FoodItems.FindAsync(id);
 
@@ -166,25 +170,33 @@ namespace BudDyMeal.Controllers
             return RedirectToAction(nameof(Index));
         }
 
-        private List<FoodItem> GetCurrentItems()
+        // Get current food items
+        private async Task<List<FoodItem>> GetCurrentItems()
         {
-            return _context.FoodItems.Any()
-                ? _context.FoodItems.ToList()
+            return await _context.FoodItems.AnyAsync()
+                ? await _context.FoodItems
+                    .OrderBy(f => f.StallId)
+                    .ThenBy(f => f.ItemId)
+                    .ThenBy(f => f.Category)
+                    .ToListAsync()
                 : SampleData.Items.Select(SampleItem).ToList();
         }
 
-        private void SeedSampleItem()
+        // Seed sample food items if database is empty
+        private async Task SeedSampleItemAsync()
         {
-            if (!_context.FoodItems.Any())
+            if (!await _context.FoodItems.AnyAsync())
             {
                 foreach (var sample in SampleData.Items)
                 {
                     _context.FoodItems.Add(SampleItem(sample));
                 }
-                _context.SaveChanges();
+
+                await _context.SaveChangesAsync();
             }
         }
 
+        // Copy sample food item
         private static FoodItem SampleItem(FoodItem item)
         {
             return new FoodItem
@@ -196,10 +208,13 @@ namespace BudDyMeal.Controllers
                 Size = item.Size,
                 Price = item.Price,
                 IsAvailable = item.IsAvailable,
-                LastUpdated = item.LastUpdated == default ? DateTime.Now : item.LastUpdated
+                LastUpdated = item.LastUpdated == default
+                    ? DateTime.Now
+                    : item.LastUpdated
             };
         }
 
+        // Populate stall dropdown
         private void PopulateStalls(int? selectedStallId = null)
         {
             var stallOptions = SampleData.Stalls
@@ -212,7 +227,12 @@ namespace BudDyMeal.Controllers
                 })
                 .ToList();
 
-            ViewBag.StallList = new SelectList(stallOptions, "StallId", "DisplayText", selectedStallId);
+            ViewBag.StallList = new SelectList(
+                stallOptions,
+                "StallId",
+                "DisplayText",
+                selectedStallId
+            );
         }
     }
 }

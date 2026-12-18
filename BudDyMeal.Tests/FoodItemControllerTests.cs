@@ -56,7 +56,7 @@ public class FoodItemControllerTests
         var controller = CreateController(context);
 
         // Act
-        var result = controller.Index();
+        var result = await controller.Index();
 
         // Assert
         Assert.That(result, Is.InstanceOf<ViewResult>());
@@ -89,7 +89,7 @@ public class FoodItemControllerTests
         var controller = CreateController(context);
 
         // Act
-        var result = controller.Details(item.ItemId);
+        var result = await controller.Details(item.ItemId);
 
         // Assert
         Assert.That(result, Is.InstanceOf<ViewResult>());
@@ -103,28 +103,28 @@ public class FoodItemControllerTests
     }
 
     [Test]
-    public void Details_WhenIdIsNull_ShouldReturnNotFound()
+    public async Task Details_WhenIdIsNull_ShouldReturnNotFound()
     {
         // Arrange
         using var context = CreateDatabase();
         var controller = CreateController(context);
 
         // Act
-        var result = controller.Details(null);
+        var result = await controller.Details(null);
 
         // Assert
         Assert.That(result, Is.InstanceOf<NotFoundResult>());
     }
 
     [Test]
-    public void Details_WhenItemDoesNotExist_ShouldReturnNotFound()
+    public async Task Details_WhenItemDoesNotExist_ShouldReturnNotFound()
     {
         // Arrange
         using var context = CreateDatabase();
         var controller = CreateController(context);
 
         // Act
-        var result = controller.Details(999);
+        var result = await controller.Details(999);
 
         // Assert
         Assert.That(result, Is.InstanceOf<NotFoundResult>());

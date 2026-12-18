@@ -110,7 +110,6 @@ public class HomeController : Controller
     }
 
     [HttpGet]
-    [HttpGet]
     public async Task<IActionResult> GenerateCombos(
         decimal budget = 200,
         string? categories = null,

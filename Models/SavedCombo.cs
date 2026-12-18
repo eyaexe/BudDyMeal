@@ -14,7 +14,7 @@ public class SavedCombo
     [StringLength(100, ErrorMessage = "Combo name cannot exceed 100 characters.")]
     public string ComboName { get; set; } = string.Empty;
 
-    [Range(typeof(decimal), "0.01", "100000",
+    [Range(typeof(decimal), "0.01", "15000",
         ErrorMessage = "Total cost must be greater than ₱0 and cannot exceed ₱15,000.")]
     public decimal TotalCost { get; set; }
 

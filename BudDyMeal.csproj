@@ -19,5 +19,13 @@
       <PrivateAssets>all</PrivateAssets>
     </PackageReference>
   </ItemGroup>
-
+  <ItemGroup>
+      <Compile Remove="BudDyMeal.Tests/**/*.cs" />
+      <Content Remove="BudDyMeal.Tests/**" />
+      <None Remove="BudDyMeal.Tests/**" />
+  </ItemGroup>
+  
+    <ItemGroup>
+    <Compile Remove="BudDyMeal.Tests/**/*.cs" />
+  </ItemGroup>
 </Project>

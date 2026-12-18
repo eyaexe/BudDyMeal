@@ -307,8 +307,10 @@ public class SavedComboController : Controller
         combo.SelectedItemId = string.Join(",", matchingItems.Select(f => f.ItemId));
         combo.TotalCost = matchingItems.Sum(f => f.Price);
 
+        ModelState.Remove(nameof(combo.TotalCost));
+
         if (ModelState.IsValid)
-        {
+         {
             _db.SavedCombos.Add(combo);
             await _db.SaveChangesAsync();
             return RedirectToAction(nameof(Index));
@@ -388,11 +390,18 @@ public class SavedComboController : Controller
             );
         }
 
+        var calculatedTotal = matchingItems.Sum(f => f.Price);
+
+        combo.TotalCost = calculatedTotal;
+
+        // TotalCost is calculated by the server, not submitted by the form.
+        ModelState.Remove(nameof(combo.TotalCost));
+
         if (ModelState.IsValid)
         {
             existingCombo.ComboName = combo.ComboName;
             existingCombo.SelectedItemId = string.Join(",", matchingItems.Select(f => f.ItemId));
-            existingCombo.TotalCost = matchingItems.Sum(f => f.Price);
+            existingCombo.TotalCost = calculatedTotal;
 
             await _db.SaveChangesAsync();
 

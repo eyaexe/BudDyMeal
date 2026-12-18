@@ -1,4 +1,3 @@
-
 :root {
     --maroon-dark: #5A081C;
     --maroon-main: #7B112C;
@@ -211,7 +210,7 @@
 .entity-card-body .form-label,
 .entity-card-body > div > label:first-child {
     display: block !important;
-    font-weight: 600 !important;
+    font-weight: 700 !important;
     margin-bottom: 0.45rem !important;
 }
 
@@ -253,12 +252,32 @@
     border-radius: 10px !important;
     padding: 0.65rem 0.9rem !important;
     background-color: #ffffff !important;
+    color: var(--maroon-dark) !important;
     box-shadow: none !important;
 }
 
-.entity-card-body .rounded-input[readonly] {
-    background-color: #ffffff !important;
+.entity-card-body select option {
+    color: var(--maroon-dark);
+    background-color: #ffffff;
 }
+
+.entity-card-body .rounded-input[readonly] {
+    background-color: #E9ECEF !important;
+    color: #6C757D !important;
+    font-weight: bold;
+    border-color: var(--blush-border) !important;
+    cursor: not-allowed !important;
+}
+
+.entity-card-body .readonly-id-lock {
+    background-color: #E9ECEF !important;
+    color: var(--maroon-hover) !important;
+    border-color: var(--blush-border) !important;
+    pointer-events: none !important;
+    user-select: none !important;
+    cursor: default !important;
+}
+
 
 .action-buttons {
     display: flex !important;
@@ -802,7 +821,6 @@ body:has(.auth-overlay) {
     margin: 0;
 }
 
-
 /* Lock Home view to single viewport so Result & Saved scroll internally */
 html:not(:has(.custom-crud-table)):not(:has(.entity-card)):not(:has(.about-page-wrapper)):not(:has(.privacy-page)),
 body:not(:has(.custom-crud-table)):not(:has(.entity-card)):not(:has(.about-page-wrapper)):not(:has(.privacy-page)) {
@@ -843,12 +861,12 @@ body:has(.privacy-page) .buddy-main {
 
 footer {
     display: flex;
-    align-items: center ;
-    justify-content: center ;
-    text-align: center ;
-    width: 100% ;
-    height: 45px ;
-    flex-shrink: 0 ;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+    width: 100%;
+    height: 45px;
+    flex-shrink: 0;
     margin-top: auto;
     color: var(--maroon-dark);
 }

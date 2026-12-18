@@ -1,8 +1,8 @@
 using System.Security.Claims;
 using BudDyMeal.Data;
 using BudDyMeal.Models;
-using Microsoft.AspNetCore.Mvc;
 using Microsoft.AspNetCore.Authorization;
+using Microsoft.AspNetCore.Mvc;
 
 namespace BudDyMeal.Controllers;
 
@@ -83,7 +83,6 @@ public class SavedComboController : Controller
         return Json(new { isAuthenticated = true, combos });
     }
 
-    
     [HttpPost]
     [AllowAnonymous]
     [ValidateAntiForgeryToken]
@@ -203,8 +202,7 @@ public class SavedComboController : Controller
         {
             UserId = userId.Value,
             ComboName = finalComboName,
-            SelectedItemId = string.Join(",",
-                matchingItems.Select(f => f.ItemId)),
+            SelectedItemId = string.Join(",", matchingItems.Select(f => f.ItemId)),
             TotalCost = totalCost
         };
 
@@ -225,9 +223,13 @@ public class SavedComboController : Controller
     {
         var userId = GetCurrentUserId();
 
-        var objSavedComboList = _db.SavedCombos
-            .Where(c => c.UserId == userId)
-            .ToList();
+        var objSavedComboList = userId == null
+            ? new List<SavedCombo>()
+            : _db.SavedCombos
+                .Where(c => c.UserId == userId.Value)
+                .OrderByDescending(c => c.ComboId)
+                .ToList();
+
         var allFoodItems = GetAvailableFoodItems();
 
         var comboItemsMap = new Dictionary<int, List<FoodItem>>();
@@ -261,7 +263,9 @@ public class SavedComboController : Controller
         {
             return Unauthorized();
         }
+
         combo.UserId = userId.Value;
+        combo.ComboName = (combo.ComboName ?? string.Empty).Trim();
 
         var ids = (selectedItemIds ?? new List<int>())
             .Where(id => id > 0)
@@ -292,6 +296,26 @@ public class SavedComboController : Controller
         combo.SelectedItemId = string.Join(",", matchingItems.Select(f => f.ItemId));
         combo.TotalCost = matchingItems.Sum(f => f.Price);
 
+        // Clear binding errors on server-computed fields before checking ModelState
+        ModelState.Remove(nameof(SavedCombo.UserId));
+        ModelState.Remove(nameof(SavedCombo.SelectedItemId));
+        ModelState.Remove(nameof(SavedCombo.TotalCost));
+
+        if (ids.Count < 2)
+        {
+            ModelState.AddModelError(
+                nameof(combo.SelectedItemId),
+                "A combo must contain at least two food items."
+            );
+        }
+        else if (matchingItems.Count != ids.Count)
+        {
+            ModelState.AddModelError(
+                nameof(combo.SelectedItemId),
+                "One or more selected food items are invalid or unavailable."
+            );
+        }
+
         if (ModelState.IsValid)
         {
             _db.SavedCombos.Add(combo);
@@ -300,6 +324,7 @@ public class SavedComboController : Controller
         }
 
         ViewBag.FoodItems = availableItems;
+        ViewBag.SelectedIds = ids;
         return View(combo);
     }
 
@@ -313,9 +338,13 @@ public class SavedComboController : Controller
         }
 
         var userId = GetCurrentUserId();
+        if (userId == null)
+        {
+            return Unauthorized();
+        }
 
         var combo = _db.SavedCombos.FirstOrDefault(c =>
-            c.ComboId == id && c.UserId == userId);
+            c.ComboId == id && c.UserId == userId.Value);
 
         if (combo == null)
         {
@@ -338,9 +367,13 @@ public class SavedComboController : Controller
         }
 
         var userId = GetCurrentUserId();
+        if (userId == null)
+        {
+            return Unauthorized();
+        }
 
         var existingCombo = _db.SavedCombos.FirstOrDefault(c =>
-            c.ComboId == id && c.UserId == userId);
+            c.ComboId == id && c.UserId == userId.Value);
 
         if (existingCombo == null)
         {
@@ -352,6 +385,19 @@ public class SavedComboController : Controller
             .Distinct()
             .ToList();
 
+        var availableItems = GetAvailableFoodItems();
+        var matchingItems = availableItems
+            .Where(f => ids.Contains(f.ItemId) && f.IsAvailable)
+            .ToList();
+
+        var computedSelectedIds = string.Join(",", matchingItems.Select(f => f.ItemId));
+        var computedTotalCost = matchingItems.Sum(f => f.Price);
+
+        // Clear binding errors on server-computed fields before checking ModelState
+        ModelState.Remove(nameof(SavedCombo.UserId));
+        ModelState.Remove(nameof(SavedCombo.SelectedItemId));
+        ModelState.Remove(nameof(SavedCombo.TotalCost));
+
         if (ids.Count < 2)
         {
             ModelState.AddModelError(
@@ -359,13 +405,7 @@ public class SavedComboController : Controller
                 "A combo must contain at least two food items."
             );
         }
-
-        var availableItems = GetAvailableFoodItems();
-        var matchingItems = availableItems
-            .Where(f => ids.Contains(f.ItemId) && f.IsAvailable)
-            .ToList();
-
-        if (matchingItems.Count != ids.Count)
+        else if (matchingItems.Count != ids.Count)
         {
             ModelState.AddModelError(
                 nameof(combo.SelectedItemId),
@@ -375,17 +415,18 @@ public class SavedComboController : Controller
 
         if (ModelState.IsValid)
         {
-            existingCombo.ComboName = combo.ComboName;
-            existingCombo.SelectedItemId = string.Join(",", matchingItems.Select(f => f.ItemId));
-            existingCombo.TotalCost = matchingItems.Sum(f => f.Price);
+            existingCombo.ComboName = (combo.ComboName ?? string.Empty).Trim();
+            existingCombo.SelectedItemId = computedSelectedIds;
+            existingCombo.TotalCost = computedTotalCost;
 
             _db.SaveChanges();
 
             return RedirectToAction(nameof(Index));
         }
 
+        existingCombo.ComboName = combo.ComboName;
         ViewBag.FoodItems = availableItems;
-        ViewBag.SelectedIds = matchingItems.Select(f => f.ItemId).ToList();
+        ViewBag.SelectedIds = ids;
         return View(existingCombo);
     }
 
@@ -399,9 +440,13 @@ public class SavedComboController : Controller
         }
 
         var userId = GetCurrentUserId();
+        if (userId == null)
+        {
+            return Unauthorized();
+        }
 
         var combo = _db.SavedCombos.FirstOrDefault(c =>
-            c.ComboId == id && c.UserId == userId);
+            c.ComboId == id && c.UserId == userId.Value);
 
         if (combo == null)
         {
@@ -417,9 +462,13 @@ public class SavedComboController : Controller
     public IActionResult DeleteConfirmed(int id)
     {
         var userId = GetCurrentUserId();
+        if (userId == null)
+        {
+            return Unauthorized();
+        }
 
         var combo = _db.SavedCombos.FirstOrDefault(c =>
-            c.ComboId == id && c.UserId == userId);
+            c.ComboId == id && c.UserId == userId.Value);
 
         if (combo != null)
         {

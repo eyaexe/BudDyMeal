@@ -57,6 +57,10 @@
                                                    checked="@isChecked" />
                                             <label class="form-check-label" for="edit_food_@foodItem.ItemId">
                                                 ₱@foodItem.Price.ToString("N2") - @foodItem.Name (@foodItem.Category)
+                                                @if (!foodItem.IsAvailable)
+                                                {
+                                                    <span class="text-muted">(Unavailable)</span>
+                                                }
                                             </label>
                                         </div>
                                     }
@@ -65,7 +69,6 @@
                         }
                     </div>
                     <span asp-validation-for="SelectedItemId" class="text-danger"></span>
-
                 }
                 else
                 {
@@ -86,3 +89,4 @@
         </div>
     </div>
 </form>
+

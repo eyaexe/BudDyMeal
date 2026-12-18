@@ -41,7 +41,7 @@ public static class SampleData
     public static List<FoodItem> Items => new()
     {
         // --- STALL 3: Trina's Store (StallId = 1) ---
-        new FoodItem { StallId = 1, Name = "Sizzling Sisig", Category = "Ulam", Price = 75, LastUpdated = MenuDate },
+        new FoodItem { StallId = 1, Name = "Sizzling Sisig", Category = "Dish", Price = 75, LastUpdated = MenuDate },
         new FoodItem { StallId = 1, Name = "Regular Meal (1 Rice)", Category = "Rice Meal", Price = 75, LastUpdated = MenuDate },
         new FoodItem { StallId = 1, Name = "Regular Meal (2 Rice)", Category = "Rice Meal", Price = 85, LastUpdated = MenuDate },
 
@@ -367,10 +367,10 @@ public static class SampleData
         new FoodItem { StallId = 21, Name = "Longganisa w/ Rice", Category = "Rice Meal", Price = 50, LastUpdated = MenuDate },
         new FoodItem { StallId = 21, Name = "Hungarian w/ Rice", Category = "Rice Meal", Price = 60, LastUpdated = MenuDate },
         new FoodItem { StallId = 21, Name = "Fried Tilapia w/ Rice", Category = "Rice Meal", Price = 90, LastUpdated = MenuDate },
-        new FoodItem { StallId = 21, Name = "Fish Fillet (Ala Carte)", Category = "Ulam", Price = 30, LastUpdated = MenuDate },
-        new FoodItem { StallId = 21, Name = "Maling / Longganisa (Ala Carte)", Category = "Ulam", Price = 35, LastUpdated = MenuDate },
-        new FoodItem { StallId = 21, Name = "Hungarian (Ala Carte)", Category = "Ulam", Price = 50, LastUpdated = MenuDate },
-        new FoodItem { StallId = 21, Name = "Fried Tilapia (Ala Carte)", Category = "Ulam", Price = 80, LastUpdated = MenuDate },
+        new FoodItem { StallId = 21, Name = "Fish Fillet (Ala Carte)", Category = "Dish", Price = 30, LastUpdated = MenuDate },
+        new FoodItem { StallId = 21, Name = "Maling / Longganisa (Ala Carte)", Category = "Dish", Price = 35, LastUpdated = MenuDate },
+        new FoodItem { StallId = 21, Name = "Hungarian (Ala Carte)", Category = "Dish", Price = 50, LastUpdated = MenuDate },
+        new FoodItem { StallId = 21, Name = "Fried Tilapia (Ala Carte)", Category = "Dish", Price = 80, LastUpdated = MenuDate },
         new FoodItem { StallId = 21, Name = "Hotcake", Category = "Snack", Price = 30, LastUpdated = MenuDate },
         new FoodItem { StallId = 21, Name = "Bottled Water", Size = "Medium", Category = "Drink", Price = 20, LastUpdated = MenuDate },
         new FoodItem { StallId = 21, Name = "Bottled Water", Size = "Large", Category = "Drink", Price = 30, LastUpdated = MenuDate },
@@ -380,9 +380,9 @@ public static class SampleData
         new FoodItem { StallId = 22, Name = "Rice Bowl Boneless Chicken", Category = "Rice Meal", Price = 65, LastUpdated = MenuDate },
         new FoodItem { StallId = 22, Name = "Chicken Wings (2pcs) w/ Rice", Category = "Rice Meal", Price = 75, LastUpdated = MenuDate },
         new FoodItem { StallId = 22, Name = "Chicken Wings (4pcs) w/ Rice", Category = "Rice Meal", Price = 139, LastUpdated = MenuDate },
-        new FoodItem { StallId = 22, Name = "Chicken Ala-Carte (6pcs)", Category = "Ulam", Price = 205, LastUpdated = MenuDate },
-        new FoodItem { StallId = 22, Name = "Chicken Ala-Carte (8pcs)", Category = "Ulam", Price = 270, LastUpdated = MenuDate },
-        new FoodItem { StallId = 22, Name = "Chicken Ala-Carte (12pcs)", Category = "Ulam", Price = 400, LastUpdated = MenuDate },
+        new FoodItem { StallId = 22, Name = "Chicken Ala-Carte (6pcs)", Category = "Dish", Price = 205, LastUpdated = MenuDate },
+        new FoodItem { StallId = 22, Name = "Chicken Ala-Carte (8pcs)", Category = "Dish", Price = 270, LastUpdated = MenuDate },
+        new FoodItem { StallId = 22, Name = "Chicken Ala-Carte (12pcs)", Category = "Dish", Price = 400, LastUpdated = MenuDate },
         new FoodItem { StallId = 22, Name = "Iced Coffee Series", Category = "Drink", Price = 39, LastUpdated = MenuDate },
         new FoodItem { StallId = 22, Name = "Latte Series (Spanish/Matcha/Choco/Strawberry/Blueberry)", Category = "Drink", Price = 49, LastUpdated = MenuDate },
         new FoodItem { StallId = 22, Name = "Milktea Series (Wintermelon/Okinawa/Cookies & Cream/Choco/Avocado)", Category = "Drink", Price = 39, LastUpdated = MenuDate },

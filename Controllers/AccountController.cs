@@ -152,7 +152,7 @@ namespace BudDyMeal.Controllers
 
         public IActionResult AccessDenied()
         {
-            return Content("Access Denied: You do not have permission to view this page.");
+            return View();
         }
     }
 }

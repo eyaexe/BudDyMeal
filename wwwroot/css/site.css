@@ -210,7 +210,7 @@
 .entity-card-body .form-label,
 .entity-card-body > div > label:first-child {
     display: block !important;
-    font-weight: 600 !important;
+    font-weight: 700 !important;
     margin-bottom: 0.45rem !important;
 }
 

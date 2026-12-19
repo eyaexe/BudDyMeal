@@ -338,7 +338,7 @@ public class SavedComboController : Controller
         return View(combo);
     }
 
-    // GET: Edit
+    // get: Edit
     [HttpGet]
     public async Task<IActionResult> Edit(int? id)
     {
@@ -362,7 +362,7 @@ public class SavedComboController : Controller
         return View(combo);
     }
 
-    // POST: Edit
+    // POST: Edits
     [HttpPost]
     [ValidateAntiForgeryToken]
     public async Task<IActionResult> Edit(int id, SavedCombo combo, List<int>? selectedItemIds)

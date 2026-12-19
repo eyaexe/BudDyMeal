@@ -31,8 +31,8 @@ public class FoodItem
     public string Category { get; set; } = "";
 
     [Required(ErrorMessage = "Price is required.")]
-    [Range(typeof(decimal), "0.01", "10000",
-        ErrorMessage = "Price must be greater than ₱0 and cannot exceed ₱10,000.")]
+    [Range(typeof(decimal), "0.01", "500",
+        ErrorMessage = "Price must be greater than ₱0 and cannot exceed ₱500.")]
     public decimal Price { get; set; }
 
     public bool IsAvailable { get; set; } = true;

@@ -18,6 +18,5 @@ namespace BudDyMeal.Models
         [Required]
         public string Role { get; set; } = "Student";
 
-        public int? StallId { get; set; }
     }
 }

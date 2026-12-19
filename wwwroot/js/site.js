@@ -1,4 +1,4 @@
-﻿// Please see documentation at https://learn.microsoft.com/aspnet/core/client-side/bundling-and-minification
+// Please see documentation at https://learn.microsoft.com/aspnet/core/client-side/bundling-and-minification
 // for details on configuring this project to bundle and minify static web assets.
 
 //slider js
@@ -118,6 +118,7 @@ if (confirmBtn && resultList) {
                                 <div style="display:flex; align-items:center; gap:6px; flex-shrink:0;">
                                     <strong>₱${Number(item.price).toFixed(2)}</strong>
                                     <button type="button" class="saveMealBtn btn-maroon" data-item-id="${item.itemId}" style="cursor:pointer;">Save</button>
+                                </div>
                             </li>
                         `).join('')}
                     </ul>
@@ -185,6 +186,8 @@ if (confirmBtn && resultList) {
                 await loadSavedMeals();
             } else {
                 btn.disabled = false;
+                const err = await res.json().catch(() => null);
+                if (err && err.message) alert(err.message);
             }
         } catch (err) {
             console.error(err);
@@ -337,7 +340,7 @@ if (generateCombosBtn && resultList) {
 
         } finally {
             generateCombosBtn.disabled = false;
-            generateCombosBtn.textContent = 'Generate 5 Combos';
+            generateCombosBtn.innerHTML = 'Generate 5 Combos &rarr;';
         }
     });
 }

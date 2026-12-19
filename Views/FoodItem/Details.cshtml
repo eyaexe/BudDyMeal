@@ -1,0 +1,36 @@
+@model BudDyMeal.Models.FoodItem
+
+<div class="entity-card mt-4">
+    <div class="entity-card-header" style="text-align: center;">
+        <h2 class="mb-1 fw-bold">Food Item Details</h2>
+    </div>
+
+    <div class="entity-card-body">
+        <dl class="row mb-0">
+            <dt class="col-sm-4">Item ID</dt>
+            <dd class="col-sm-8">@($"F{Model.ItemId:D2}")</dd>
+
+            <dt class="col-sm-4">Stall ID</dt>
+            <dd class="col-sm-8">@Model.StallId</dd>
+
+            <dt class="col-sm-4">Name</dt>
+            <dd class="col-sm-8">@Model.DisplayName</dd>
+
+            <dt class="col-sm-4">Category</dt>
+            <dd class="col-sm-8">@Model.Category</dd>
+
+            <dt class="col-sm-4">Price</dt>
+            <dd class="col-sm-8">₱@Model.Price.ToString("N2")</dd>
+
+            <dt class="col-sm-4">Price Status</dt>
+            <dd class="col-sm-8">@Model.PriceStatus (last updated @Model.LastUpdated.ToString("MMM d, yyyy"))</dd>
+
+            <dt class="col-sm-4">Available</dt>
+            <dd class="col-sm-8">@(Model.IsAvailable ? "Yes" : "No")</dd>
+        </dl>
+
+        <div class="action-buttons" style="justify-content: center;">
+            <a asp-controller="FoodItem" asp-action="Index" class="btn-cancel-link">Back to list</a>
+        </div>
+    </div>
+</div>

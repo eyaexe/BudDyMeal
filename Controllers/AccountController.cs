@@ -60,9 +60,6 @@ namespace BudDyMeal.Controllers
             var identity = new ClaimsIdentity(claims, CookieAuthenticationDefaults.AuthenticationScheme);
             await HttpContext.SignInAsync(CookieAuthenticationDefaults.AuthenticationScheme, new ClaimsPrincipal(identity));
 
-            Console.WriteLine("LOGIN EMAIL: " + user.Email);
-            Console.WriteLine("LOGIN ROLE: " + user.Role);
-
             // If the user clicked Save before logging in, save that meal automatically now
             if (saveItemId.HasValue && saveItemId.Value > 0)
             {
@@ -109,7 +106,7 @@ namespace BudDyMeal.Controllers
                 !password.Any(c => !char.IsLetterOrDigit(c)))
             {
                 ViewBag.SaveItemId = saveItemId;
-                ViewBag.Error = "Password must be at least 8 characters, containing an alphanumeric character (a-z, 0-9) and a non-alphanumeric character.";
+                ViewBag.Error = "Password must be at least 8 characters and include a lowercase letter, a number, and a symbol.";
                 return View();
             }
 

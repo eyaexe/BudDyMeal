@@ -26,7 +26,7 @@ using (var scope = app.Services.CreateScope())
 {
     var dbContext = scope.ServiceProvider.GetRequiredService<ApplicationDbContext>();
     dbContext.Database.Migrate();
-    SampleData.SeedDatabase(dbContext);
+    SampleData.SeedDatabase(dbContext, builder.Configuration);
 }
 
 if (!app.Environment.IsDevelopment())

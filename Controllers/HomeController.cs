@@ -46,8 +46,6 @@ public class HomeController : Controller
             }
         }
 
-        var timer = Stopwatch.StartNew();
-
         var itemsQuery = _context.FoodItems
             .Where(f => f.IsAvailable && f.Price <= budget);
 
@@ -60,21 +58,11 @@ public class HomeController : Controller
             .OrderBy(f => f.Price)
             .ToListAsync();
         
-        Console.WriteLine($"FoodItems query: {timer.ElapsedMilliseconds} ms");
-        Console.WriteLine($"Matched items: {matchedItems.Count}");
-
-        timer.Restart();
-
         var stalls = await _context.Stalls
             .Where(s => s.IsOpen)
             .OrderBy(s => s.StallNumber)
             .ThenBy(s => s.StallId)
             .ToListAsync();
-
-        Console.WriteLine($"Stalls query: {timer.ElapsedMilliseconds} ms");
-        Console.WriteLine($"Matched stalls: {stalls.Count}");
-
-        timer.Restart();    
 
         var groupedStalls = stalls
             .Select(s => new
@@ -98,12 +86,11 @@ public class HomeController : Controller
             .Where(g => g.items.Count > 0)
             .ToList();
 
-        Console.WriteLine($"Grouping operation: {timer.ElapsedMilliseconds} ms");    
-
         return Json(new
         {
             budget,
-            totalItems = matchedItems.Count,
+            // Count only items shown in open stalls so the number matches the cards
+            totalItems = groupedStalls.Sum(g => g.items.Count),
             totalStalls = groupedStalls.Count,
             stalls = groupedStalls
         });
@@ -367,8 +354,8 @@ public class HomeController : Controller
             {
                 int previousCount = generatedCombos.Count;
 
-                // Try one same-stall combo
-                foreach (var stall in stalls)
+                // Try one same-stall combo (stalls shuffled so early stalls are not favored)
+                foreach (var stall in stalls.OrderBy(_ => Random.Shared.Next()).ToList())
                 {
                     var stallItems = foodItems
                         .Where(f => f.StallId == stall.StallId)

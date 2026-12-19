@@ -12,7 +12,6 @@
       <IncludeAssets>runtime; build; native; contentfiles; analyzers; buildtransitive</IncludeAssets>
       <PrivateAssets>all</PrivateAssets>
     </PackageReference>
-    <PackageReference Include="Microsoft.EntityFrameworkCore.Sqlite" Version="11.0.0" />
     <PackageReference Include="Microsoft.EntityFrameworkCore.SqlServer" Version="11.0.0" />
     <PackageReference Include="Microsoft.EntityFrameworkCore.Tools" Version="11.0.0">
       <IncludeAssets>runtime; build; native; contentfiles; analyzers; buildtransitive</IncludeAssets>
@@ -23,9 +22,5 @@
       <Compile Remove="BudDyMeal.Tests/**/*.cs" />
       <Content Remove="BudDyMeal.Tests/**" />
       <None Remove="BudDyMeal.Tests/**" />
-  </ItemGroup>
-  
-    <ItemGroup>
-    <Compile Remove="BudDyMeal.Tests/**/*.cs" />
   </ItemGroup>
 </Project>

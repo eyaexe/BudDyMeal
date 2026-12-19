@@ -442,7 +442,7 @@ public static class SampleData
         new FoodItem { StallId = 27, Name = "Triangle Hashbrown", Category = "Snack", Price = 30, LastUpdated = MenuDate },
     };
 
-    public static void SeedDatabase(ApplicationDbContext context)
+    public static void SeedDatabase(ApplicationDbContext context, IConfiguration? configuration = null)
     {
         if (!context.Stalls.Any())
         {
@@ -491,22 +491,24 @@ public static class SampleData
             context.SaveChanges();
         }
     
-        //premade acc
-        if (!context.Users.Any(u => u.Email == "admin@gmail.com"))
+        // Premade admin account: credentials come from configuration (SeedAdmin section),
+        // not from source code. If they are not configured, no admin is created.
+        var adminEmail = configuration?["SeedAdmin:Email"];
+        var adminPassword = configuration?["SeedAdmin:Password"];
+
+        if (!string.IsNullOrWhiteSpace(adminEmail) &&
+            !string.IsNullOrWhiteSpace(adminPassword) &&
+            !context.Users.Any(u => u.Email == adminEmail))
         {
             var admin = new User
             {
                 FullName = "BudDyMeal Administrator",
-                Email = "admin@gmail.com",
+                Email = adminEmail,
                 Role = "Admin"
             };
 
             var passwordHasher = new PasswordHasher<User>();
-
-            admin.PasswordHash = passwordHasher.HashPassword(
-                admin,
-                "@dmin123"
-            );
+            admin.PasswordHash = passwordHasher.HashPassword(admin, adminPassword);
 
             context.Users.Add(admin);
             context.SaveChanges();

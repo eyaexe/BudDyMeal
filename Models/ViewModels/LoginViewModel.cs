@@ -9,7 +9,5 @@ namespace BudDyMeal.Models.ViewModels
 
         [Required, DataType(DataType.Password)]
         public string Password { get; set; } = string.Empty;
-
-        public string LoginType { get; set; } = "Student";
     }
 }

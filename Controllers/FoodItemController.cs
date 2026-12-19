@@ -44,9 +44,9 @@ namespace BudDyMeal.Controllers
         }
 
         // GET: Create
-        public IActionResult Create()
+        public async Task<IActionResult> Create()
         {
-            PopulateStalls();
+            await PopulateStallsAsync();
             return View(new FoodItem { IsAvailable = true });
         }
 
@@ -70,7 +70,7 @@ namespace BudDyMeal.Controllers
                 return RedirectToAction(nameof(Index));
             }
 
-            PopulateStalls(foodItem.StallId);
+            await PopulateStallsAsync(foodItem.StallId);
             return View(foodItem);
         }
 
@@ -84,7 +84,7 @@ namespace BudDyMeal.Controllers
 
             if (foodItem == null) return NotFound();
 
-            PopulateStalls(foodItem.StallId);
+            await PopulateStallsAsync(foodItem.StallId);
             return View(foodItem);
         }
 
@@ -133,7 +133,7 @@ namespace BudDyMeal.Controllers
                 return RedirectToAction(nameof(Index));
             }
 
-            PopulateStalls(foodItem.StallId);
+            await PopulateStallsAsync(foodItem.StallId);
             return View(foodItem);
         }
 
@@ -165,6 +165,31 @@ namespace BudDyMeal.Controllers
                 return NotFound();
 
             _context.FoodItems.Remove(foodItem);
+
+            // Keep saved combos consistent: drop the deleted item's ID from any combo
+            // that references it, then recompute that combo's total from current prices.
+            var idText = id.ToString();
+            var affectedCombos = (await _context.SavedCombos.ToListAsync())
+                .Where(c => c.SelectedItemId
+                    .Split(',', StringSplitOptions.RemoveEmptyEntries | StringSplitOptions.TrimEntries)
+                    .Contains(idText))
+                .ToList();
+
+            foreach (var combo in affectedCombos)
+            {
+                var remainingIds = combo.SelectedItemId
+                    .Split(',', StringSplitOptions.RemoveEmptyEntries | StringSplitOptions.TrimEntries)
+                    .Where(x => x != idText)
+                    .Select(x => int.TryParse(x, out var n) ? n : 0)
+                    .Where(n => n > 0)
+                    .ToList();
+
+                combo.SelectedItemId = string.Join(",", remainingIds);
+                combo.TotalCost = await _context.FoodItems
+                    .Where(f => remainingIds.Contains(f.ItemId))
+                    .SumAsync(f => (decimal?)f.Price) ?? 0m;
+            }
+
             await _context.SaveChangesAsync();
 
             return RedirectToAction(nameof(Index));
@@ -214,12 +239,13 @@ namespace BudDyMeal.Controllers
             };
         }
 
-        // Populate stall dropdown
-        private void PopulateStalls(int? selectedStallId = null)
+        // Populate stall dropdown from the database (not the sample list)
+        private async Task PopulateStallsAsync(int? selectedStallId = null)
         {
-            var stallOptions = SampleData.Stalls
-                .OrderBy(s => s.StallNumber)
-                .ThenBy(s => s.Name)
+            var stallOptions = (await _context.Stalls
+                    .OrderBy(s => s.StallNumber)
+                    .ThenBy(s => s.Name)
+                    .ToListAsync())
                 .Select(s => new
                 {
                     s.StallId,

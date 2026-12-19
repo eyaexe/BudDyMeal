@@ -1,4 +1,3 @@
-
 using BudDyMeal.Models;
 using System.ComponentModel.DataAnnotations;
 

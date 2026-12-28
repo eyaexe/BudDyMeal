@@ -327,6 +327,7 @@ public class SavedComboController : Controller
         combo.SelectedItemId = string.Join(",", matchingItems.Select(f => f.ItemId));
         combo.TotalCost = matchingItems.Sum(f => f.Price);
 
+<<<<<<< HEAD
         var closedStallIds = await _db.Stalls
             .Where(s => !s.IsOpen)
             .Select(s => s.StallId)
@@ -343,6 +344,8 @@ public class SavedComboController : Controller
         // TotalCost is not in the form; it is computed here from database prices
         ModelState.Remove(nameof(SavedCombo.TotalCost));
 
+=======
+>>>>>>> 89d5d245466471e07841df8c727c32c4cb2e5f76
         if (ModelState.IsValid)
         {
             _db.SavedCombos.Add(combo);
@@ -354,7 +357,7 @@ public class SavedComboController : Controller
         return View(combo);
     }
 
-    // GET: Edit
+    // get: Edit
     [HttpGet]
     public async Task<IActionResult> Edit(int? id)
     {
@@ -378,7 +381,7 @@ public class SavedComboController : Controller
         return View(combo);
     }
 
-    // POST: Edit
+    // POST: Edits
     [HttpPost]
     [ValidateAntiForgeryToken]
     public async Task<IActionResult> Edit(int id, SavedCombo combo, List<int>? selectedItemIds)
@@ -428,6 +431,7 @@ public class SavedComboController : Controller
             );
         }
 
+<<<<<<< HEAD
         var closedStallIds = await _db.Stalls
             .Where(s => !s.IsOpen)
             .Select(s => s.StallId)
@@ -444,6 +448,8 @@ public class SavedComboController : Controller
         // TotalCost is not in the form; it is computed here from database prices
         ModelState.Remove(nameof(SavedCombo.TotalCost));
 
+=======
+>>>>>>> 89d5d245466471e07841df8c727c32c4cb2e5f76
         if (ModelState.IsValid)
         {
             existingCombo.ComboName = combo.ComboName;

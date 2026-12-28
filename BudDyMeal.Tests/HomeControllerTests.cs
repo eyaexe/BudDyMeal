@@ -2,7 +2,10 @@ using System.Text.Json;
 using BudDyMeal.Controllers;
 using BudDyMeal.Data;
 using BudDyMeal.Models;
+<<<<<<< HEAD
 using BudDyMeal.Services;
+=======
+>>>>>>> 89d5d245466471e07841df8c727c32c4cb2e5f76
 using Microsoft.AspNetCore.Mvc;
 using Microsoft.EntityFrameworkCore;
 
@@ -49,6 +52,7 @@ public class HomeControllerTests
         };
     }
 
+<<<<<<< HEAD
     private static IComboService CreateComboService() => new ComboService(new IComboStrategy[]
     {
         new SameStallStrategy(),
@@ -56,6 +60,8 @@ public class HomeControllerTests
         new AnyStallStrategy()
     });
 
+=======
+>>>>>>> 89d5d245466471e07841df8c727c32c4cb2e5f76
     // ---------- FilterMeals ----------
 
     [Test]
@@ -69,7 +75,11 @@ public class HomeControllerTests
             Item(1, "Sold Out Rice", "Rice Meal", 40, available: false));
         await db.SaveChangesAsync();
 
+<<<<<<< HEAD
         var controller = new HomeController(db, CreateComboService());
+=======
+        var controller = new HomeController(db);
+>>>>>>> 89d5d245466471e07841df8c727c32c4cb2e5f76
         var json = ToJson(await controller.FilterMeals(budget: 100));
 
         Assert.That(json.GetProperty("totalItems").GetInt32(), Is.EqualTo(1));
@@ -87,7 +97,11 @@ public class HomeControllerTests
             Item(2, "Closed Stall Rice", "Rice Meal", 50));
         await db.SaveChangesAsync();
 
+<<<<<<< HEAD
         var controller = new HomeController(db, CreateComboService());
+=======
+        var controller = new HomeController(db);
+>>>>>>> 89d5d245466471e07841df8c727c32c4cb2e5f76
         var json = ToJson(await controller.FilterMeals(budget: 100));
 
         Assert.That(json.GetProperty("totalItems").GetInt32(), Is.EqualTo(1));
@@ -104,7 +118,11 @@ public class HomeControllerTests
             Item(1, "Iced Tea", "Drink", 30));
         await db.SaveChangesAsync();
 
+<<<<<<< HEAD
         var controller = new HomeController(db, CreateComboService());
+=======
+        var controller = new HomeController(db);
+>>>>>>> 89d5d245466471e07841df8c727c32c4cb2e5f76
         var json = ToJson(await controller.FilterMeals(budget: 100, categories: "drinks"));
 
         Assert.That(json.GetProperty("totalItems").GetInt32(), Is.EqualTo(1));
@@ -136,7 +154,11 @@ public class HomeControllerTests
     public async Task GenerateCombos_WithNoCategory_ShouldReturnMessageAndNoCombos()
     {
         using var db = await CreateTwoStallMenu();
+<<<<<<< HEAD
         var controller = new HomeController(db, CreateComboService());
+=======
+        var controller = new HomeController(db);
+>>>>>>> 89d5d245466471e07841df8c727c32c4cb2e5f76
 
         var json = ToJson(await controller.GenerateCombos(budget: 100, categories: null));
 
@@ -148,7 +170,11 @@ public class HomeControllerTests
     public async Task GenerateCombos_WithZeroBudget_ShouldReturnNoCombos()
     {
         using var db = await CreateTwoStallMenu();
+<<<<<<< HEAD
         var controller = new HomeController(db, CreateComboService());
+=======
+        var controller = new HomeController(db);
+>>>>>>> 89d5d245466471e07841df8c727c32c4cb2e5f76
 
         var json = ToJson(await controller.GenerateCombos(budget: 0, categories: "riceMeal,drinks"));
 
@@ -159,7 +185,11 @@ public class HomeControllerTests
     public async Task GenerateCombos_ShouldNeverExceedBudgetAndMatchSelectedCategories()
     {
         using var db = await CreateTwoStallMenu();
+<<<<<<< HEAD
         var controller = new HomeController(db, CreateComboService());
+=======
+        var controller = new HomeController(db);
+>>>>>>> 89d5d245466471e07841df8c727c32c4cb2e5f76
 
         // Run several times because generation is random
         for (int run = 0; run < 20; run++)
@@ -185,7 +215,11 @@ public class HomeControllerTests
     public async Task GenerateCombos_SameMode_ShouldUseExactlyOneStallPerCombo()
     {
         using var db = await CreateTwoStallMenu();
+<<<<<<< HEAD
         var controller = new HomeController(db, CreateComboService());
+=======
+        var controller = new HomeController(db);
+>>>>>>> 89d5d245466471e07841df8c727c32c4cb2e5f76
 
         var json = ToJson(await controller.GenerateCombos(
             budget: 200, categories: "riceMeal,drinks", mode: "same"));
@@ -202,7 +236,11 @@ public class HomeControllerTests
     public async Task GenerateCombos_MixedMode_ShouldUseAtLeastTwoStallsPerCombo()
     {
         using var db = await CreateTwoStallMenu();
+<<<<<<< HEAD
         var controller = new HomeController(db, CreateComboService());
+=======
+        var controller = new HomeController(db);
+>>>>>>> 89d5d245466471e07841df8c727c32c4cb2e5f76
 
         var json = ToJson(await controller.GenerateCombos(
             budget: 200, categories: "riceMeal,drinks", mode: "mixed"));
@@ -219,7 +257,11 @@ public class HomeControllerTests
     public async Task GenerateCombos_ShouldNotReturnDuplicateCombos()
     {
         using var db = await CreateTwoStallMenu();
+<<<<<<< HEAD
         var controller = new HomeController(db, CreateComboService());
+=======
+        var controller = new HomeController(db);
+>>>>>>> 89d5d245466471e07841df8c727c32c4cb2e5f76
 
         var json = ToJson(await controller.GenerateCombos(
             budget: 200, categories: "riceMeal,drinks", mode: "any"));
@@ -243,7 +285,11 @@ public class HomeControllerTests
             Item(1, "Drink", "Drink", 20));
         await db.SaveChangesAsync();
 
+<<<<<<< HEAD
         var controller = new HomeController(db, CreateComboService());
+=======
+        var controller = new HomeController(db);
+>>>>>>> 89d5d245466471e07841df8c727c32c4cb2e5f76
         var json = ToJson(await controller.GenerateCombos(
             budget: 100, categories: "riceMeal,drinks", mode: "any"));
 

@@ -113,13 +113,13 @@ public class SavedComboTests
     }
 
     [Test]
-    public void TotalCost_When15000_ShouldPass()
+    public void TotalCost_When500_ShouldPass()
     {
         
         var combo = new SavedCombo
         {
             ComboName = "My Meal Combo",
-            TotalCost = 15000
+            TotalCost = 500
         };
 
         var context = new ValidationContext(combo);

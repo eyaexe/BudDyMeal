@@ -112,6 +112,26 @@ public class SavedComboController : Controller
             return NotFound();
         }
 
+        if (!foodItem.IsAvailable)
+        {
+            return BadRequest(new
+            {
+                success = false,
+                message = "This item is currently unavailable."
+            });
+        }
+
+        // Reject only when the stall exists and is closed
+        var stall = await _db.Stalls.FirstOrDefaultAsync(s => s.StallId == foodItem.StallId);
+        if (stall != null && !stall.IsOpen)
+        {
+            return BadRequest(new
+            {
+                success = false,
+                message = "This stall is currently closed."
+            });
+        }
+
         var combo = new SavedCombo
         {
             UserId = userId.Value,
@@ -307,10 +327,24 @@ public class SavedComboController : Controller
         combo.SelectedItemId = string.Join(",", matchingItems.Select(f => f.ItemId));
         combo.TotalCost = matchingItems.Sum(f => f.Price);
 
-        ModelState.Remove(nameof(combo.TotalCost));
+        var closedStallIds = await _db.Stalls
+            .Where(s => !s.IsOpen)
+            .Select(s => s.StallId)
+            .ToListAsync();
+
+        if (matchingItems.Any(f => closedStallIds.Contains(f.StallId)))
+        {
+            ModelState.AddModelError(
+                nameof(combo.SelectedItemId),
+                "One or more stalls in this combo are closed."
+            );
+        }
+
+        // TotalCost is not in the form; it is computed here from database prices
+        ModelState.Remove(nameof(SavedCombo.TotalCost));
 
         if (ModelState.IsValid)
-         {
+        {
             _db.SavedCombos.Add(combo);
             await _db.SaveChangesAsync();
             return RedirectToAction(nameof(Index));
@@ -369,7 +403,11 @@ public class SavedComboController : Controller
             .Distinct()
             .ToList();
 
-        if (ids.Count < 2)
+        // A quick-saved single item can still be renamed
+        var unchangedSingleItem = ids.Count == 1 &&
+            ParseItemIds(existingCombo.SelectedItemId).SequenceEqual(ids);
+
+        if (ids.Count < 2 && !unchangedSingleItem)
         {
             ModelState.AddModelError(
                 nameof(combo.SelectedItemId),
@@ -390,18 +428,27 @@ public class SavedComboController : Controller
             );
         }
 
-        var calculatedTotal = matchingItems.Sum(f => f.Price);
+        var closedStallIds = await _db.Stalls
+            .Where(s => !s.IsOpen)
+            .Select(s => s.StallId)
+            .ToListAsync();
 
-        combo.TotalCost = calculatedTotal;
+        if (matchingItems.Any(f => closedStallIds.Contains(f.StallId)))
+        {
+            ModelState.AddModelError(
+                nameof(combo.SelectedItemId),
+                "One or more stalls in this combo are closed."
+            );
+        }
 
-        // TotalCost is calculated by the server, not submitted by the form.
-        ModelState.Remove(nameof(combo.TotalCost));
+        // TotalCost is not in the form; it is computed here from database prices
+        ModelState.Remove(nameof(SavedCombo.TotalCost));
 
         if (ModelState.IsValid)
         {
             existingCombo.ComboName = combo.ComboName;
             existingCombo.SelectedItemId = string.Join(",", matchingItems.Select(f => f.ItemId));
-            existingCombo.TotalCost = calculatedTotal;
+            existingCombo.TotalCost = matchingItems.Sum(f => f.Price);
 
             await _db.SaveChangesAsync();
 

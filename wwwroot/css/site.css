@@ -871,6 +871,7 @@ footer {
     color: var(--maroon-dark);
 }
 
-    footer a {
+footer a {
         color: var(--maroon-hover) !important;
-    }
+}
+

@@ -16,7 +16,7 @@ partial class ApplicationDbContextModelSnapshot : ModelSnapshot
     // If you encounter a merge conflict in the line below, it means you need to
     // discard one of the migration branches and recreate its migrations on top of
     // the other branch. See https://aka.ms/efcore-docs-migrations-conflicts for more info.
-    public override string LastMigrationId => "20261217173513_AddFoodItemValidation";
+    public override string LastMigrationId => "20261219022348_RemoveUnusedColumns";
 
     protected override void BuildModel(ModelBuilder modelBuilder)
     {
@@ -102,10 +102,6 @@ partial class ApplicationDbContextModelSnapshot : ModelSnapshot
 
                 SqlServerPropertyBuilderExtensions.UseIdentityColumn(stallId);
 
-                b.Property<string>("DisplayCode")
-                    .IsRequired()
-                    .HasColumnType("nvarchar(max)");
-
                 b.Property<bool>("IsOpen")
                     .HasColumnType("bit");
 
@@ -144,9 +140,6 @@ partial class ApplicationDbContextModelSnapshot : ModelSnapshot
                 b.Property<string>("Role")
                     .IsRequired()
                     .HasColumnType("nvarchar(max)");
-
-                b.Property<int?>("StallId")
-                    .HasColumnType("int");
 
                 b.HasKey("Id");
 

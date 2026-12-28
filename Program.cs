@@ -1,6 +1,7 @@
 using Microsoft.AspNetCore.Authentication.Cookies;
 using Microsoft.EntityFrameworkCore;
 using BudDyMeal.Data;
+using BudDyMeal.Services;
 
 var builder = WebApplication.CreateBuilder(args);
 
@@ -9,6 +10,12 @@ builder.Services.AddControllersWithViews();
 // SQL Server Database
 builder.Services.AddDbContext<ApplicationDbContext>(options =>
     options.UseSqlServer(builder.Configuration.GetConnectionString("DefaultConnection")));
+
+// Combo generation (one strategy per mode)
+builder.Services.AddSingleton<IComboStrategy, SameStallStrategy>();
+builder.Services.AddSingleton<IComboStrategy, MixedStallStrategy>();
+builder.Services.AddSingleton<IComboStrategy, AnyStallStrategy>();
+builder.Services.AddSingleton<IComboService, ComboService>();
 
 // Cookie Authentication
 builder.Services.AddAuthentication(CookieAuthenticationDefaults.AuthenticationScheme)
@@ -26,7 +33,7 @@ using (var scope = app.Services.CreateScope())
 {
     var dbContext = scope.ServiceProvider.GetRequiredService<ApplicationDbContext>();
     dbContext.Database.Migrate();
-    SampleData.SeedDatabase(dbContext);
+    SampleData.SeedDatabase(dbContext, builder.Configuration);
 }
 
 if (!app.Environment.IsDevelopment())

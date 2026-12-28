@@ -197,7 +197,6 @@ public class HomeController : Controller
                 totalCost = combo.TotalCost,
                 items = combo.Items.Select(f => new
                 {
-<<<<<<< HEAD
                     itemId = f.ItemId,
                     name = f.DisplayName,
                     category = f.Category,
@@ -206,78 +205,6 @@ public class HomeController : Controller
                 }).ToList()
             })
             .ToList();
-=======
-                    if (generatedCombos.Count >= 5)
-                        break;
-
-                    var stallItems = foodItems
-                        .Where(f => f.StallId == stall.StallId)
-                        .ToList();
-
-                    // Generate only one combo from this stall per round
-                    TryGenerateCombo(stallItems, false);
-                }
-
-                // Stop if no new valid combos were generated
-                if (generatedCombos.Count == previousCount)
-                    break;
-            }
-        }
-
-
-        // MIXED STALLS MODE
-        else if (mode == "mixed")
-        {
-            while (generatedCombos.Count < 5)
-            {
-                if (!TryGenerateCombo(foodItems, true))
-                {
-                    break;
-                }
-            }
-        }
-
-        // ANY MODE: Try to include both types
-        else
-        {
-            int unsuccessfulRounds = 0;
-
-            while (generatedCombos.Count < 5 && unsuccessfulRounds < 5)
-            {
-                int previousCount = generatedCombos.Count;
-
-                // Try one same-stall combo (stalls shuffled so early stalls are not favored)
-                foreach (var stall in stalls.OrderBy(_ => Random.Shared.Next()).ToList())
-                {
-                    var stallItems = foodItems
-                        .Where(f => f.StallId == stall.StallId)
-                        .ToList();
-
-                    if (TryGenerateCombo(stallItems, false))
-                    {
-                        break;
-                    }
-                }
-
-                if (generatedCombos.Count >= 5)
-                {
-                    break;
-                }
-
-                // Try one mixed-stall combo
-                TryGenerateCombo(foodItems, true);
-
-                if (generatedCombos.Count == previousCount)
-                {
-                    unsuccessfulRounds++;
-                }
-                else
-                {
-                    unsuccessfulRounds = 0;
-                }
-            }
-        }
->>>>>>> 89d5d245466471e07841df8c727c32c4cb2e5f76
 
         return Json(new
         {
